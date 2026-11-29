@@ -2247,6 +2247,8 @@ html{scroll-padding-top:12px!important}
       <button type="button" class="homeCategory fanFrameHomeCategory" id="mlbbPageFanFrame"><img class="fanFrameHomeImage" src="images/Picsart_26-11-11_21-22-28-621.png" alt="إطار كبير المعجبين" loading="lazy" decoding="async"><span class="categoryText"><strong>إطار كبير المعجبين</strong></span><span class="categoryArrow">←</span></button>
       <button type="button" class="homeCategory" id="mlbbPageMembership"><img class="mlbbCategoryImage" src="images/membership.png" alt="العضوية المميزة" loading="lazy" decoding="async"><span class="categoryText"><strong>العضوية المميزة</strong></span><span class="categoryArrow">←</span></button>
       <button type="button" class="homeCategory" id="mlbbPageVerified"><span class="categoryText"><strong>فرقة موثقة</strong><small>قريباً</small></span><span class="categoryArrow">←</span></button>
+      <button type="button" class="homeCategory mlbbExtraCategory" id="mlbbPageRankBoost"><img class="mlbbCategoryImage" src="images/rank-boost.png" alt="رفع الرانك" loading="lazy" decoding="async"><span class="categoryText"><strong>رفع الرانك</strong><small>خدمة رفع التصنيف</small></span><span class="categoryArrow">←</span></button>
+      <button type="button" class="homeCategory mlbbExtraCategory" id="mlbbPageCustomTournament"><img class="mlbbCategoryImage" src="images/custom-tournament.png" alt="كوستم بطولة" loading="lazy" decoding="async"><span class="categoryText"><strong>كوستم بطولة</strong><small>تنظيم مباريات وبطولات</small></span><span class="categoryArrow">←</span></button>
 <button disabled aria-disabled="true" type="button" class="homeCategory diamondsFullCategory regionGemCategory unavailableRegionTile" id="mlbbPageRegionTurkey"><img class="mlbbCategoryImage" src="images/diamonds.png" alt="الجواهر" loading="lazy" decoding="async"><span class="categoryText"><strong>باقات شحن الجواهر</strong><small class="freeFireRegionCaption">ريجن تركي</small></span><span class="categoryArrow">←</span></button>
 <button disabled aria-disabled="true" type="button" class="homeCategory diamondsFullCategory regionGemCategory unavailableRegionTile" id="mlbbPageRegionRussia"><img class="mlbbCategoryImage" src="images/diamonds.png" alt="الجواهر" loading="lazy" decoding="async"><span class="categoryText"><strong>باقات شحن الجواهر</strong><small>ريجن روسي</small></span><span class="categoryArrow">←</span></button>
 </div>
@@ -2548,7 +2550,7 @@ html{scroll-padding-top:12px!important}
           </div>
         </section>
       </div>
-      <div class="checkoutPaymentChooser"><span>طريقة الدفع</span><div class="checkoutPaymentOptions"><label><input type="radio" name="checkoutPaymentChoice" value="wallet" checked> رصيد المحفظة</label><label><input type="radio" name="checkoutPaymentChoice" value="direct"> دفع مباشر</label></div><div id="directPaymentFields" hidden><p class="muted">اختر وسيلة الدفع لإظهار نافذة التحويل.</p><div class="checkoutPaymentOptions checkoutDirectProviders"><label data-direct-currency="IQD"><input type="radio" name="checkoutDirectProvider" value="asiacell"> آسياسيل</label><label data-direct-currency="IQD"><input type="radio" name="checkoutDirectProvider" value="mastercard"> ماستركارد</label><label data-direct-currency="USD"><input type="radio" name="checkoutDirectProvider" value="binance"> Binance (USD)</label></div><div id="checkoutDirectModal" class="zenithModalOverlay checkoutDirectModal" hidden aria-hidden="true"><section class="zenithConfirmCard checkoutDirectModalCard" role="dialog" aria-modal="true" aria-labelledby="checkoutDirectModalTitle"><h3 id="checkoutDirectModalTitle">بيانات الدفع المباشر</h3><button type="button" class="secondary checkoutDirectModalClose" id="closeCheckoutDirectModal">إلغاء</button><div id="checkoutPaymentInfo" class="notice depositPaymentCard" aria-live="polite" hidden></div><div id="checkoutAsiacellCardGroup" hidden><label for="checkoutAsiacellCardNumber">ادخل رقم الكارت فقط</label><input id="checkoutAsiacellCardNumber" type="text" inputmode="numeric" autocomplete="off" maxlength="24" pattern="[0-9]{10,24}" placeholder="رقم كارت آسياسيل"><p class="depositAsiacellHelp">إذا كان التحويل عن طريق رقم الهاتف يرجى التواصل مع دعم المتجر.</p></div><div id="checkoutMastercardAmountGroup" hidden><label for="checkoutMastercardAmount">المبلغ المراد تحويله (دينار عراقي)</label><input id="checkoutMastercardAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="أدخل مبلغ التحويل"><label for="proofFile">صورة إثبات الدفع</label><input id="proofFile" type="file" accept="image/*"><label for="transactionRef">رقم التحويل (اختياري)</label><input id="transactionRef" type="text" maxlength="100" placeholder="رقم العملية أو مرجع التحويل"></div></section></div></div></div>
+      <div class="checkoutPaymentChooser"><span>طريقة الدفع</span><div class="checkoutPaymentOptions"><label><input type="radio" name="checkoutPaymentChoice" value="wallet"> رصيد المحفظة</label><label><input type="radio" name="checkoutPaymentChoice" value="direct"> دفع مباشر</label></div><div id="directPaymentFields" hidden><p class="muted">اختر وسيلة الدفع لإظهار نافذة التحويل.</p><div class="checkoutPaymentOptions checkoutDirectProviders"><label data-direct-currency="IQD"><input type="radio" name="checkoutDirectProvider" value="asiacell"> آسياسيل</label><label data-direct-currency="IQD"><input type="radio" name="checkoutDirectProvider" value="mastercard"> ماستركارد</label><label data-direct-currency="USD"><input type="radio" name="checkoutDirectProvider" value="binance"> Binance (USD)</label></div><div id="checkoutDirectModal" class="zenithModalOverlay checkoutDirectModal" hidden aria-hidden="true"><section class="zenithConfirmCard checkoutDirectModalCard" role="dialog" aria-modal="true" aria-labelledby="checkoutDirectModalTitle"><h3 id="checkoutDirectModalTitle">بيانات الدفع المباشر</h3><button type="button" class="secondary checkoutDirectModalClose" id="closeCheckoutDirectModal">إلغاء</button><div id="checkoutPaymentInfo" class="notice depositPaymentCard" aria-live="polite" hidden></div><div id="checkoutAsiacellCardGroup" hidden><label for="checkoutAsiacellCardNumber">ادخل رقم الكارت فقط</label><input id="checkoutAsiacellCardNumber" type="text" inputmode="numeric" autocomplete="off" maxlength="24" pattern="[0-9]{10,24}" placeholder="رقم كارت آسياسيل"><p class="depositAsiacellHelp">إذا كان التحويل عن طريق رقم الهاتف يرجى التواصل مع دعم المتجر.</p></div><div id="checkoutMastercardAmountGroup" hidden><label for="checkoutMastercardAmount">المبلغ المراد تحويله (دينار عراقي)</label><input id="checkoutMastercardAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="أدخل مبلغ التحويل"><label for="proofFile">صورة إثبات الدفع</label><input id="proofFile" type="file" accept="image/*"><label for="transactionRef">رقم التحويل (اختياري)</label><input id="transactionRef" type="text" maxlength="100" placeholder="رقم العملية أو مرجع التحويل"></div></section></div></div></div>
       <input id="paymentMethod" type="hidden" value="wallet">
       <button type="submit" id="submitOrderBtn">إتمام الطلب</button>
       <button type="button" class="secondary" id="cancelPurchase">إلغاء</button>
@@ -3804,10 +3806,7 @@ function updatePaymentFields() {
   });
   let provider = document.querySelector('input[name="checkoutDirectProvider"]:checked')?.value || "";
   if (direct && ((currency === "IQD" && provider === "binance") || (currency === "USD" && provider !== "binance"))) provider = "";
-  if (direct && !provider) {
-    const first = document.querySelector(`input[name="checkoutDirectProvider"][value="${currency === "USD" ? "binance" : "asiacell"}"]`);
-    if (first) { first.checked = true; provider = first.value; }
-  }
+  // Keep all direct-payment providers unselected until the customer chooses one.
   renderCheckoutPaymentInfo();
   if (el("checkoutAsiacellCardGroup")) el("checkoutAsiacellCardGroup").hidden = !direct || provider !== "asiacell";
   if (el("checkoutMastercardAmountGroup")) el("checkoutMastercardAmountGroup").hidden = !direct || !["mastercard", "binance"].includes(provider);
@@ -4050,6 +4049,10 @@ function applyWalletCurrency(currency) {
     : Number(zenithCurrencyBalances[zenithWalletCurrency] || 0);
   if (el("headerWalletBalance")) el("headerWalletBalance").textContent = `${balance.toLocaleString("en-US",{maximumFractionDigits:2})} ${zenithWalletCurrency}`;
   if (el("headerWalletFullBalance")) el("headerWalletFullBalance").textContent = formatCurrencyBalance(balance, zenithWalletCurrency);
+  const pricingRow = document.querySelector(".pricingTopRow");
+  const pricingHint = el("pricingHint");
+  if (pricingRow) pricingRow.hidden = zenithWalletCurrency !== "IQD";
+  if (pricingHint) pricingHint.hidden = zenithWalletCurrency !== "IQD";
   try { localStorage.setItem("zenith-wallet-currency", zenithWalletCurrency); } catch (_) {}
   if (el("accountZenithPointsValue") && Number.isFinite(Number(window.__zenithAccountPointCount))) {
     const usdValue = Number(window.__zenithAccountPointCount || 0) / 75;
@@ -8906,7 +8909,11 @@ html[data-theme="light"] .zenithWheelPanel{background:linear-gradient(155deg,#f7
       if(typeof loadCustomerWallet==="function") await loadCustomerWallet();
       await loadLuckyWheelStatus();
     }catch(e){setResult(e.message||"حدث خطأ أثناء اللفة.");await loadLuckyWheelStatus();}
-    finally{wheelBusy=false;wheel.classList.remove("botTurning");if(robot){robot.classList.remove("isWorking","isCelebrating","isSad");robot.classList.add(robotOutcome==="happy"?"isCelebrating":robotOutcome==="sad"?"isSad":"isIdle");const b=byId("wheelRobotBubble");if(b){b.textContent=robotOutcome==="happy"?"يا سلام! فزت! مبروك عليك!":robotOutcome==="sad"?"أوه… حظ أوفر، المرة الجاية أحلى!":"صار خلل بسيط، خلّينا نجرب مرة ثانية.";b.classList.add("isVisible");setTimeout(()=>b.classList.remove("isVisible"),3800);}setTimeout(()=>robot.classList.remove("isCelebrating","isSad"),2600);}await loadLuckyWheelStatus();}
+    finally{wheel.classList.remove("botTurning");if(robot){robot.classList.remove("isWorking","isCelebrating","isSad");robot.classList.add(robotOutcome==="happy"?"isCelebrating":robotOutcome==="sad"?"isSad":"isIdle");const b=byId("wheelRobotBubble");if(b){b.textContent=robotOutcome==="happy"?"يا سلام! فزت! مبروك عليك!":robotOutcome==="sad"?"أوه… حظ أوفر، المرة الجاية أحلى!":"صار خلل بسيط، خلّينا نجرب مرة ثانية.";b.classList.add("isVisible");setTimeout(()=>b.classList.remove("isVisible"),3800);}}
+    // Block taps and drags until the robot finishes celebrating or reacting sadly.
+    await new Promise(resolve=>setTimeout(resolve,2800));
+    if(robot)robot.classList.remove("isCelebrating","isSad");
+    wheelBusy=false;await loadLuckyWheelStatus();}
   }
   const centerButton=byId("wheelCenterSpin");
   const gestureArea=byId("wheelGestureArea");
@@ -8917,6 +8924,8 @@ html[data-theme="light"] .zenithWheelPanel{background:linear-gradient(155deg,#f7
     if(freeAvailable)spin(false,direction);else if(paidAvailable)spin(true,direction);else setResult("انتهت لفتك المجانية. تحتاج 20 نقطة للفة التالية.");
   };
   centerButton.addEventListener("click",()=>spinDefault(1));
+  const wheelRobotButton=byId("wheelRobot");
+  if(wheelRobotButton){wheelRobotButton.style.cursor="pointer";wheelRobotButton.setAttribute("role","button");wheelRobotButton.setAttribute("tabindex","0");wheelRobotButton.setAttribute("aria-label","اضغط لي لأدير العجلة");wheelRobotButton.addEventListener("click",event=>{event.stopPropagation();spinDefault(1);});wheelRobotButton.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();spinDefault(1);}});}
   let drag=null;
   wheel.addEventListener("pointerdown",event=>{
     if(wheelBusy||event.target===centerButton)return;
@@ -9126,6 +9135,24 @@ html body header, body > header, header#mainHeader, header.siteHeader {
 }
 @media(max-width:420px){#luckyWheelPanel .wheelRules .currencyRates{grid-template-columns:1fr 1fr}}
 #accountPanel .accountEditModalClose {position:absolute!important;top:8px!important;left:10px!important;width:28px!important;min-width:28px!important;height:28px!important;min-height:28px!important;padding:0!important;border:0!important;border-radius:50%!important;background:rgba(140,155,175,.18)!important;color:var(--ink,#fff)!important;font-size:22px!important;line-height:1!important}
+</style>
+
+
+<style id="zenith-round3-layout-fixes">
+/* Currency selector: fourteen choices in two balanced columns, seven per side. */
+#walletCurrencyPicker .currencyChoiceGroup{display:grid!important;grid-auto-flow:column!important;grid-template-rows:repeat(7,minmax(34px,auto))!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;width:100%!important;max-width:100%!important;align-items:stretch!important}
+#walletCurrencyPicker .currencyChoiceGroup button{width:100%!important;min-width:0!important;display:grid!important;grid-template-columns:auto 1fr auto!important;align-items:center!important;gap:5px!important;padding:7px 8px!important;text-align:right!important;white-space:nowrap!important}
+#walletCurrencyPicker .currencyChoiceGroup button .currencyFlag{font-size:18px!important}
+#walletCurrencyPicker .currencyChoiceGroup button small{font-size:10px!important}
+@media(max-width:360px){#walletCurrencyPicker .currencyChoiceGroup{gap:4px!important}#walletCurrencyPicker .currencyChoiceGroup button{padding:6px 4px!important;font-size:10px!important}}
+/* Pricing provider selection is an IQD-only feature. */
+.pricingTopRow[hidden],#pricingHint[hidden]{display:none!important}
+/* Smooth wheel rendering: isolate the rotating layer and avoid paint work on its labels. */
+#luckyWheelPanel .wheelDisc{will-change:transform;transform:translateZ(0)}
+#luckyWheelPanel .wheelPrizeLabel{backface-visibility:hidden}
+#luckyWheelPanel .wheelRobot{touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#luckyWheelPanel .wheelRobotImage{pointer-events:none}
+.mlbbExtraCategory .mlbbCategoryImage{width:54px;height:54px;object-fit:contain}
 </style>
 
 </body>
