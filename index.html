@@ -2550,7 +2550,7 @@ html{scroll-padding-top:72px!important}
           </div>
         </section>
       </div>
-      <div class="checkoutPaymentChooser"><span>طريقة الدفع</span><div class="checkoutPaymentOptions"><label class="checkoutWalletChoice"><input type="radio" name="checkoutPaymentChoice" value="wallet"> رصيد المحفظة <span id="checkoutWalletBalanceLabel" class="checkoutWalletBalanceLabel">—</span></label><label><input type="radio" name="checkoutPaymentChoice" value="direct"> دفع مباشر</label><label class="zenithPointsChoice" for="checkoutUsePoints"><input type="checkbox" id="checkoutUsePoints"> <span>استخدام نقاط زينيث</span> <strong id="checkoutPointsBalanceLabel">0 نقطة</strong></label></div><div id="checkoutPointsInfo" class="checkoutPointsInfo" aria-live="polite">اختر عدد النقاط التي تريد استخدامها لخصمها من سعر الطلب.</div><div id="checkoutPointsAmountWrap" hidden><label for="checkoutPointsAmount">عدد النقاط المستخدمة</label><input id="checkoutPointsAmount" type="number" min="0" step="0.01" value="0" inputmode="decimal"><small id="checkoutPointsValuePreview"></small></div><div id="directPaymentFields" hidden><p class="muted">اختر وسيلة الدفع لإظهار نافذة التحويل.</p><div class="checkoutPaymentOptions checkoutDirectProviders"><label data-direct-currency="IQD"><input type="radio" name="checkoutDirectProvider" value="asiacell"> آسياسيل</label><label data-direct-currency="IQD"><input type="radio" name="checkoutDirectProvider" value="mastercard"> ماستركارد</label><label data-direct-currency="USD"><input type="radio" name="checkoutDirectProvider" value="binance"> Binance (USD)</label></div><div id="checkoutDirectModal" class="zenithModalOverlay checkoutDirectModal" hidden aria-hidden="true"><section class="zenithConfirmCard checkoutDirectModalCard" role="dialog" aria-modal="true" aria-labelledby="checkoutDirectModalTitle"><h3 id="checkoutDirectModalTitle">بيانات الدفع المباشر</h3><button type="button" class="secondary checkoutDirectModalClose" id="closeCheckoutDirectModal">إلغاء</button><div id="checkoutPaymentInfo" class="notice depositPaymentCard" aria-live="polite" hidden></div><div id="checkoutAsiacellCardGroup" hidden><label for="checkoutAsiacellCardNumber">ادخل رقم الكارت فقط</label><input id="checkoutAsiacellCardNumber" type="text" inputmode="numeric" autocomplete="off" maxlength="24" pattern="[0-9]{10,24}" placeholder="رقم كارت آسياسيل"><p class="depositAsiacellHelp">إذا كان التحويل عن طريق رقم الهاتف يرجى التواصل مع دعم المتجر.</p></div><div id="checkoutMastercardAmountGroup" hidden><label for="checkoutMastercardAmount">المبلغ المراد تحويله (دينار عراقي)</label><input id="checkoutMastercardAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="أدخل مبلغ التحويل"><label for="proofFile">صورة إثبات الدفع</label><input id="proofFile" type="file" accept="image/*"><label for="transactionRef">رقم التحويل (اختياري)</label><input id="transactionRef" type="text" maxlength="100" placeholder="رقم العملية أو مرجع التحويل"></div></section></div></div></div>
+      <div class="checkoutPaymentChooser"><span>طريقة الدفع</span><div class="checkoutPaymentOptions"><label class="checkoutWalletChoice"><input type="radio" name="checkoutPaymentChoice" value="wallet"> رصيد المحفظة <span id="checkoutWalletBalanceLabel" class="checkoutWalletBalanceLabel">—</span></label><label><input type="radio" name="checkoutPaymentChoice" value="direct"> دفع مباشر</label><label class="zenithPointsChoice" for="checkoutUsePoints"><input type="checkbox" id="checkoutUsePoints"> <span>استخدام نقاط زينيث</span> <strong id="checkoutPointsBalanceLabel">0 نقطة</strong></label></div><div id="checkoutPointsAmountWrap" hidden><label for="checkoutPointsAmount">عدد النقاط المستخدمة</label><input id="checkoutPointsAmount" type="number" min="0" step="0.01" value="0" inputmode="decimal"><small id="checkoutPointsValuePreview"></small></div><div id="directPaymentFields" hidden><p class="muted">اختر وسيلة الدفع لإظهار نافذة التحويل.</p><div class="checkoutPaymentOptions checkoutDirectProviders"><label data-direct-currency="IQD"><input type="radio" name="checkoutDirectProvider" value="asiacell"> آسياسيل</label><label data-direct-currency="IQD"><input type="radio" name="checkoutDirectProvider" value="mastercard"> ماستركارد</label><label data-direct-currency="USD"><input type="radio" name="checkoutDirectProvider" value="binance"> Binance (USD)</label></div><div id="checkoutDirectModal" class="zenithModalOverlay checkoutDirectModal" hidden aria-hidden="true"><section class="zenithConfirmCard checkoutDirectModalCard" role="dialog" aria-modal="true" aria-labelledby="checkoutDirectModalTitle"><h3 id="checkoutDirectModalTitle">بيانات الدفع المباشر</h3><button type="button" class="secondary checkoutDirectModalClose" id="closeCheckoutDirectModal">إلغاء</button><div id="checkoutPaymentInfo" class="notice depositPaymentCard" aria-live="polite" hidden></div><div id="checkoutAsiacellCardGroup" hidden><label for="checkoutAsiacellCardNumber">ادخل رقم الكارت فقط</label><input id="checkoutAsiacellCardNumber" type="text" inputmode="numeric" autocomplete="off" maxlength="24" pattern="[0-9]{10,24}" placeholder="رقم كارت آسياسيل"><p class="depositAsiacellHelp">إذا كان التحويل عن طريق رقم الهاتف يرجى التواصل مع دعم المتجر.</p></div><div id="checkoutMastercardAmountGroup" hidden><label for="checkoutMastercardAmount">المبلغ المراد تحويله (دينار عراقي)</label><input id="checkoutMastercardAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="أدخل مبلغ التحويل"><label for="proofFile">صورة إثبات الدفع</label><input id="proofFile" type="file" accept="image/*"><label for="transactionRef">رقم التحويل (اختياري)</label><input id="transactionRef" type="text" maxlength="100" placeholder="رقم العملية أو مرجع التحويل"></div></section></div></div></div>
       <input id="paymentMethod" type="hidden" value="wallet">
       <button type="submit" id="submitOrderBtn">إتمام الطلب</button>
       <button type="button" class="secondary" id="cancelPurchase">إلغاء</button>
@@ -3727,11 +3727,17 @@ function renderPopularProducts() {
   });
 }
 
-function getCheckoutPointsRate(){
-  const code = zenithWalletCurrency || "IQD";
-  return code === "IQD" ? 1520 : (ZENITH_USD_EXCHANGE_RATES[code] || 1);
-}
+// Checkout product totals and the order RPC use IQD as their base unit.
+// 75 points = 1 USD; convert that USD value to IQD before subtracting it.
+function getCheckoutPointsRate(){ return 1520; }
 function getCheckoutPointsValue(points){ return Math.max(0, Number(points||0)) / 75 * getCheckoutPointsRate(); }
+function getCheckoutPointsDisplayValue(points){
+  const code = zenithWalletCurrency || "IQD";
+  const usdValue = Math.max(0, Number(points||0)) / 75;
+  const rate = code === "IQD" ? 1520 : (ZENITH_USD_EXCHANGE_RATES[code] || 1);
+  const digits = ["IQD","YER","SYP"].includes(code) ? 0 : (["KWD","JOD","OMR","BHD"].includes(code) ? 3 : 2);
+  return `${(usdValue * rate).toLocaleString("en-US",{minimumFractionDigits:0,maximumFractionDigits:digits})} ${code}`;
+}
 function updateCheckoutPointsUI(){
   const enabled = !!el("checkoutUsePoints")?.checked;
   const wrap = el("checkoutPointsAmountWrap");
@@ -3743,11 +3749,10 @@ function updateCheckoutPointsUI(){
   const amount = Math.max(0, Number(el("checkoutPointsAmount")?.value||0));
   const summary = getCheckoutSummary();
   const beforeDiscount = Math.max(0, Math.round(summary.total * (1-getCheckoutDiscountRate())));
-  const value = Math.min(beforeDiscount, getCheckoutPointsValue(Math.min(amount,checkoutPointsBalance)));
+  const usedPoints = Math.min(amount,checkoutPointsBalance);
+  const valueIQD = Math.min(beforeDiscount, getCheckoutPointsValue(usedPoints));
   const preview = el("checkoutPointsValuePreview");
-  if (preview) preview.textContent = `قيمة الخصم: ${formatStorePrice(value)} — السعر بعد النقاط: ${formatStorePrice(Math.max(0,beforeDiscount-value))}`;
-  const info = el("checkoutPointsInfo");
-  if (info) info.textContent = checkoutPointsLoading ? "جارٍ تحميل رصيد النقاط..." : `رصيدك ${Number(checkoutPointsBalance||0).toFixed(2)} نقطة. كل 75 نقطة = 1 USD. يتم تطبيق الخصم على إجمالي الطلب.`;
+  if (preview) preview.textContent = `قيمة الخصم: ${getCheckoutPointsDisplayValue(usedPoints)} — السعر بعد النقاط: ${formatStorePrice(Math.max(0,beforeDiscount-valueIQD))}`;
 }
 async function loadCheckoutPointsBalance(){
   if(checkoutPointsLoading)return;
@@ -9203,6 +9208,37 @@ html body header, body > header, header#mainHeader, header.siteHeader {
 .mlbbExtraCategory .mlbbCategoryImage{width:54px;height:54px;object-fit:contain}
 </style>
 
+
+<style id="zenith-always-visible-fixed-header-final">
+  /* Fixed, not sticky: remains pinned to the viewport at every scroll position. */
+  body > header {
+    position: fixed !important;
+    top: 0 !important; left: 0 !important; right: 0 !important;
+    width: 100% !important; z-index: 2147483000 !important;
+    transform: none !important; margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+  html { scroll-padding-top: var(--zenith-fixed-header-height, 86px) !important; }
+</style>
+<script id="zenith-fixed-header-layout-final">
+(function(){
+  const header = document.querySelector('body > header');
+  if (!header) return;
+  const syncHeaderSpace = () => {
+    const height = Math.ceil(header.getBoundingClientRect().height || header.offsetHeight || 86);
+    document.documentElement.style.setProperty('--zenith-fixed-header-height', height + 'px');
+    document.body.style.paddingTop = height + 'px';
+  };
+  syncHeaderSpace();
+  if (typeof ResizeObserver !== 'undefined') {
+    const observer = new ResizeObserver(syncHeaderSpace);
+    observer.observe(header);
+  }
+  window.addEventListener('resize', syncHeaderSpace, {passive:true});
+  window.addEventListener('orientationchange', syncHeaderSpace, {passive:true});
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncHeaderSpace).catch(()=>{});
+})();
+</script>
 </body>
 
 
