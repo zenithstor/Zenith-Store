@@ -2476,19 +2476,25 @@ html{scroll-padding-top:72px!important}
       <div><span>رصيد المحفظة</span><strong id="zenithAccountWalletValue">—</strong></div>
     </div>
     <div class="zenithAvatarPreviewOverlay" id="zenithAvatarPreviewOverlay" hidden><button type="button" id="closeAvatarPreview" aria-label="إغلاق">×</button><img id="zenithAvatarPreviewImage" alt="الصورة الشخصية بالحجم الكامل"></div>
-    <div class="accountStatsGrid"><span id="accountInviteCode" hidden>—</span><span id="accountTotalUsed" hidden>0</span><div class="accountStat"><span>إجمالي الطلبات</span><strong id="accountOrderCount">—</strong></div><div class="accountStat"><span>نقاط زينيث</span><strong id="accountZenithPoints">—</strong></div><div class="accountStat"><span>كاش باك</span><strong id="accountCashbackValue">قريباً</strong></div></div><div class="accountInformationCard">
-      <h3>معلومات الحساب</h3>
-      <div class="accountInfoRow accountDisplayNameRow"><span>اسم الحساب</span><div class="accountDisplayNameValue"><strong id="accountFullName">—</strong><button type="button" class="accountEditIcon" id="editAccountNameBtn" aria-label="تعديل اسم الحساب" title="تعديل">✎</button></div></div>
-      <div class="accountNameEditor" id="accountNameEditor" hidden><button type="button" class="accountEditModalClose" data-edit-close="accountNameEditor" aria-label="إغلاق">×</button><input id="accountNameInput" type="text" maxlength="32" placeholder="اكتب اسم الحساب الجديد"><button type="button" id="saveAccountNameBtn">حفظ الاسم</button><small id="accountNameCooldown"></small></div>
-      <div class="accountInfoRow"><span>اسم المستخدم</span><div class="accountUsernameValue"><strong id="accountUsername">—</strong><button type="button" class="accountEditIcon" id="editAccountUsernameBtn" aria-label="تعديل اسم المستخدم" title="تعديل">✎</button></div></div><div class="accountUsernameEditor" id="accountUsernameEditor" hidden><button type="button" class="accountEditModalClose" data-edit-close="accountUsernameEditor" aria-label="إغلاق">×</button><input id="accountUsernameInput" type="text" maxlength="24" autocomplete="username" placeholder="اسم المستخدم الجديد"><button type="button" id="saveAccountUsernameBtn">حفظ</button><small id="accountUsernameCooldown"></small></div>
-      <div class="accountInfoRow"><span>البريد الإلكتروني</span><strong id="accountEmail">—</strong></div>
-      <div class="accountInfoRow accountPhoneRow">
-        <span>رقم الهاتف <small>(اختياري)</small></span>
-        <div class="accountPhoneValue"><strong id="accountPhoneDisplay">غير مضاف</strong><button type="button" class="accountEditIcon" id="addAccountPhone" aria-label="تعديل رقم الهاتف" title="تعديل">✎</button></div>
-        <div class="accountPhoneEditor" id="accountPhoneEditor" hidden><input id="accountPhoneInput" type="tel" inputmode="tel" maxlength="24" placeholder="أدخل رقم هاتفك اختيارياً"><button type="button" id="saveAccountPhone">حفظ</button></div>
+    <div class="accountStatsGrid"><span id="accountInviteCode" hidden>—</span><span id="accountTotalUsed" hidden>0</span><div class="accountStat"><span>إجمالي الطلبات</span><strong id="accountOrderCount">—</strong></div><div class="accountStat"><span>نقاط زينيث</span><strong id="accountZenithPoints">—</strong></div><div class="accountStat"><span>كاش باك</span><strong id="accountCashbackValue">قريباً</strong></div></div>    <div class="accountInformationCard zenithPersonalInfoCard" id="zenithPersonalInfoCard">
+      <h3>المعلومات الشخصية</h3>
+      <div class="zenithPersonalFields">
+        <label class="zenithPersonalField"><span>الاسم</span><div class="zenithPersonalInputWrap"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#96969e" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.8-3.7 3.3-5.5 7.5-5.5s6.7 1.8 7.5 5.5"/></svg><input id="zenithEditFullName" type="text" maxlength="32" autocomplete="name" placeholder="الاسم الكامل"></div><small>يفضّل كتابة الاسم ثلاثياً (الاسم الأول واسم العائلة).</small></label>
+        <label class="zenithPersonalField"><span>اسم الحساب</span><div class="zenithPersonalInputWrap zenithUsernameInput"><b>@</b><input id="zenithEditUsername" type="text" maxlength="24" autocomplete="username" placeholder="اسم المستخدم" dir="ltr"></div><small>اسم الحساب دائم ولا يمكن تغييره لاحقاً إلا وفق شروط التغيير المتاحة.</small></label>
+        <label class="zenithPersonalField"><span>البريد الإلكتروني</span><div class="zenithPersonalInputWrap"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#96969e" stroke-width="1.8"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg><input id="zenithEditEmail" type="email" autocomplete="email" placeholder="البريد الإلكتروني" dir="ltr"></div><small>قد يطلب منك تأكيد البريد الإلكتروني الجديد عبر رسالة تصل إلى بريدك.</small></label>
+        <label class="zenithPersonalField"><span>رقم الهاتف</span><div class="zenithPersonalInputWrap zenithPhoneInput"><span class="zenithCountryCode"><b>🇮🇶</b> +964</span><input id="zenithEditPhone" type="tel" inputmode="tel" maxlength="24" placeholder="رقم الهاتف" dir="ltr"></div><small>يمكنك إدخال رقم الهاتف مع رمز الدولة.</small></label>
+        <label class="zenithPersonalField"><span>تاريخ الميلاد</span><div class="zenithPersonalInputWrap"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#96969e" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg><input id="zenithEditBirthDate" type="date"></div></label>
       </div>
-      <div class="accountInfoRow"><span>قيمة نقاط زينيث</span><strong id="accountZenithPointsValue">—</strong></div>
-      <div class="accountInfoRow"><span>عدد الأشخاص الذين استخدموا رمز دعوتك</span><strong id="accountInviteUsers">—</strong></div>
+      <button type="button" id="zenithSavePersonalInfo" class="zenithSavePersonalInfo">حفظ التعديلات</button>
+      <div id="zenithPersonalInfoMsg" class="msg" aria-live="polite"></div>
+      <div class="zenithLegacyAccountFields" aria-hidden="true">
+        <strong id="accountFullName">—</strong><strong id="accountUsername">—</strong><strong id="accountEmail">—</strong><strong id="accountPhoneDisplay">—</strong>
+        <input id="accountNameInput"><input id="accountUsernameInput"><input id="accountPhoneInput">
+        <div id="accountNameEditor" hidden></div><div id="accountUsernameEditor" hidden></div><div id="accountPhoneEditor" hidden></div>
+        <button id="editAccountNameBtn" type="button"></button><button id="saveAccountNameBtn" type="button"></button><button id="editAccountUsernameBtn" type="button"></button><button id="saveAccountUsernameBtn" type="button"></button><button id="addAccountPhone" type="button"></button><button id="saveAccountPhone" type="button"></button>
+        <small id="accountNameCooldown"></small><small id="accountUsernameCooldown"></small>
+      </div>
+      <div class="zenithAdditionalAccountInfo"><div class="accountInfoRow"><span>قيمة نقاط زينيث</span><strong id="accountZenithPointsValue">—</strong></div><div class="accountInfoRow"><span>عدد الأشخاص الذين استخدموا رمز دعوتك</span><strong id="accountInviteUsers">—</strong></div></div>
     </div>
     <button type="button" class="accountLogoutButton" id="accountLogoutButton">تسجيل الخروج</button>
   </section>
@@ -5625,6 +5631,11 @@ async function loadAccountPanel() {
   el("accountPhoneInput").value = savedPhone;
   el("accountPhoneDisplay").textContent = savedPhone || "غير مضاف";
   el("accountPhoneEditor").hidden = true;
+  if (el("zenithEditFullName")) el("zenithEditFullName").value = metadata.full_name || metadata.name || "";
+  if (el("zenithEditUsername")) el("zenithEditUsername").value = metadata.username || "";
+  if (el("zenithEditEmail")) el("zenithEditEmail").value = user.email || "";
+  if (el("zenithEditPhone")) el("zenithEditPhone").value = savedPhone;
+  if (el("zenithEditBirthDate")) el("zenithEditBirthDate").value = metadata.birth_date || "";
   const [ordersResult, walletTotalsResult, zenithResult, profileResult] = await Promise.all([
     db.from("orders").select("id", {count:"exact", head:true}).eq("user_id", user.id),
     db.rpc("get_my_wallet_totals"),
@@ -5672,6 +5683,76 @@ async function loadAccountPanel() {
     msg.textContent = "تم تحميل بيانات حسابك الفعلية."; msg.className = "msg success";
   }
 }
+
+async function saveZenithPersonalInfo() {
+  const btn = el("zenithSavePersonalInfo");
+  const msg = el("zenithPersonalInfoMsg");
+  const fullName = el("zenithEditFullName").value.trim();
+  const username = el("zenithEditUsername").value.trim().replace(/^@/, "").toLowerCase();
+  const email = el("zenithEditEmail").value.trim();
+  const phone = el("zenithEditPhone").value.trim();
+  const birthDate = el("zenithEditBirthDate").value;
+  const {data: authData, error: authError} = await db.auth.getUser();
+  const user = authData?.user;
+  if (authError || !user) { msg.textContent = "سجّل الدخول أولاً لحفظ بياناتك."; msg.className = "msg error"; return; }
+  const meta = user.user_metadata || {};
+  const oldName = meta.full_name || meta.name || "";
+  const oldUsername = (meta.username || "").toLowerCase();
+  if ((fullName && (fullName.length < 2 || fullName.length > 32)) || (!fullName && oldName)) { msg.textContent = "الاسم يجب أن يكون بين حرفين و32 حرفاً."; msg.className = "msg error"; return; }
+  if ((username && !/^[a-z0-9_]{3,24}$/.test(username)) || (!username && oldUsername)) { msg.textContent = "اسم الحساب يجب أن يكون 3–24 حرفاً إنجليزياً أو رقماً أو _."; msg.className = "msg error"; return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = "أدخل بريداً إلكترونياً صحيحاً."; msg.className = "msg error"; return; }
+  if (phone && !/^[+0-9()\-\s]{7,24}$/.test(phone)) { msg.textContent = "رقم الهاتف غير صحيح."; msg.className = "msg error"; return; }
+  if (birthDate && (Number.isNaN(Date.parse(birthDate)) || new Date(birthDate + "T00:00:00") > new Date())) { msg.textContent = "تحقق من تاريخ الميلاد."; msg.className = "msg error"; return; }
+  const nameChanged = fullName !== oldName;
+  const usernameChanged = username !== oldUsername;
+  const emailChanged = email !== (user.email || "");
+  if (nameChanged && meta.name_changed_at && Date.now() - new Date(meta.name_changed_at).getTime() < 86400000) { msg.textContent = "لا يمكن تغيير الاسم الآن؛ انتهت مهلة التغيير بعد يوم واحد."; msg.className = "msg error"; return; }
+  if (usernameChanged && meta.username_changed_at && Date.now() - new Date(meta.username_changed_at).getTime() < 14 * 86400000) { msg.textContent = "لا يمكن تغيير اسم المستخدم الآن؛ مهلة التغيير 14 يوماً."; msg.className = "msg error"; return; }
+  btn.disabled = true; btn.textContent = "جارٍ حفظ التعديلات..."; msg.textContent = "";
+  try {
+    if (nameChanged) {
+      const {error} = await db.rpc("change_my_display_name", {p_display_name: fullName});
+      if (error) throw error;
+    }
+    if (usernameChanged) {
+      const {error} = await db.rpc("change_my_username", {p_username: username});
+      if (error) throw error;
+    }
+    const now = new Date().toISOString();
+    const metadataUpdate = {phone_number: phone || null, birth_date: birthDate || null};
+    if (nameChanged) { metadataUpdate.full_name = fullName; metadataUpdate.name = fullName; metadataUpdate.name_changed_at = now; }
+    if (usernameChanged) { metadataUpdate.username = username; metadataUpdate.username_changed_at = now; }
+    const {error: metadataError} = await db.auth.updateUser({data: metadataUpdate});
+    if (metadataError) throw metadataError;
+    if (emailChanged) {
+      const {error: emailError} = await db.auth.updateUser({email});
+      if (emailError) throw emailError;
+    }
+    const {data: freshData} = await db.auth.getUser();
+    const freshUser = freshData?.user;
+    if (freshUser) {
+      const profilePayload = {user_id:freshUser.id,display_name:fullName || null,updated_at:now};
+      if (username) profilePayload.username = username;
+      const {error: profileError} = await db.from("customer_public_profiles").upsert(profilePayload,{onConflict:"user_id"});
+      if (profileError) console.warn("Could not sync public profile", profileError);
+      el("accountFullName").textContent = fullName;
+      el("accountUsername").textContent = "@" + username;
+      el("accountPhoneDisplay").textContent = phone || "غير مضاف";
+      el("accountEmail").textContent = emailChanged ? (freshUser.email || email) : email;
+      el("zenithProfileDisplayName").textContent = fullName;
+      el("zenithProfileUsername").textContent = "@" + username;
+      await updateHeaderAccountAvatar(freshUser);
+    }
+    msg.textContent = emailChanged ? "تم حفظ البيانات. أرسلنا رسالة لتأكيد البريد الإلكتروني الجديد؛ سيبقى البريد الحالي فعالاً حتى التأكيد." : "تم حفظ التعديلات بنجاح.";
+    msg.className = "msg success";
+    if (nameChanged) { el("accountNameCooldown").textContent = "يمكن تغيير الاسم بعد يوم واحد."; el("editAccountNameBtn").disabled = true; }
+    if (usernameChanged) { el("accountUsernameCooldown").textContent = "يمكن تغيير اسم المستخدم بعد 14 يوماً."; el("editAccountUsernameBtn").disabled = true; }
+  } catch (error) {
+    msg.textContent = error?.message || "تعذر حفظ التعديلات. حاول مرة أخرى.";
+    msg.className = "msg error";
+  } finally { btn.disabled = false; btn.textContent = "حفظ التعديلات"; }
+}
+el("zenithSavePersonalInfo")?.addEventListener("click", saveZenithPersonalInfo);
 
 async function saveAccountPhone() {
   const button = el("saveAccountPhone"), phone = el("accountPhoneInput").value.trim();
@@ -9500,6 +9581,31 @@ h1,h2,h3,h4,h5,strong,b,label,.brand,.navLabel,.faqQuestion,.accountStat strong,
 .zenithFooterV2 .footerCopyright{background:#050b16!important;background-image:none!important}
 </style>
 
+
+<style id="zenith-personal-info-card-final">
+#accountPanel .zenithPersonalInfoCard{box-sizing:border-box!important;width:100%!important;margin:16px 0 18px!important;padding:28px 24px 26px!important;border:1px solid rgba(255,255,255,.075)!important;border-radius:26px!important;background:#111114!important;box-shadow:0 12px 32px rgba(0,0,0,.24)!important;color:#f5f5f7!important;direction:rtl!important;text-align:right!important}
+#accountPanel .zenithPersonalInfoCard>h3{margin:0 0 30px!important;color:#f7f7f8!important;font-size:23px!important;font-weight:900!important;line-height:1.4!important}
+#accountPanel .zenithPersonalFields{display:flex!important;flex-direction:column!important;gap:27px!important}
+#accountPanel .zenithPersonalField{display:flex!important;flex-direction:column!important;gap:10px!important;margin:0!important;color:#a7a7ad!important;font-size:15px!important;font-weight:800!important}
+#accountPanel .zenithPersonalInputWrap{position:relative!important;display:flex!important;align-items:center!important;box-sizing:border-box!important;width:100%!important;min-height:68px!important;padding:0 18px!important;border:1px solid #303036!important;border-radius:23px!important;background:#17171b!important;direction:rtl!important}
+#accountPanel .zenithPersonalInputWrap input{display:block!important;flex:1 1 auto!important;min-width:0!important;width:100%!important;height:66px!important;margin:0!important;padding:0 8px!important;border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;color:#f3f3f5!important;font-family:inherit!important;font-size:17px!important;font-weight:500!important;text-align:right!important;direction:rtl!important}
+#accountPanel .zenithPersonalInputWrap input::placeholder{color:#85858d!important;opacity:1!important}
+#accountPanel .zenithPersonalInputWrap>svg{flex:0 0 25px!important;width:25px!important;height:25px!important;fill:none!important;stroke:#96969e!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important;margin-inline-start:12px!important}
+#accountPanel .zenithPersonalInputWrap.zenithUsernameInput{padding-inline-start:18px!important;padding-inline-end:0!important}
+#accountPanel .zenithUsernameInput>b{display:grid!important;place-items:center!important;flex:0 0 54px!important;height:42px!important;border-right:1px solid #33333a!important;color:#a5a5ad!important;font-size:21px!important}
+#accountPanel .zenithPersonalInputWrap.zenithUsernameInput input{direction:ltr!important;text-align:left!important;padding-left:16px!important}
+#accountPanel .zenithPersonalInputWrap.zenithPhoneInput input{direction:ltr!important;text-align:left!important}
+#accountPanel .zenithCountryCode{direction:ltr!important;display:flex!important;align-items:center!important;gap:7px!important;flex:0 0 auto!important;padding:0 12px!important;border-left:1px solid #33333a!important;color:#f2f2f4!important;font-size:15px!important;font-weight:850!important;white-space:nowrap!important}
+#accountPanel .zenithPersonalField small{display:block!important;margin:0!important;color:#85858d!important;font-size:13px!important;font-weight:500!important;line-height:1.65!important}
+#accountPanel .zenithSavePersonalInfo{display:block!important;width:min(100%,355px)!important;min-height:76px!important;margin:30px 0 0 auto!important;padding:14px 25px!important;border:1px solid #07539a!important;border-radius:999px!important;background:#07539a!important;color:#fff!important;font-size:20px!important;font-weight:900!important;box-shadow:0 8px 22px rgba(4,58,110,.25)!important}
+#accountPanel .zenithSavePersonalInfo:disabled{opacity:.65!important}
+#accountPanel .zenithPersonalInfoCard #zenithPersonalInfoMsg{margin-top:12px!important}
+#accountPanel .zenithLegacyAccountFields{display:none!important}
+#accountPanel .zenithAdditionalAccountInfo{margin-top:18px!important;padding-top:8px!important;border-top:1px solid rgba(255,255,255,.08)!important}
+html[data-theme="light"] #accountPanel .zenithPersonalInfoCard{background:#111114!important;color:#f5f5f7!important}
+@media(max-width:430px){#accountPanel .zenithPersonalInfoCard{padding:24px 18px 22px!important;border-radius:24px!important}#accountPanel .zenithPersonalInfoCard>h3{font-size:21px!important;margin-bottom:26px!important}#accountPanel .zenithPersonalFields{gap:24px!important}#accountPanel .zenithPersonalInputWrap{min-height:62px!important;border-radius:20px!important;padding-inline:14px!important}#accountPanel .zenithPersonalInputWrap input{height:60px!important;font-size:16px!important}#accountPanel .zenithPersonalField{font-size:14px!important}#accountPanel .zenithPersonalField small{font-size:12px!important}#accountPanel .zenithSavePersonalInfo{width:min(100%,330px)!important;min-height:68px!important;font-size:18px!important;margin-top:26px!important}}
+</style>
+
 </body>
 
 
@@ -10155,16 +10261,17 @@ html[data-theme="light"] body > header {
 #accountPanel .accountInformationCard{margin-top:8px!important;border-radius:24px!important;}
 #accountPanel #saveAccountNameBtn,#accountPanel #saveAccountUsernameBtn,#accountPanel #saveAccountPhone{background:#07539a!important;border-color:#07539a!important;color:#fff!important;box-shadow:0 5px 14px rgba(4,58,110,.22)!important;}
 #accountPanel #saveAccountNameBtn:hover,#accountPanel #saveAccountUsernameBtn:hover,#accountPanel #saveAccountPhone:hover{background:#063f77!important;border-color:#063f77!important;}
-/* Restore compact account dropdown only; leave its options and actions untouched. */
-.zenithAccountDropdown{width:min(286px,calc(100vw - 28px))!important;padding:10px!important;border-radius:17px!important;}
-.zenithAccountDropdown .zenithDropdownHead{gap:9px!important;padding:7px 8px 10px!important;}
-.zenithAccountDropdown .zenithDropdownHead img{width:36px!important;height:36px!important;}
-.zenithAccountDropdown .zenithDropdownHead strong{font-size:13px!important;}
-.zenithAccountDropdown .zenithDropdownHead small{font-size:10px!important;}
-.zenithAccountDropdown .zenithDropdownGrid{gap:6px!important;}
-.zenithAccountDropdown .zenithDropdownGrid button{min-height:42px!important;padding:7px 8px!important;border-radius:10px!important;font-size:11px!important;}
-.zenithAccountDropdown .zenithDropdownGrid button span{font-size:14px!important;}
-.zenithAccountDropdown .zenithDropdownLogout{min-height:39px!important;height:39px!important;margin-top:5px!important;border-radius:10px!important;font-size:12px!important;}
+/* Restore compact account dropdown only; preserve every existing option and handler. */
+#zenithAccountDropdown.zenithAccountDropdown{width:min(266px,calc(100vw - 24px))!important;max-width:266px!important;padding:9px!important;border-radius:16px!important;}
+#zenithAccountDropdown .zenithDropdownHead{min-height:54px!important;gap:8px!important;padding:4px 5px 8px!important;}
+#zenithAccountDropdown .zenithDropdownHead img,#zenithAccountDropdown .zenithDropdownHead:has(img[hidden])::before{width:38px!important;height:38px!important;min-width:38px!important;flex-basis:38px!important;font-size:20px!important;}
+#zenithAccountDropdown .zenithDropdownHead strong{font-size:13px!important;}
+#zenithAccountDropdown .zenithDropdownHead small{font-size:10px!important;}
+#zenithAccountDropdown .zenithDropdownGrid{gap:6px!important;padding:8px 0 8px!important;}
+#zenithAccountDropdown .zenithDropdownGrid button{min-height:42px!important;height:auto!important;padding:6px 6px!important;border-radius:10px!important;font-size:11px!important;gap:5px!important;}
+#zenithAccountDropdown .zenithDropdownGrid button span{font-size:14px!important;}
+#zenithAccountDropdown .zenithDropdownLogout{min-height:38px!important;height:38px!important;margin-top:2px!important;padding:6px!important;border-radius:10px!important;font-size:12px!important;}
+@media(max-width:420px){#zenithAccountDropdown.zenithAccountDropdown{width:min(266px,calc(100vw - 20px))!important;max-width:266px!important;padding:9px!important}#zenithAccountDropdown .zenithDropdownHead{min-height:54px!important;margin:0!important;padding:4px 5px 8px!important}#zenithAccountDropdown .zenithDropdownHead img,#zenithAccountDropdown .zenithDropdownHead:has(img[hidden])::before{width:38px!important;height:38px!important;min-width:38px!important;flex-basis:38px!important}#zenithAccountDropdown .zenithDropdownGrid{gap:6px!important;padding:8px 0!important}#zenithAccountDropdown .zenithDropdownGrid button{min-height:42px!important;padding:6px!important;font-size:11px!important;border-radius:10px!important}#zenithAccountDropdown .zenithDropdownGrid button span{font-size:14px!important}#zenithAccountDropdown .zenithDropdownLogout{min-height:38px!important;height:38px!important;font-size:12px!important;border-radius:10px!important}}
 /* Restore the dark solid footer background removed by an earlier override. */
 footer.storeFooter.zenithFooterV2{background:#080d18!important;background-color:#080d18!important;background-image:none!important;border-top:1px solid #1e2d43!important;box-shadow:none!important;}
 footer.storeFooter.zenithFooterV2 .footerBrand,footer.storeFooter.zenithFooterV2 .footerColumns,footer.storeFooter.zenithFooterV2 .footerGroup,footer.storeFooter.zenithFooterV2 .footerGroup h3,footer.storeFooter.zenithFooterV2 .footerLinks{background:transparent!important;background-color:transparent!important;background-image:none!important;}
