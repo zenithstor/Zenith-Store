@@ -9365,6 +9365,79 @@ h1,h2,h3,h4,h5,strong,b,label,.brand,.navLabel,.faqQuestion,.accountStat strong,
 @media(max-width:420px){.zenithAccountDropdown{width:min(278px,calc(100vw - 20px))!important}.zenithDropdownGrid button{height:42px!important;min-height:42px!important;font-size:10px!important}.zenithFooterV2 .footerColumns{gap:16px 12px!important}.zenithFooterV2 .footerLinks a,.zenithFooterV2 .footerLinks button{font-size:10.8px!important}}
 @media(prefers-reduced-motion:reduce){#luckyWheelPanel .wheelStage:before,#luckyWheelPanel .wheelStage:after{animation:none!important}}
 </style>
+
+<style id="zenith-account-interior-correction-20261130">
+/* Restore compact sizing only; keep the existing account-menu options and actions intact. */
+#zenithAccountDropdown.zenithAccountDropdown,.zenithAccountDropdown{
+  width:min(292px,calc(100vw - 24px))!important;max-width:292px!important;
+  padding:10px!important;border-radius:18px!important;
+}
+#zenithAccountDropdown .zenithDropdownHead,.zenithAccountDropdown .zenithDropdownHead{
+  min-height:54px!important;padding:3px 4px 8px!important;gap:9px!important;
+}
+#zenithAccountDropdown .zenithDropdownHead img,.zenithAccountDropdown .zenithDropdownHead img{
+  width:42px!important;height:42px!important;min-width:42px!important;flex:0 0 42px!important;
+}
+#zenithAccountDropdown .zenithDropdownHead strong,.zenithAccountDropdown .zenithDropdownHead strong{font-size:14px!important}
+#zenithAccountDropdown .zenithDropdownGrid,.zenithAccountDropdown .zenithDropdownGrid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;padding:9px 0!important;
+}
+#zenithAccountDropdown .zenithDropdownGrid button,.zenithAccountDropdown .zenithDropdownGrid button{
+  min-height:43px!important;height:43px!important;padding:6px 7px!important;gap:6px!important;
+  border-radius:12px!important;font-size:11px!important;line-height:1.25!important;
+}
+#zenithAccountDropdown .zenithDropdownGrid button span,.zenithAccountDropdown .zenithDropdownGrid button span{font-size:15px!important}
+#zenithAccountDropdown .zenithDropdownLogout,.zenithAccountDropdown .zenithDropdownLogout{
+  min-height:42px!important;height:42px!important;margin-top:4px!important;
+  border-radius:12px!important;font-size:13px!important;
+}
+
+/* Account interior: three full-width cards, like the supplied account-page reference.
+   Keep Zenith's existing blue/dark palette; no copied icons or reference colors. */
+#accountPanel .accountStatsGrid{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  gap:11px!important;width:100%!important;margin:18px 0 22px!important;padding:0!important;
+}
+#accountPanel .accountStatsGrid .accountStat{
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  justify-content:center!important;gap:7px!important;box-sizing:border-box!important;
+  width:100%!important;min-width:0!important;min-height:88px!important;height:auto!important;
+  padding:15px 19px!important;border:1px solid rgba(105,178,239,.24)!important;
+  border-radius:20px!important;
+  background:linear-gradient(112deg,rgba(8,22,40,.96),rgba(12,34,57,.96))!important;
+  color:#f4f8ff!important;box-shadow:0 5px 16px rgba(0,0,0,.16)!important;text-align:right!important;
+}
+#accountPanel .accountStatsGrid .accountStat span{
+  display:block!important;width:100%!important;color:#aebfd2!important;
+  font-size:14px!important;line-height:1.45!important;font-weight:800!important;text-align:right!important;
+}
+#accountPanel .accountStatsGrid .accountStat strong{
+  display:block!important;width:100%!important;color:#f5f9ff!important;
+  font-size:21px!important;line-height:1.4!important;font-weight:950!important;
+  text-align:right!important;overflow-wrap:anywhere!important;
+}
+/* Existing personal-information fields and editing actions remain unchanged. */
+#accountPanel .accountInformationCard{margin-top:8px!important}
+#accountPanel #saveAccountNameBtn,#accountPanel #saveAccountUsernameBtn,#accountPanel #saveAccountPhone{
+  background:#064b91!important;border:1px solid #064b91!important;color:#fff!important;
+  box-shadow:0 4px 12px rgba(4,66,130,.24)!important;
+}
+#accountPanel #saveAccountNameBtn:hover,#accountPanel #saveAccountUsernameBtn:hover,#accountPanel #saveAccountPhone:hover{
+  background:#053d78!important;border-color:#053d78!important;
+}
+@media(max-width:420px){
+  #accountPanel .accountStatsGrid{gap:9px!important;margin:15px 0 18px!important}
+  #accountPanel .accountStatsGrid .accountStat{min-height:82px!important;padding:13px 16px!important;border-radius:18px!important}
+  #accountPanel .accountStatsGrid .accountStat span{font-size:13px!important}
+  #accountPanel .accountStatsGrid .accountStat strong{font-size:19px!important}
+}
+</style>
+<style id="zenith-bottom-solid-background-restored">
+/* Restore the solid, image-free background below the site's final information. */
+.zenithFooterV2{background:#050b16!important;background-image:none!important}
+.zenithFooterV2 .footerCopyright{background:#050b16!important;background-image:none!important}
+</style>
+
 </body>
 
 
