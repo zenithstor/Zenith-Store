@@ -2080,6 +2080,9 @@ html{scroll-padding-top:72px!important}
 
 
 
+
+
+
 </head>
 <body>
 <header>
@@ -2449,10 +2452,28 @@ html{scroll-padding-top:72px!important}
     <h2>حسابي</h2>
     <button type="button" class="secondary backBtn" id="accountBackHome">← الرئيسية</button>
     <div id="accountPanelMsg" class="msg" aria-live="polite">جارٍ تحميل بيانات الحساب...</div>
-    <div class="accountProfileEditor accountProfileEditorCentered">
-      <button type="button" class="accountAvatarWrap" id="accountAvatarButton" aria-label="تغيير الصورة الشخصية"><img id="accountAvatarPreview" alt="الصورة الشخصية" src="" hidden><span id="accountAvatarFallback">Z</span></button>
+    <div class="zenithAccountProfileCard" id="zenithAccountProfileCard">
+      <div class="zenithAccountProfileTop">
+        <div class="zenithAccountProfileIdentity">
+          <strong id="zenithProfileDisplayName">—</strong>
+          <span id="zenithProfileUsername">@—</span>
+          <span id="zenithProfileJoined">عضو منذ —</span>
+          <span id="zenithProfileBirthday" hidden></span>
+        </div>
+        <div class="zenithAccountAvatarColumn">
+          <button type="button" class="accountAvatarWrap" id="accountAvatarButton" aria-label="تغيير الصورة الشخصية"><img id="accountAvatarPreview" alt="الصورة الشخصية" src="" hidden><span id="accountAvatarFallback">Z</span><i aria-hidden="true">✎</i></button>
+        </div>
+      </div>
+      <div class="zenithAccountAvatarActions">
+        <button type="button" id="zenithUploadAvatarBtn">رفع صورة</button>
+        <button type="button" id="zenithRemoveAvatarBtn">حذف</button>
+      </div>
       <input id="accountAvatarFile" type="file" accept="image/*" hidden>
       <div id="accountAvatarMsg" class="msg" aria-live="polite"></div>
+    </div>
+    <div class="zenithAccountWalletCard" id="zenithAccountWalletCard">
+      <span class="zenithAccountWalletIcon" aria-hidden="true">▣</span>
+      <div><span>رصيد المحفظة</span><strong id="zenithAccountWalletValue">—</strong></div>
     </div>
     <div class="zenithAvatarPreviewOverlay" id="zenithAvatarPreviewOverlay" hidden><button type="button" id="closeAvatarPreview" aria-label="إغلاق">×</button><img id="zenithAvatarPreviewImage" alt="الصورة الشخصية بالحجم الكامل"></div>
     <div class="accountStatsGrid"><span id="accountInviteCode" hidden>—</span><span id="accountTotalUsed" hidden>0</span><div class="accountStat"><span>إجمالي الطلبات</span><strong id="accountOrderCount">—</strong></div><div class="accountStat"><span>نقاط زينيث</span><strong id="accountZenithPoints">—</strong></div><div class="accountStat"><span>كاش باك</span><strong id="accountCashbackValue">قريباً</strong></div></div><div class="accountInformationCard">
@@ -5582,6 +5603,24 @@ async function loadAccountPanel() {
   el("editAccountUsernameBtn").disabled = usernameWait > 0;
   el("accountUsernameCooldown").textContent = usernameWait > 0 ? `يمكنك تغيير اسم المستخدم بعد ${Math.ceil(usernameWait/86400000)} يوم.` : "يمكن تغيير اسم المستخدم مرة واحدة كل 14 يوماً.";
   el("accountEmail").textContent = user.email || "—";
+  const profileName = metadata.full_name || metadata.name || user.email?.split("@")[0] || "حساب زينيث";
+  const profileUsername = metadata.username ? "@" + metadata.username : "@" + (user.email?.split("@")[0] || "user");
+  el("zenithProfileDisplayName").textContent = profileName;
+  el("zenithProfileUsername").textContent = profileUsername;
+  const joinedDate = user.created_at ? new Date(user.created_at) : null;
+  el("zenithProfileJoined").textContent = joinedDate && !Number.isNaN(joinedDate.getTime())
+    ? "عضو منذ " + joinedDate.toLocaleDateString("ar-IQ", {year:"numeric",month:"long",day:"numeric"})
+    : "عضو في زينيث";
+  if (metadata.birth_date) {
+    const birthday = new Date(metadata.birth_date + "T00:00:00");
+    if (!Number.isNaN(birthday.getTime())) {
+      const today = new Date(); const next = new Date(today.getFullYear(), birthday.getMonth(), birthday.getDate());
+      if (next < new Date(today.getFullYear(), today.getMonth(), today.getDate())) next.setFullYear(today.getFullYear()+1);
+      const days = Math.ceil((next - new Date(today.getFullYear(),today.getMonth(),today.getDate()))/86400000);
+      el("zenithProfileBirthday").textContent = days === 0 ? "عيد ميلادك اليوم" : `باقي ${days} يوم لعيد ميلادك`;
+      el("zenithProfileBirthday").hidden = false;
+    }
+  } else { el("zenithProfileBirthday").hidden = true; }
   const savedPhone = metadata.phone_number || "";
   el("accountPhoneInput").value = savedPhone;
   el("accountPhoneDisplay").textContent = savedPhone || "غير مضاف";
@@ -5627,6 +5666,9 @@ async function loadAccountPanel() {
     if (el("accountAsiacellBalance")) el("accountAsiacellBalance").textContent = money(totals.asiacell_balance || 0);
     if (el("accountMastercardBalance")) el("accountMastercardBalance").textContent = money(totals.mastercard_balance || 0);
     el("accountTotalUsed").textContent = money(totals.total_used || 0);
+    const walletPill = el("headerWalletBalance");
+    const walletValue = walletPill?.textContent?.trim() || el("headerWalletFullBalance")?.textContent?.trim() || "—";
+    el("zenithAccountWalletValue").textContent = walletValue;
     msg.textContent = "تم تحميل بيانات حسابك الفعلية."; msg.className = "msg success";
   }
 }
@@ -5671,7 +5713,7 @@ el("saveAccountNameBtn")?.addEventListener("click",async()=>{
       },{onConflict:"user_id"});
       if(publicProfileError) console.warn("Could not sync public review name",publicProfileError);
     }
-    el("accountFullName").textContent=value;el("accountNameEditor").hidden=true;
+    el("accountFullName").textContent=value;el("zenithProfileDisplayName").textContent=value;el("accountNameEditor").hidden=true;
     el("accountNameCooldown").textContent="يمكنك تغيير اسم الحساب بعد يوم واحد.";el("editAccountNameBtn").disabled=true;
     await updateHeaderAccountAvatar(authData?.user);
     setMessage("accountPanelMsg","تم تحديث اسم الحساب.","success");
@@ -5698,7 +5740,7 @@ el("saveAccountUsernameBtn")?.addEventListener("click",async()=>{
     const {data:authData,error:metaError}=await db.auth.updateUser({data:{username,username_changed_at:now}});if(metaError)throw metaError;
     const u=authData?.user;
     if(u){const {error:profileError}=await db.from("customer_public_profiles").upsert({user_id:u.id,username,display_name:u.user_metadata?.full_name||u.user_metadata?.name||null,updated_at:now},{onConflict:"user_id"});if(profileError)console.warn(profileError);}
-    el("accountUsername").textContent="@"+username;el("accountUsernameEditor").hidden=true;el("accountUsernameCooldown").textContent="يمكن تغيير اسم المستخدم بعد 14 يوماً.";setMessage("accountPanelMsg","تم تحديث اسم المستخدم.","success");
+    el("accountUsername").textContent="@"+username;el("zenithProfileUsername").textContent="@"+username;el("accountUsernameEditor").hidden=true;el("accountUsernameCooldown").textContent="يمكن تغيير اسم المستخدم بعد 14 يوماً.";setMessage("accountPanelMsg","تم تحديث اسم المستخدم.","success");
   }catch(e){setMessage("accountPanelMsg",e.message||"تعذر تحديث اسم المستخدم.","error");}
   finally{btn.disabled=false;btn.textContent="حفظ";}
 });
@@ -5739,8 +5781,28 @@ async function saveAccountAvatar(file) {
   }
 }
 el("accountAvatarFile")?.addEventListener("change",event=>{const file=event.target.files?.[0];if(file)saveAccountAvatar(file);event.target.value="";});
-const accountAvatarButton = el("accountAvatarButton");
-let avatarLongPressTimer = null, avatarLongPressTriggered = false;
+const zenithAccountWalletObserver = new MutationObserver(() => {
+  const pill = el("headerWalletBalance");
+  if (pill && el("zenithAccountWalletValue")) el("zenithAccountWalletValue").textContent = pill.textContent.trim() || "—";
+});
+if (el("headerWalletBalance")) zenithAccountWalletObserver.observe(el("headerWalletBalance"),{childList:true,subtree:true,characterData:true});
+el("zenithUploadAvatarBtn")?.addEventListener("click",()=>el("accountAvatarFile")?.click());
+el("zenithRemoveAvatarBtn")?.addEventListener("click",async()=>{
+  const button=el("zenithRemoveAvatarBtn"); button.disabled=true;
+  try{
+    const {data,error}=await db.auth.updateUser({data:{avatar_url:null}}); if(error) throw error;
+    const user=data?.user; if(user){
+      const {error:profileError}=await db.from("customer_public_profiles").upsert({user_id:user.id,username:user.user_metadata?.username||null,display_name:user.user_metadata?.full_name||user.user_metadata?.name||null,avatar_url:null,updated_at:new Date().toISOString()},{onConflict:"user_id"});
+      if(profileError) throw profileError;
+    }
+    el("accountAvatarPreview").src=""; el("accountAvatarPreview").hidden=true; el("accountAvatarFallback").hidden=false;
+    el("accountAvatarFallback").textContent=(el("zenithProfileDisplayName").textContent||"Z").slice(0,1).toUpperCase();
+    await updateHeaderAccountAvatar(user||{user_metadata:{avatar_url:null}},"");
+    setMessage("accountAvatarMsg","تم حذف الصورة الشخصية.","success");
+  }catch(error){setMessage("accountAvatarMsg",error.message||"تعذر حذف الصورة.","error");}
+  finally{button.disabled=false;}
+});
+const accountAvatarButton = el("accountAvatarButton"); let avatarLongPressTimer = null, avatarLongPressTriggered = false;
 function showAvatarFullPreview(){
   const src = el("accountAvatarPreview").hidden ? "" : el("accountAvatarPreview").src;
   if (!src) { setMessage("accountAvatarMsg", "أضف صورة شخصية أولاً لعرضها بالحجم الكامل.", "error"); return; }
@@ -10061,3 +10123,50 @@ html[data-theme="light"] body > header {
   else init();
 })();
 </script>
+
+<style id="zenith-account-interior-rebuild-20261130">
+/* Full internal account-page rebuild based on the two supplied screenshots. */
+#accountPanel.zenithAccountPanel{max-width:760px!important;margin-inline:auto!important;padding:18px 14px 30px!important;}
+#accountPanel>.accountProfileEditor{display:none!important}
+#accountPanel .zenithAccountProfileCard{display:block!important;position:relative!important;box-sizing:border-box!important;width:100%!important;margin:16px 0 14px!important;padding:22px 20px 18px!important;border-radius:26px!important;background:#111820!important;border:1px solid rgba(148,163,184,.09)!important;box-shadow:0 12px 30px rgba(0,0,0,.22)!important;direction:rtl!important;}
+#accountPanel .zenithAccountProfileTop{display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:16px!important;min-height:150px!important;}
+#accountPanel .zenithAccountProfileIdentity{display:flex!important;flex:1 1 auto!important;min-width:0!important;flex-direction:column!important;align-items:flex-start!important;gap:9px!important;padding-top:2px!important;text-align:right!important;}
+#accountPanel .zenithAccountBadges{display:flex!important;gap:8px!important;flex-wrap:wrap!important;}
+#accountPanel .zenithAccountMemberBadge{display:inline-flex!important;align-items:center!important;padding:5px 12px!important;border:1px solid rgba(48,139,224,.45)!important;border-radius:999px!important;color:#79b9f3!important;background:rgba(18,76,129,.18)!important;font-size:12px!important;font-weight:800!important;}
+#accountPanel #zenithProfileDisplayName{font-size:22px!important;line-height:1.35!important;font-weight:950!important;color:var(--text,#f4f7fb)!important;overflow-wrap:anywhere!important;}
+#accountPanel #zenithProfileUsername,#accountPanel #zenithProfileJoined,#accountPanel #zenithProfileBirthday{font-size:14px!important;color:var(--muted,#aab3c0)!important;line-height:1.5!important;}
+#accountPanel #zenithProfileBirthday{color:#8abef0!important;}
+#accountPanel .zenithAccountAvatarColumn{flex:0 0 132px!important;display:flex!important;justify-content:center!important;}
+#accountPanel .accountAvatarWrap{position:relative!important;width:124px!important;height:124px!important;min-width:124px!important;border:4px solid #236db2!important;border-radius:50%!important;background:#202b38!important;overflow:visible!important;box-shadow:0 0 0 5px rgba(35,109,178,.10)!important;}
+#accountPanel .accountAvatarWrap img,#accountPanel .accountAvatarWrap #accountAvatarFallback{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important;}
+#accountPanel .accountAvatarWrap i{position:absolute!important;bottom:0!important;left:-5px!important;width:34px!important;height:34px!important;display:grid!important;place-items:center!important;border-radius:50%!important;background:#1765a9!important;color:#fff!important;border:3px solid #111820!important;font-style:normal!important;font-size:15px!important;}
+#accountPanel .zenithAccountAvatarActions{display:flex!important;gap:10px!important;justify-content:flex-start!important;margin-top:15px!important;}
+#accountPanel .zenithAccountAvatarActions button{min-width:112px!important;min-height:43px!important;padding:8px 17px!important;border-radius:999px!important;border:1px solid rgba(148,163,184,.22)!important;background:#151d27!important;color:var(--text,#f4f7fb)!important;font-weight:800!important;font-size:13px!important;}
+#accountPanel #zenithRemoveAvatarBtn{color:#b7c1cf!important;}
+#accountPanel .zenithAccountWalletCard{display:flex!important;align-items:center!important;gap:17px!important;box-sizing:border-box!important;width:100%!important;min-height:112px!important;margin:14px 0 14px!important;padding:20px 22px!important;border-radius:24px!important;background:#111820!important;border:1px solid rgba(148,163,184,.08)!important;direction:rtl!important;}
+#accountPanel .zenithAccountWalletIcon{display:grid!important;place-items:center!important;flex:0 0 62px!important;width:62px!important;height:62px!important;border-radius:18px!important;background:rgba(27,104,173,.20)!important;color:#66b3f5!important;font-size:28px!important;}
+#accountPanel .zenithAccountWalletCard>div{display:flex!important;flex-direction:column!important;gap:6px!important;}
+#accountPanel .zenithAccountWalletCard>div span{font-size:15px!important;color:#aeb9c8!important;}
+#accountPanel .zenithAccountWalletCard strong{font-size:22px!important;font-weight:950!important;color:var(--text,#f4f7fb)!important;direction:ltr!important;text-align:right!important;}
+#accountPanel .accountStatsGrid{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important;width:100%!important;margin:14px 0 24px!important;padding:0!important;}
+#accountPanel .accountStatsGrid .accountStat{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:7px!important;box-sizing:border-box!important;width:100%!important;min-height:100px!important;padding:18px 22px!important;border:1px solid rgba(148,163,184,.08)!important;border-radius:24px!important;background:#111820!important;color:var(--text,#f4f7fb)!important;box-shadow:none!important;text-align:right!important;}
+#accountPanel .accountStatsGrid .accountStat span{display:block!important;width:100%!important;color:#aeb9c8!important;font-size:15px!important;line-height:1.45!important;font-weight:750!important;text-align:right!important;}
+#accountPanel .accountStatsGrid .accountStat strong{display:block!important;width:100%!important;color:var(--text,#f4f7fb)!important;font-size:23px!important;line-height:1.4!important;font-weight:950!important;text-align:right!important;}
+#accountPanel .accountInformationCard{margin-top:8px!important;border-radius:24px!important;}
+#accountPanel #saveAccountNameBtn,#accountPanel #saveAccountUsernameBtn,#accountPanel #saveAccountPhone{background:#07539a!important;border-color:#07539a!important;color:#fff!important;box-shadow:0 5px 14px rgba(4,58,110,.22)!important;}
+#accountPanel #saveAccountNameBtn:hover,#accountPanel #saveAccountUsernameBtn:hover,#accountPanel #saveAccountPhone:hover{background:#063f77!important;border-color:#063f77!important;}
+/* Restore compact account dropdown only; leave its options and actions untouched. */
+.zenithAccountDropdown{width:min(286px,calc(100vw - 28px))!important;padding:10px!important;border-radius:17px!important;}
+.zenithAccountDropdown .zenithDropdownHead{gap:9px!important;padding:7px 8px 10px!important;}
+.zenithAccountDropdown .zenithDropdownHead img{width:36px!important;height:36px!important;}
+.zenithAccountDropdown .zenithDropdownHead strong{font-size:13px!important;}
+.zenithAccountDropdown .zenithDropdownHead small{font-size:10px!important;}
+.zenithAccountDropdown .zenithDropdownGrid{gap:6px!important;}
+.zenithAccountDropdown .zenithDropdownGrid button{min-height:42px!important;padding:7px 8px!important;border-radius:10px!important;font-size:11px!important;}
+.zenithAccountDropdown .zenithDropdownGrid button span{font-size:14px!important;}
+.zenithAccountDropdown .zenithDropdownLogout{min-height:39px!important;height:39px!important;margin-top:5px!important;border-radius:10px!important;font-size:12px!important;}
+/* Restore the dark solid footer background removed by an earlier override. */
+footer.storeFooter.zenithFooterV2{background:#080d18!important;background-color:#080d18!important;background-image:none!important;border-top:1px solid #1e2d43!important;box-shadow:none!important;}
+footer.storeFooter.zenithFooterV2 .footerBrand,footer.storeFooter.zenithFooterV2 .footerColumns,footer.storeFooter.zenithFooterV2 .footerGroup,footer.storeFooter.zenithFooterV2 .footerGroup h3,footer.storeFooter.zenithFooterV2 .footerLinks{background:transparent!important;background-color:transparent!important;background-image:none!important;}
+@media(max-width:430px){#accountPanel.zenithAccountPanel{padding:14px 10px 26px!important}#accountPanel .zenithAccountProfileCard{padding:18px 15px 15px!important;border-radius:22px!important}#accountPanel .zenithAccountProfileTop{gap:8px!important;min-height:132px!important}#accountPanel .zenithAccountAvatarColumn{flex-basis:108px!important}#accountPanel .accountAvatarWrap{width:102px!important;height:102px!important;min-width:102px!important}#accountPanel #zenithProfileDisplayName{font-size:19px!important}#accountPanel #zenithProfileUsername,#accountPanel #zenithProfileJoined,#accountPanel #zenithProfileBirthday{font-size:12px!important}#accountPanel .zenithAccountWalletCard{min-height:96px!important;padding:16px!important;border-radius:21px!important}#accountPanel .zenithAccountWalletIcon{width:54px!important;height:54px!important;flex-basis:54px!important}#accountPanel .accountStatsGrid .accountStat{min-height:88px!important;padding:15px 18px!important;border-radius:21px!important}#accountPanel .accountStatsGrid .accountStat span{font-size:14px!important}#accountPanel .accountStatsGrid .accountStat strong{font-size:21px!important}}
+</style>
