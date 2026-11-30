@@ -10502,3 +10502,90 @@ footer.storeFooter.zenithFooterV2{background:#080d18!important;background-color:
 footer.storeFooter.zenithFooterV2 .footerBrand,footer.storeFooter.zenithFooterV2 .footerColumns,footer.storeFooter.zenithFooterV2 .footerGroup,footer.storeFooter.zenithFooterV2 .footerGroup h3,footer.storeFooter.zenithFooterV2 .footerLinks{background:transparent!important;background-color:transparent!important;background-image:none!important;}
 @media(max-width:430px){#accountPanel.zenithAccountPanel{padding:14px 10px 26px!important}#accountPanel .zenithAccountProfileCard{padding:18px 15px 15px!important;border-radius:22px!important}#accountPanel .zenithAccountProfileTop{gap:8px!important;min-height:132px!important}#accountPanel .zenithAccountAvatarColumn{flex-basis:108px!important}#accountPanel .accountAvatarWrap{width:102px!important;height:102px!important;min-width:102px!important}#accountPanel #zenithProfileDisplayName{font-size:19px!important}#accountPanel #zenithProfileUsername,#accountPanel #zenithProfileJoined,#accountPanel #zenithProfileBirthday{font-size:12px!important}#accountPanel .zenithAccountWalletCard{min-height:96px!important;padding:16px!important;border-radius:21px!important}#accountPanel .zenithAccountWalletIcon{width:54px!important;height:54px!important;flex-basis:54px!important}#accountPanel .accountStatsGrid .accountStat{min-height:88px!important;padding:15px 18px!important;border-radius:21px!important}#accountPanel .accountStatsGrid .accountStat span{font-size:14px!important}#accountPanel .accountStatsGrid .accountStat strong{font-size:21px!important}}
 </style>
+
+
+<style id="zenith-how-corrected-cycle-20261130">
+/* Corrected three-step cycle: wallet -> product -> delivery -> 2s complete hold. */
+#zenithHowSection .zenithHowStep h3{color:#f3f4f7!important;animation:none!important;}
+#zenithHowSection .zenithHowStep .zenithHowStatus{position:relative!important;}
+#zenithHowSection .zenithHowStatus>span{display:block!important;opacity:0;visibility:hidden;}
+#zenithHowSection .zenithHowStatus .how-wait,
+#zenithHowSection .zenithHowStatus .how-active,
+#zenithHowSection .zenithHowStatus .how-done{position:absolute!important;inset:0!important;}
+/* Status text stays in one fixed centered line. */
+#zenithHowSection .zenithWallet .how-active{animation:zh2WalletActive 11s linear infinite!important;}
+#zenithHowSection .zenithWallet .how-done{animation:zh2WalletDone 11s linear infinite!important;}
+#zenithHowSection .zenithProduct .how-wait{animation:zh2ProductWait 11s linear infinite!important;}
+#zenithHowSection .zenithProduct .how-active{animation:zh2ProductActive 11s linear infinite!important;}
+#zenithHowSection .zenithProduct .how-done{animation:zh2ProductDone 11s linear infinite!important;}
+#zenithHowSection .zenithDelivery .how-wait{animation:zh2DeliveryWait 11s linear infinite!important;}
+#zenithHowSection .zenithDelivery .how-active{animation:zh2DeliveryActive 11s linear infinite!important;}
+#zenithHowSection .zenithDelivery .how-done{animation:zh2DeliveryDone 11s linear infinite!important;}
+@keyframes zh2WalletActive{0%,23.99%{opacity:1;visibility:visible}24%,100%{opacity:0;visibility:hidden}}
+@keyframes zh2WalletDone{0%,23.99%{opacity:0;visibility:hidden}24%,90.8%{opacity:1;visibility:visible}90.9%,100%{opacity:0;visibility:hidden}}
+@keyframes zh2ProductWait{0%,23.99%{opacity:1;visibility:visible}24%,100%{opacity:0;visibility:hidden}}
+@keyframes zh2ProductActive{0%,23.99%{opacity:0;visibility:hidden}24%,47.99%{opacity:1;visibility:visible}48%,100%{opacity:0;visibility:hidden}}
+@keyframes zh2ProductDone{0%,47.99%{opacity:0;visibility:hidden}48%,90.8%{opacity:1;visibility:visible}90.9%,100%{opacity:0;visibility:hidden}}
+@keyframes zh2DeliveryWait{0%,47.99%{opacity:1;visibility:visible}48%,100%{opacity:0;visibility:hidden}}
+@keyframes zh2DeliveryActive{0%,47.99%{opacity:0;visibility:hidden}48%,71.99%{opacity:1;visibility:visible}72%,100%{opacity:0;visibility:hidden}}
+@keyframes zh2DeliveryDone{0%,71.99%{opacity:0;visibility:hidden}72%,90.8%{opacity:1;visibility:visible}90.9%,100%{opacity:0;visibility:hidden}}
+/* Titles: only the currently active step is red; completed and upcoming are white. */
+#zenithHowSection .zenithWallet h3{animation:zh2WalletTitle 11s linear infinite!important}
+#zenithHowSection .zenithProduct h3{animation:zh2ProductTitle 11s linear infinite!important}
+#zenithHowSection .zenithDelivery h3{animation:zh2DeliveryTitle 11s linear infinite!important}
+@keyframes zh2WalletTitle{0%,23.99%{color:#ff5965}24%,100%{color:#f3f4f7}}
+@keyframes zh2ProductTitle{0%,23.99%{color:#f3f4f7}24%,47.99%{color:#ff5965}48%,100%{color:#f3f4f7}}
+@keyframes zh2DeliveryTitle{0%,47.99%{color:#f3f4f7}48%,71.99%{color:#ff5965}72%,100%{color:#f3f4f7}}
+/* Red active orbit; green glow and check appear only AFTER each step completes. */
+#zenithHowSection .zenithWalletHalo,
+#zenithHowSection .zenithProductHalo,
+#zenithHowSection .zenithDeliveryHalo{
+  background:radial-gradient(circle,rgba(22,196,145,.36) 0,rgba(22,196,145,.19) 48%,transparent 74%)!important;
+  filter:blur(2px)!important;
+}
+#zenithHowSection .zenithWalletHalo{animation:zh2WalletGreen 11s linear infinite!important}
+#zenithHowSection .zenithProductHalo{animation:zh2ProductGreen 11s linear infinite!important}
+#zenithHowSection .zenithDeliveryHalo{animation:zh2DeliveryGreen 11s linear infinite!important}
+@keyframes zh2WalletGreen{0%,23.99%{opacity:0}24%,90.8%{opacity:1}90.9%,100%{opacity:0}}
+@keyframes zh2ProductGreen{0%,47.99%{opacity:0}48%,90.8%{opacity:1}90.9%,100%{opacity:0}}
+@keyframes zh2DeliveryGreen{0%,71.99%{opacity:0}72%,90.8%{opacity:1}90.9%,100%{opacity:0}}
+#zenithHowSection .zenithWalletIcon{animation:zh2WalletIcon 11s linear infinite!important}
+#zenithHowSection .zenithProductIcon{animation:zh2ProductIcon 11s linear infinite!important}
+#zenithHowSection .zenithDeliveryIcon{animation:zh2DeliveryIcon 11s linear infinite!important}
+@keyframes zh2WalletIcon{0%,23.99%{background:radial-gradient(circle,#292a31,#202127);box-shadow:none}24%,90.8%{background:radial-gradient(circle,#17483e,#202b2b);box-shadow:0 0 15px #17c99a55}90.9%,100%{background:radial-gradient(circle,#292a31,#202127);box-shadow:none}}
+@keyframes zh2ProductIcon{0%,47.99%{background:radial-gradient(circle,#292a31,#202127);box-shadow:none}48%,90.8%{background:radial-gradient(circle,#17483e,#202b2b);box-shadow:0 0 15px #17c99a55}90.9%,100%{background:radial-gradient(circle,#292a31,#202127);box-shadow:none}}
+@keyframes zh2DeliveryIcon{0%,71.99%{background:radial-gradient(circle,#292a31,#202127);box-shadow:none}72%,90.8%{background:radial-gradient(circle,#17483e,#202b2b);box-shadow:0 0 15px #17c99a55}90.9%,100%{background:radial-gradient(circle,#292a31,#202127);box-shadow:none}}
+/* Restore the green check badge INSIDE each circle; the status line also says تمت ✓. */
+#zenithHowSection .zenithHowCheck{display:grid!important;opacity:0;visibility:hidden;transform:scale(.45);animation:none!important;}
+#zenithHowSection .zenithWallet .zenithHowCheck{animation:zh2WalletCheck 11s linear infinite!important}
+#zenithHowSection .zenithProduct .zenithHowCheck{animation:zh2ProductCheck 11s linear infinite!important}
+#zenithHowSection .zenithDelivery .zenithHowCheck{animation:zh2DeliveryCheck 11s linear infinite!important}
+@keyframes zh2WalletCheck{0%,23.99%{opacity:0;visibility:hidden;transform:scale(.45)}24%,90.8%{opacity:1;visibility:visible;transform:scale(1)}90.9%,100%{opacity:0;visibility:hidden;transform:scale(.45)}}
+@keyframes zh2ProductCheck{0%,47.99%{opacity:0;visibility:hidden;transform:scale(.45)}48%,90.8%{opacity:1;visibility:visible;transform:scale(1)}90.9%,100%{opacity:0;visibility:hidden;transform:scale(.45)}}
+@keyframes zh2DeliveryCheck{0%,71.99%{opacity:0;visibility:hidden;transform:scale(.45)}72%,90.8%{opacity:1;visibility:visible;transform:scale(1)}90.9%,100%{opacity:0;visibility:hidden;transform:scale(.45)}}
+/* The red rotating ring is visible only on the step currently being processed. */
+#zenithHowSection .zenithProductRing{animation:zenithRefRing .78s linear infinite,zh2ProductRedRing 11s linear infinite!important}
+#zenithHowSection .zenithDeliveryIcon:before{animation:zenithRefRing .78s linear infinite,zh2DeliveryRedRing 11s linear infinite!important}
+#zenithHowSection .zenithWalletOrbit{animation-play-state:running!important}
+#zenithHowSection .zenithWalletOrbitA{animation:zenithWalletArc 1.15s linear infinite,zh2WalletOrbit 11s linear infinite!important}
+#zenithHowSection .zenithWalletOrbitB{animation:zenithWalletArc 1.45s linear infinite reverse,zh2WalletOrbit 11s linear infinite!important}
+@keyframes zh2WalletOrbit{0%,23.99%{opacity:1}24%,100%{opacity:0}}
+@keyframes zh2ProductRedRing{0%,23.99%{opacity:0}24%,47.99%{opacity:1}48%,100%{opacity:0}}
+@keyframes zh2DeliveryRedRing{0%,47.99%{opacity:0}48%,71.99%{opacity:1}72%,100%{opacity:0}}
+/* Five tiny game icons rise from the bottom INSIDE the product circle, disappear above, repeat. */
+#zenithHowSection .zenithProductIcon{overflow:hidden!important;}
+#zenithHowSection .zenithGameOrbit{position:absolute!important;inset:0!important;border-radius:50%!important;overflow:hidden!important;z-index:3!important;pointer-events:none!important;}
+#zenithHowSection .zenithGameOrbit img{position:absolute!important;top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;width:11px!important;height:11px!important;object-fit:contain!important;border-radius:2px!important;opacity:0!important;animation:zh2GameRain 2.4s linear infinite!important;}
+#zenithHowSection .game-ml{--gx:-20px;animation-delay:0s!important}
+#zenithHowSection .game-pubg{--gx:-10px;animation-delay:.48s!important}
+#zenithHowSection .game-genshin{--gx:0px;animation-delay:.96s!important}
+#zenithHowSection .game-hok{--gx:10px;animation-delay:1.44s!important}
+#zenithHowSection .game-honkai{--gx:20px;animation-delay:1.92s!important}
+@keyframes zh2GameRain{0%{opacity:0;transform:translate(calc(-50% + var(--gx)),25px) scale(.65)}12%,72%{opacity:1;transform:translate(calc(-50% + var(--gx)),0) scale(1)}100%{opacity:0;transform:translate(calc(-50% + var(--gx)),-27px) scale(.7)}}
+/* The two connectors fill in order: wallet -> product, then product -> delivery. */
+#zenithHowSection .zenithHowTrack>.zenithHowConnector:nth-of-type(1) i{animation:zh2LineWallet 11s linear infinite!important}
+#zenithHowSection .zenithHowTrack>.zenithHowConnector:nth-of-type(2) i{animation:zh2LineProduct 11s linear infinite!important}
+@keyframes zh2LineWallet{0%,23.99%{transform:scaleX(0)}30%,90.8%{transform:scaleX(1)}90.9%,100%{transform:scaleX(0)}}
+@keyframes zh2LineProduct{0%,47.99%{transform:scaleX(0)}54%,90.8%{transform:scaleX(1)}90.9%,100%{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){#zenithHowSection .zenithGameOrbit img{animation-duration:4.8s!important}}
+</style>
