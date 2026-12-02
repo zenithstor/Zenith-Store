@@ -2388,9 +2388,18 @@ body.zenithGuestLanding #zenithGuestLanding .zg-create-btn{display:inline-flex!i
 
 
 <style id="zenith-black-restore-curtain">
- html.zenith-restore-pending,html.zenith-restore-pending body{background:#000!important;background-image:none!important}
- html.zenith-restore-pending body{visibility:hidden!important}
- html.zenith-restore-pending::after{content:"";position:fixed;inset:0;z-index:2147483647;display:block;background:#000;pointer-events:all}
+ html.zenith-restore-pending,html.zenith-restore-pending body{
+   background:#000!important;background-color:#000!important;background-image:none!important;
+   overflow:hidden!important;
+ }
+ html.zenith-restore-pending body,
+ html.zenith-restore-pending body *{
+   visibility:hidden!important;
+ }
+ html.zenith-restore-pending::before{
+   content:"";position:fixed;inset:0;z-index:2147483647;
+   display:block;background:#000!important;pointer-events:all;
+ }
 </style>
 </head>
 <body>
@@ -10080,6 +10089,22 @@ h1,h2,h3,h4,h5,strong,b,label,.brand,.navLabel,.faqQuestion,.accountStat strong,
 <script id="zenith-guest-landing-actions">
 (()=>{
   const byId=id=>document.getElementById(id);
+  // The guest design hides headerTop; the original login form lives inside it.
+  // Move the existing form/menu node to body so the same Supabase form stays usable.
+  const detachAuthMenu=()=>{
+    const menu=byId('mainMenu');
+    if(menu && menu.parentElement!==document.body) document.body.appendChild(menu);
+    if(menu){
+      menu.style.position='fixed';
+      menu.style.top='74px';
+      menu.style.left='12px';
+      menu.style.right='auto';
+      menu.style.zIndex='100250';
+      menu.style.maxHeight='calc(100dvh - 88px)';
+      menu.style.overflow='auto';
+    }
+  };
+  detachAuthMenu();
   const openAuth=(signup=false)=>{
     const menu=byId('mainMenu');
     if(menu) menu.hidden=false;
@@ -10634,6 +10659,24 @@ html body.zenithGuestLanding #zenithGuestLanding .zg-topbar{
  document.body.appendChild(layer);
 })();
 </script>
+<style id="zenith-guest-auth-menu-layer-fix">
+ body.zenithGuestLanding #mainMenu:not([hidden]){
+   display:block!important;position:fixed!important;
+   top:74px!important;left:12px!important;right:auto!important;
+   width:min(320px,calc(100vw - 24px))!important;
+   max-height:calc(100dvh - 88px)!important;overflow:auto!important;
+   z-index:100250!important;visibility:visible!important;opacity:1!important;
+   pointer-events:auto!important;
+ }
+ body.zenithGuestLanding #mainMenu:not([hidden]) *{
+   visibility:visible!important;pointer-events:auto;
+ }
+ body.zenithGuestLanding #mainMenu #loginForm input:not([hidden]),
+ body.zenithGuestLanding #mainMenu #loginForm button:not([hidden]){
+   display:block!important;visibility:visible!important;opacity:1!important;
+   pointer-events:auto!important;
+ }
+</style>
 </body>
 
 
