@@ -18,7 +18,12 @@
     background-color: #000 !important;
     background-image: none !important;
   }
-  html.zenith-restore-pending body { visibility: hidden !important; }
+  /* Hide the entire document body at the rendering level while restoring.
+     This cannot be overridden by descendant rules using visibility:visible!important. */
+  html.zenith-restore-pending body {
+    display: none !important;
+    visibility: hidden !important;
+  }
   html.zenith-restore-pending::before {
     content: "";
     position: fixed;
