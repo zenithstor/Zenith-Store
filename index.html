@@ -2386,6 +2386,12 @@ body.zenithGuestLanding #zenithGuestLanding .zg-create-btn{display:inline-flex!i
 @media(max-width:480px){body.zenithGuestLanding #zenithGuestLanding .zg-topbar{gap:7px!important;padding-inline:8px!important}body.zenithGuestLanding #zenithGuestLanding .zg-login-btn{min-width:91px!important;padding-inline:9px!important;font-size:11px!important}body.zenithGuestLanding body.zenithGuestLanding #zenithGuestLanding .zg-brand{flex-basis:100px!important;width:100px!important;min-width:100px!important}}
 </style>
 
+
+<style id="zenith-black-restore-curtain">
+ html.zenith-restore-pending,html.zenith-restore-pending body{background:#000!important;background-image:none!important}
+ html.zenith-restore-pending body{visibility:hidden!important}
+ html.zenith-restore-pending::after{content:"";position:fixed;inset:0;z-index:2147483647;display:block;background:#000;pointer-events:all}
+</style>
 </head>
 <body>
 <header>
@@ -10460,17 +10466,21 @@ html body.zenithGuestLanding #zenithGuestLanding .zg-topbar{
 
  if('IntersectionObserver'in window){
   const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
-   if(entry.isIntersecting)entry.target.classList.add('zv-video-visible');
-   else if(entry.boundingClientRect.top>window.innerHeight+8)entry.target.classList.remove('zv-video-visible');
+   if(entry.isIntersecting){
+    entry.target.classList.add('zv-video-visible');
+    observer.unobserve(entry.target);
+   }
   }),{rootMargin:'0px 0px -8% 0px',threshold:.02});
   revealTargets.forEach(el=>observer.observe(el));
 
-  // The heading and all four steps enter together, not one card after another.
+  // Reveal the four steps together once; never hide them again on scroll.
   if(steps){
-   const stepsObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
-    const visible=entry.isIntersecting;
-    stepTargets.forEach(el=>el.classList.toggle('zv-video-visible',visible));
-   }),{rootMargin:'0px 0px -8% 0px',threshold:.02});
+   const stepsObserver=new IntersectionObserver(entries=>{
+    if(entries.some(entry=>entry.isIntersecting)){
+     stepTargets.forEach(el=>el.classList.add('zv-video-visible'));
+     stepsObserver.disconnect();
+    }
+   },{rootMargin:'0px 0px -8% 0px',threshold:.02});
    stepsObserver.observe(steps);
   }
  }else{
@@ -10596,6 +10606,34 @@ html body.zenithGuestLanding #zenithGuestLanding .zg-topbar{
 
 
 
+
+<style id="zenith-guest-global-black-motion-background">
+ html body.zenithGuestLanding,body.zenithGuestLanding{background:#050505!important;background-image:none!important;background-color:#050505!important;color:#f7f7f7!important}
+ body.zenithGuestLanding #zenithGuestLanding{position:relative!important;isolation:isolate!important;z-index:1!important;background:transparent!important}
+ body.zenithGuestLanding #zenithGuestLanding .zg-hero,
+ body.zenithGuestLanding #zenithGuestLanding .zg-section,
+ body.zenithGuestLanding #zenithGuestLanding .zg-why,
+ body.zenithGuestLanding #zenithGuestLanding .zg-steps,
+ body.zenithGuestLanding #zenithGuestLanding .zg-payments{background-color:transparent!important;background-image:none!important}
+ body.zenithGuestLanding #zenithGuestLanding .zg-motion-lines{display:none!important}
+ #zgGlobalMotionLines{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;contain:strict;display:none}
+ body.zenithGuestLanding #zgGlobalMotionLines{display:block}
+ #zgGlobalMotionLines i{position:absolute;display:block;height:1px;width:78%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9) 18%,#fff 50%,rgba(255,255,255,.9) 82%,transparent);box-shadow:0 0 8px rgba(255,255,255,.32);opacity:.42;will-change:transform}
+ #zgGlobalMotionLines i:first-child{top:27%;left:-82%;animation:zgGlobalLineRight 8s linear infinite alternate}
+ #zgGlobalMotionLines i:last-child{top:73%;left:104%;animation:zgGlobalLineLeft 9.5s linear infinite alternate}
+ @keyframes zgGlobalLineRight{from{transform:translateX(0)}to{transform:translateX(230%)}}
+ @keyframes zgGlobalLineLeft{from{transform:translateX(0)}to{transform:translateX(-230%)}}
+ body.zenithGuestLanding #zenithGuestLanding .zg-reference-ribbons{display:grid!important;visibility:visible!important;opacity:1!important}
+ @media(prefers-reduced-motion:reduce){#zgGlobalMotionLines i{animation-duration:30s!important}}
+</style>
+<script id="zenith-global-motion-background-init">
+(function(){
+ if(document.getElementById('zgGlobalMotionLines'))return;
+ const layer=document.createElement('div');layer.id='zgGlobalMotionLines';
+ layer.setAttribute('aria-hidden','true');layer.innerHTML='<i></i><i></i>';
+ document.body.appendChild(layer);
+})();
+</script>
 </body>
 
 
