@@ -1,12 +1,52 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="zenith-restore-pending">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080d18">
+<style id="zenith-first-paint-restore-guard">
+  html.zenith-restore-pending,
+  html.zenith-restore-pending body,
+  html.zenith-restore-pending[data-theme="dark"],
+  html.zenith-restore-pending[data-theme="light"] {
+    background: #000 !important;
+    background-color: #000 !important;
+    background-image: none !important;
+  }
+  html.zenith-restore-pending[data-theme] body {
+    background: #000 !important;
+    background-color: #000 !important;
+    background-image: none !important;
+  }
+  html.zenith-restore-pending body { visibility: hidden !important; }
+  html.zenith-restore-pending::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+    display: block;
+    background: #000;
+    visibility: visible;
+    pointer-events: auto;
+  }
+</style>
 <script>
-// Keep the last active section available for restoration after a page refresh.
-document.documentElement.classList.add("zenith-restore-pending");
+  document.documentElement.classList.add("zenith-restore-pending");
+  // Cover the outgoing document during reload/navigation and release the guard
+  // after a back-forward-cache restoration has resumed its already-restored UI.
+  window.__zenithBootComplete = false;
+  window.addEventListener("pagehide", () => {
+    document.documentElement.classList.add("zenith-restore-pending");
+  }, {capture:true});
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) {
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (window.__zenithBootComplete) {
+          document.documentElement.classList.remove("zenith-restore-pending");
+        }
+      }));
+    }
+  }, {capture:true});
 </script>
 <title>ZenithStore | متجر زينيث</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -2386,21 +2426,6 @@ body.zenithGuestLanding #zenithGuestLanding .zg-create-btn{display:inline-flex!i
 @media(max-width:480px){body.zenithGuestLanding #zenithGuestLanding .zg-topbar{gap:7px!important;padding-inline:8px!important}body.zenithGuestLanding #zenithGuestLanding .zg-login-btn{min-width:91px!important;padding-inline:9px!important;font-size:11px!important}body.zenithGuestLanding body.zenithGuestLanding #zenithGuestLanding .zg-brand{flex-basis:100px!important;width:100px!important;min-width:100px!important}}
 </style>
 
-
-<style id="zenith-black-restore-curtain">
- html.zenith-restore-pending,html.zenith-restore-pending body{
-   background:#000!important;background-color:#000!important;background-image:none!important;
-   overflow:hidden!important;
- }
- html.zenith-restore-pending body,
- html.zenith-restore-pending body *{
-   visibility:hidden!important;
- }
- html.zenith-restore-pending::before{
-   content:"";position:fixed;inset:0;z-index:2147483647;
-   display:block;background:#000!important;pointer-events:all;
- }
-</style>
 </head>
 <body>
 <header>
@@ -2424,6 +2449,7 @@ body.zenithGuestLanding #zenithGuestLanding .zg-create-btn{display:inline-flex!i
         <input id="password" type="password" placeholder="كلمة المرور (6 أحرف على الأقل)" minlength="6" autocomplete="current-password" required>
         <button type="submit" id="loginBtn">تسجيل الدخول</button>
         <button type="button" class="secondary" id="signup">إنشاء حساب جديد</button>
+        <button type="button" class="secondary" id="backToLogin" hidden>العودة لتسجيل الدخول</button>
         <button type="button" class="secondary" id="logout" hidden>تسجيل الخروج</button>
       </form>
       <div id="authMsg" class="msg" aria-live="polite"></div>
@@ -4679,7 +4705,10 @@ async function handleZenithLogin(e) {
     if (button) { button.disabled = false; button.textContent = "تسجيل الدخول"; }
   }
 }
-el("loginForm").addEventListener("submit", handleZenithLogin);
+el("loginForm").addEventListener("submit", e => {
+  if (signupMode) handleZenithSignup(e);
+  else handleZenithLogin(e);
+});
 el("loginBtn").addEventListener("click", e => {
   // Explicit click path also covers desktop browsers where the form submit
   // can be intercepted by autofill/validation extensions.
@@ -4687,45 +4716,60 @@ el("loginBtn").addEventListener("click", e => {
 });
 
 let signupMode = false;
-el("signup").addEventListener("click", async () => {
+let zenithSignupBusy = false;
+
+function setZenithAuthMode(isSignup) {
+  signupMode = !!isSignup;
+  el("signupFields").hidden = !signupMode;
+  el("signupFullName").required = signupMode;
+  el("signupUsername").required = signupMode;
+  el("loginBtn").hidden = signupMode;
+  el("signup").textContent = signupMode ? "إنشاء الحساب" : "إنشاء حساب جديد";
+  el("backToLogin").hidden = !signupMode;
+  el("password").autocomplete = signupMode ? "new-password" : "current-password";
   if (!signupMode) {
-    signupMode = true;
-    el("signupFields").hidden = false;
-    el("signupFullName").required = true;
-    el("signupUsername").required = true;
-    el("loginBtn").hidden = true;
-    el("signup").textContent = "إنشاء الحساب";
-    el("password").autocomplete = "new-password";
+    el("signupFullName").value = "";
+    el("signupUsername").value = "";
+    setMessage("authMsg", "أدخل بريدك الإلكتروني وكلمة المرور لتسجيل الدخول.");
+  } else {
     setMessage("authMsg", "أدخل الاسم الكامل واسم مستخدم فريداً والبريد الإلكتروني وكلمة المرور.");
-    return;
   }
+}
+
+async function handleZenithSignup(e) {
+  if (e) e.preventDefault();
+  if (zenithSignupBusy) return;
   const fullName = el("signupFullName").value.trim();
   const username = el("signupUsername").value.trim().toLowerCase();
   const email = el("email").value.trim();
   const password = el("password").value;
-  if (fullName.length < 2) { setMessage("authMsg", "أدخل الاسم الكامل بشكل صحيح.", "error"); return; }
-  if (!/^[a-zA-Z0-9_]{3,24}$/.test(username)) { setMessage("authMsg", "اسم المستخدم يجب أن يكون بالإنجليزية فقط، من 3 إلى 24 حرفاً أو رقماً، ويمكن استخدام _.", "error"); return; }
-  const {data: existingUsername, error: usernameCheckError} = await db.from("profiles").select("id").ilike("username", username).limit(1);
-  if (usernameCheckError) { setMessage("authMsg", "تعذر التحقق من توفر اسم المستخدم. حاول مرة أخرى.", "error"); return; }
-  if (existingUsername && existingUsername.length) { setMessage("authMsg", "اسم المستخدم مستخدم بالفعل. اختر اسماً آخر.", "error"); return; }
+
+  if (fullName.length < 2) { setMessage("authMsg", "أدخل الاسم الكامل بشكل صحيح.", "error"); el("signupFullName").focus(); return; }
+  if (!/^[a-zA-Z0-9_]{3,24}$/.test(username)) { setMessage("authMsg", "اسم المستخدم يجب أن يكون بالإنجليزية فقط، من 3 إلى 24 حرفاً أو رقماً، ويمكن استخدام _.", "error"); el("signupUsername").focus(); return; }
   if (!email || password.length < 6) { setMessage("authMsg", "أدخل بريداً إلكترونياً صحيحاً وكلمة مرور من 6 أحرف على الأقل.", "error"); return; }
-  setMessage("authMsg", "جارٍ إنشاء الحساب...");
-  el("signup").disabled = true;
-  const {error} = await db.auth.signUp({
-    email, password,
-    options: {data: {username, full_name: fullName, name: fullName}}
-  });
-  el("signup").disabled = false;
-  setMessage("authMsg", error ? error.message : "تم إنشاء الحساب. إذا كان تأكيد البريد مفعّلاً فقد تحتاج إلى تأكيده قبل الدخول.", error ? "error" : "success");
-  if (!error) {
-    signupMode = false;
-    el("signupFields").hidden = true;
-    el("signupFullName").required = false;
-    el("signupUsername").required = false;
-    el("signup").textContent = "إنشاء حساب جديد";
-    el("loginBtn").hidden = false;
-    el("signupFullName").value = "";
-    el("signupUsername").value = "";
+
+  const button = el("signup");
+  zenithSignupBusy = true;
+  button.disabled = true;
+  setMessage("authMsg", "جارٍ التحقق من اسم المستخدم وإنشاء الحساب...");
+  try {
+    const {data: existingUsername, error: usernameCheckError} =
+      await db.from("profiles").select("id").ilike("username", username).limit(1);
+    if (usernameCheckError) throw usernameCheckError;
+    if (existingUsername && existingUsername.length) {
+      setMessage("authMsg", "اسم المستخدم مستخدم بالفعل. اختر اسماً آخر.", "error");
+      el("signupUsername").focus();
+      return;
+    }
+    if (!db?.auth?.signUp) throw new Error("خدمة إنشاء الحساب غير جاهزة. حدّث الصفحة وحاول مجدداً.");
+    const {error} = await db.auth.signUp({
+      email, password,
+      options: {data: {username, full_name: fullName, name: fullName}}
+    });
+    if (error) throw error;
+    setZenithAuthMode(false);
+    setMessage("authMsg", "تم إنشاء الحساب. إذا كان تأكيد البريد مفعّلاً فقد تحتاج إلى تأكيده قبل الدخول.", "success");
+    // Preserve the original post-signup session refresh and admin-role checks.
     await refreshSession();
     const {data: sessionData} = await db.auth.getSession();
     if (sessionData?.session?.user) {
@@ -4734,8 +4778,24 @@ el("signup").addEventListener("click", async () => {
       await loadAdminOrders();
       await loadAdminDeposits();
     }
+  } catch (error) {
+    console.error("Zenith signup failed:", error);
+    setMessage("authMsg", error?.message || "تعذر إنشاء الحساب. تحقق من الاتصال وحاول مجدداً.", "error");
+  } finally {
+    zenithSignupBusy = false;
+    button.disabled = false;
   }
+}
+
+el("signup").addEventListener("click", () => {
+  if (!signupMode) {
+    setZenithAuthMode(true);
+    el("signupFullName").focus();
+    return;
+  }
+  handleZenithSignup();
 });
+el("backToLogin").addEventListener("click", () => setZenithAuthMode(false));
 
 el("logout").addEventListener("click", async () => {
   const {error} = await db.auth.signOut();
@@ -6518,7 +6578,7 @@ async function restoreActivePage(pageOverride = null, fromPopState = false) {
     if (bottomNav) bottomNav.hidden = true;
     requestAnimationFrame(() => {
       el("adminPanel").scrollIntoView({behavior:"instant", block:"start"});
-      document.documentElement.classList.remove("zenith-restore-pending");
+
     });
     return;
   }
@@ -6646,7 +6706,7 @@ async function restoreActivePage(pageOverride = null, fromPopState = false) {
     if (fromPopState) window.scrollTo({top:0,behavior:"instant"});
     else if (Number.isFinite(savedScroll) && savedScroll > 0) window.scrollTo({top:savedScroll,behavior:"instant"});
     else if (savedPage === "home") window.scrollTo({top:0,behavior:"instant"});
-    document.documentElement.classList.remove("zenith-restore-pending");
+
   });
 }
 
@@ -6744,6 +6804,8 @@ updatePaymentFields();
       appNavigationStack = [];
     }
     installZenithBackNavigation();
+    // A restored products page is not ready until its catalogue request has settled.
+    if (activeAppPage === "products") await productLoadTask;
     productLoadTask.catch(() => {});
   } catch (bootError) {
     console.error("تعذر إكمال تهيئة المتجر", bootError);
@@ -6754,7 +6816,10 @@ updatePaymentFields();
       setActiveNav("navHome");
     }
   } finally {
+    // Reveal only after session, role and route restoration, plus two paint boundaries.
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     document.documentElement.classList.remove("zenith-restore-pending");
+    window.__zenithBootComplete = true;
   }
 })();
 window.setInterval(() => {
@@ -10089,38 +10154,32 @@ h1,h2,h3,h4,h5,strong,b,label,.brand,.navLabel,.faqQuestion,.accountStat strong,
 <script id="zenith-guest-landing-actions">
 (()=>{
   const byId=id=>document.getElementById(id);
-  // The guest design hides headerTop; the original login form lives inside it.
-  // Move the existing form/menu node to body so the same Supabase form stays usable.
-  const detachAuthMenu=()=>{
-    const menu=byId('mainMenu');
-    if(menu && menu.parentElement!==document.body) document.body.appendChild(menu);
-    if(menu){
-      menu.style.position='fixed';
-      menu.style.top='74px';
-      menu.style.left='12px';
-      menu.style.right='auto';
-      menu.style.zIndex='100250';
-      menu.style.maxHeight='calc(100dvh - 88px)';
-      menu.style.overflow='auto';
-    }
-  };
-  detachAuthMenu();
-  const openAuth=(signup=false)=>{
+  const openAuth=(signup=false,event=null)=>{
+    // The document-level outside-click handler otherwise closes the menu
+    // immediately after this trigger opens it.
+    event?.stopPropagation();
     const menu=byId('mainMenu');
     if(menu) menu.hidden=false;
+    byId('menuToggle')?.setAttribute('aria-expanded','true');
     byId('zgNavPanel')?.setAttribute('hidden','');
     byId('zgMenuToggle')?.classList.remove('active');
     if(signup){
-      const signupButton=byId('signup');
-      if(signupButton && signupButton.textContent.trim()==='إنشاء حساب جديد') signupButton.click();
+      if(byId('signupFields')?.hidden && typeof window.setZenithAuthMode==='function') {
+        window.setZenithAuthMode(true);
+      }
+    } else if (byId('backToLogin') && !byId('backToLogin').hidden && typeof window.setZenithAuthMode==='function') {
+      window.setZenithAuthMode(false);
     }
-    setTimeout(()=>byId('email')?.focus(),80);
+    requestAnimationFrame(()=>{
+      const target=signup ? byId('signupFullName') : byId('email');
+      target?.focus({preventScroll:true});
+    });
   };
-  byId('zgTopLogin')?.addEventListener('click',()=>openAuth(false));
-  byId('zgHeroSignup')?.addEventListener('click',()=>openAuth(true));
-  byId('zgFooterSignup')?.addEventListener('click',()=>openAuth(true));
-  byId('zgHeroLogin')?.addEventListener('click',()=>openAuth(false));
-  byId('zgNavLogin')?.addEventListener('click',()=>openAuth(false));
+  byId('zgTopLogin')?.addEventListener('click',event=>openAuth(false,event));
+  byId('zgHeroSignup')?.addEventListener('click',event=>openAuth(true,event));
+  byId('zgFooterSignup')?.addEventListener('click',event=>openAuth(true,event));
+  byId('zgHeroLogin')?.addEventListener('click',event=>openAuth(false,event));
+  byId('zgNavLogin')?.addEventListener('click',event=>openAuth(false,event));
   byId('zgMenuToggle')?.addEventListener('click',()=>{
     const panel=byId('zgNavPanel'),btn=byId('zgMenuToggle');
     const opening=panel.hidden;panel.hidden=!opening;btn.classList.toggle('active',opening);
@@ -10491,21 +10550,17 @@ html body.zenithGuestLanding #zenithGuestLanding .zg-topbar{
 
  if('IntersectionObserver'in window){
   const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
-   if(entry.isIntersecting){
-    entry.target.classList.add('zv-video-visible');
-    observer.unobserve(entry.target);
-   }
+   if(entry.isIntersecting)entry.target.classList.add('zv-video-visible');
+   else if(entry.boundingClientRect.top>window.innerHeight+8)entry.target.classList.remove('zv-video-visible');
   }),{rootMargin:'0px 0px -8% 0px',threshold:.02});
   revealTargets.forEach(el=>observer.observe(el));
 
-  // Reveal the four steps together once; never hide them again on scroll.
+  // The heading and all four steps enter together, not one card after another.
   if(steps){
-   const stepsObserver=new IntersectionObserver(entries=>{
-    if(entries.some(entry=>entry.isIntersecting)){
-     stepTargets.forEach(el=>el.classList.add('zv-video-visible'));
-     stepsObserver.disconnect();
-    }
-   },{rootMargin:'0px 0px -8% 0px',threshold:.02});
+   const stepsObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+    const visible=entry.isIntersecting;
+    stepTargets.forEach(el=>el.classList.toggle('zv-video-visible',visible));
+   }),{rootMargin:'0px 0px -8% 0px',threshold:.02});
    stepsObserver.observe(steps);
   }
  }else{
@@ -10631,52 +10686,6 @@ html body.zenithGuestLanding #zenithGuestLanding .zg-topbar{
 
 
 
-
-<style id="zenith-guest-global-black-motion-background">
- html body.zenithGuestLanding,body.zenithGuestLanding{background:#050505!important;background-image:none!important;background-color:#050505!important;color:#f7f7f7!important}
- body.zenithGuestLanding #zenithGuestLanding{position:relative!important;isolation:isolate!important;z-index:1!important;background:transparent!important}
- body.zenithGuestLanding #zenithGuestLanding .zg-hero,
- body.zenithGuestLanding #zenithGuestLanding .zg-section,
- body.zenithGuestLanding #zenithGuestLanding .zg-why,
- body.zenithGuestLanding #zenithGuestLanding .zg-steps,
- body.zenithGuestLanding #zenithGuestLanding .zg-payments{background-color:transparent!important;background-image:none!important}
- body.zenithGuestLanding #zenithGuestLanding .zg-motion-lines{display:none!important}
- #zgGlobalMotionLines{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;contain:strict;display:none}
- body.zenithGuestLanding #zgGlobalMotionLines{display:block}
- #zgGlobalMotionLines i{position:absolute;display:block;height:1px;width:78%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9) 18%,#fff 50%,rgba(255,255,255,.9) 82%,transparent);box-shadow:0 0 8px rgba(255,255,255,.32);opacity:.42;will-change:transform}
- #zgGlobalMotionLines i:first-child{top:27%;left:-82%;animation:zgGlobalLineRight 8s linear infinite alternate}
- #zgGlobalMotionLines i:last-child{top:73%;left:104%;animation:zgGlobalLineLeft 9.5s linear infinite alternate}
- @keyframes zgGlobalLineRight{from{transform:translateX(0)}to{transform:translateX(230%)}}
- @keyframes zgGlobalLineLeft{from{transform:translateX(0)}to{transform:translateX(-230%)}}
- body.zenithGuestLanding #zenithGuestLanding .zg-reference-ribbons{display:grid!important;visibility:visible!important;opacity:1!important}
- @media(prefers-reduced-motion:reduce){#zgGlobalMotionLines i{animation-duration:30s!important}}
-</style>
-<script id="zenith-global-motion-background-init">
-(function(){
- if(document.getElementById('zgGlobalMotionLines'))return;
- const layer=document.createElement('div');layer.id='zgGlobalMotionLines';
- layer.setAttribute('aria-hidden','true');layer.innerHTML='<i></i><i></i>';
- document.body.appendChild(layer);
-})();
-</script>
-<style id="zenith-guest-auth-menu-layer-fix">
- body.zenithGuestLanding #mainMenu:not([hidden]){
-   display:block!important;position:fixed!important;
-   top:74px!important;left:12px!important;right:auto!important;
-   width:min(320px,calc(100vw - 24px))!important;
-   max-height:calc(100dvh - 88px)!important;overflow:auto!important;
-   z-index:100250!important;visibility:visible!important;opacity:1!important;
-   pointer-events:auto!important;
- }
- body.zenithGuestLanding #mainMenu:not([hidden]) *{
-   visibility:visible!important;pointer-events:auto;
- }
- body.zenithGuestLanding #mainMenu #loginForm input:not([hidden]),
- body.zenithGuestLanding #mainMenu #loginForm button:not([hidden]){
-   display:block!important;visibility:visible!important;opacity:1!important;
-   pointer-events:auto!important;
- }
-</style>
 </body>
 
 
@@ -11487,6 +11496,18 @@ html[data-theme="light"] #luckyWheelPanel .wheelRules h2,html[data-theme="light"
 </script>
 
 
+<style id="zenith-final-auth-position-override">
+body.zenithGuestLanding #mainMenu:not([hidden]) {
+  position: fixed !important;
+  top: 64px !important;
+  left: 12px !important;
+  right: auto !important;
+  z-index: 2147483000 !important;
+  max-height: calc(100dvh - 82px) !important;
+  overflow: auto !important;
+}
+</style>
+
 <style id="zenith-final-header-wheel-performance">
 /* Header remains visible while scrolling; solid surfaces in both themes. */
 body > header {
@@ -11514,6 +11535,15 @@ html[data-theme="light"] body > header .headerActions {
 }
 body > header .headerTop { min-height: 42px !important; }
 body > header .brandHeader, body > header .headerActions { flex-shrink: 0 !important; }
+#mainMenu {
+  position: fixed !important;
+  top: 64px !important;
+  left: 12px !important;
+  right: auto !important;
+  z-index: 2147483000 !important;
+  max-height: calc(100dvh - 82px) !important;
+  overflow: auto !important;
+}
 #mainMenu { z-index: 100250 !important; }
 
 /* Login controls stay clickable and feedback is visible on desktop. */
