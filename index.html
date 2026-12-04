@@ -2595,12 +2595,12 @@ html body.zenithGuestLanding{
 <div class="zf-ig-bio"><i></i><i></i></div>
 <div class="zf-ig-buttons"><button data-zf-follow="" type="button">متابعة</button><button class="is-outline" data-zf-message="" type="button">رسالة</button></div>
 <div aria-label="منشورات الحساب" class="zf-ig-grid">
-<div class="tile tile-a"></div><div class="tile tile-b"><small>18,406 ▷</small></div><div class="tile tile-c"><small>3,912 ♡</small></div>
+<div class="tile tile-a"></div><div class="tile tile-b"><small><b data-zf-stat="views">18,406</b> ▷</small></div><div class="tile tile-c"><small><b data-zf-stat="likes">3,912</b> ♡</small></div>
 <div class="tile tile-d"></div><div class="tile tile-e"></div><div class="tile tile-f"></div>
 <div class="tile tile-g"></div><div class="tile tile-h"></div><div class="tile tile-i"></div></div>
 </div>
 <div class="zf-view zf-view-tiktok" data-zf-panel="tiktok" hidden="">
-<div class="zf-tiktok-screen"><span class="zf-views-pill"><b data-zf-stat="views">96,210</b> ▷</span><div class="zf-tiktok-side"><span class="zf-tiktok-avatar">♙<b>＋</b></span><span>♡<small data-zf-stat="likes">12,450</small></span><span>◯<small>1,204</small></span><span>▣<small>2,310</small></span><span>➦<small data-zf-stat="shares">840</small></span></div><div class="zf-tiktok-caption"><b>@your.account</b><small>مقطعك المميز ✦</small></div></div>
+<div class="zf-tiktok-screen"><span class="zf-views-pill"><b data-zf-stat="views">96,210</b> ▷</span><div class="zf-tiktok-side"><span class="zf-tiktok-avatar">♙<b>＋</b></span><span class="zf-tiktok-followers"><b data-zf-stat="followers">862</b><small>متابع</small></span><span>♡<small data-zf-stat="likes">12,450</small></span><span>◯<small>1,204</small></span><span>▣<small>2,310</small></span><span>➦<small data-zf-stat="shares">840</small></span></div><div class="zf-tiktok-caption"><b>@your.account</b><small>مقطعك المميز ✦</small></div></div>
 </div>
 <div class="zf-view zf-view-youtube" data-zf-panel="youtube" hidden="">
 <div class="zf-youtube-player"><button aria-label="تشغيل المعاينة" class="zf-play" type="button">▶</button><span class="zf-youtube-count" data-zf-stat="views">23,075 مشاهدة</span></div>
@@ -2611,7 +2611,7 @@ html body.zenithGuestLanding{
 <div class="zf-view zf-view-facebook" data-zf-panel="facebook" hidden="">
 <div class="zf-fb-cover"></div><div class="zf-fb-profile"><span class="zf-avatar"><span></span></span><div><b>صفحتك</b><small><b data-zf-stat="followers">2,310</b> متابع</small></div></div>
 <div class="zf-fb-buttons"><button data-zf-follow="" type="button">متابعة</button><button class="is-outline" data-zf-message="" type="button">رسالة</button></div>
-<div class="zf-fb-post"><div class="zf-fb-post-head"><span>♙</span><div><b>صفحتك</b><small>قبل ساعة</small></div></div><i></i><i></i><div class="zf-fb-media"><button class="zf-play" type="button">▶</button><small>31,980 مشاهدة</small></div></div>
+<div class="zf-fb-post"><div class="zf-fb-post-head"><span>♙</span><div><b>صفحتك</b><small>قبل ساعة</small></div></div><i></i><i></i><div class="zf-fb-media"><button class="zf-play" type="button">▶</button><small><b data-zf-stat="views">31,980</b> مشاهدة</small></div><div class="zf-fb-engagement"><span>♡ <b data-zf-stat="likes">3,198</b></span><span>تعليق 214</span><span>مشاركة <b data-zf-stat="shares">840</b></span></div></div>
 </div>
 <div class="zf-view zf-view-telegram" data-zf-panel="telegram" hidden="">
 <div class="zf-tg-head"><span class="zf-tg-avatar">✦</span><div><b>قناتك على تليجرام</b><small data-zf-stat="followers">1,284 عضو</small></div><span class="zf-tg-menu">•••</span></div>
@@ -10582,31 +10582,68 @@ html body.zenithGuestLanding #zenithGuestLanding .zg-topbar{
   telegram:{counts:{followers:1284,likes:2450,views:18406,shares:840},actions:[['followers','+1,000 عضو','♙',1000],['views','+10,000 مشاهدة','◉',10000],['likes','+2,000 تفاعل','✳',2000]]},
   facebook:{counts:{followers:2310,likes:3198,views:31980,shares:840},actions:[['likes','+2,000 تفاعل','✳',2000],['followers','+1,000 متابع صفحة','♙',1000],['views','+10,000 مشاهدة فيديو','▷',10000]]}
  };
- const fmt=n=>Number(n).toLocaleString('en-US');let timer=null,active='instagram',busy=false;
+ const fmt=n=>Number(n).toLocaleString('en-US');let timer=null,active='instagram';
  const q=s=>root.querySelector(s),all=s=>Array.from(root.querySelectorAll(s));
- function toast(t){const el=q('.zf-toast');el.textContent=t;el.hidden=false;clearTimeout(timer);timer=setTimeout(()=>el.hidden=true,1550)}
- function updateCounts(key){const c=configs[key].counts;const panel=q(`[data-zf-panel="${key}"]`);if(!panel)return;Object.entries(c).forEach(([type,value])=>panel.querySelectorAll(`[data-zf-stat="${type}"]`).forEach(el=>{el.textContent=fmt(value);el.classList.remove('zf-count-pop');void el.offsetWidth;el.classList.add('zf-count-pop')}));
-  if(key==='youtube'){const secondary=panel.querySelector('[data-zf-stat="views-secondary"]');if(secondary)secondary.textContent=fmt(c.views);const main=panel.querySelector('.zf-youtube-count');if(main)main.textContent=fmt(c.views)+' مشاهدة';const sub=panel.querySelector('[data-zf-subscribers]');if(sub)sub.textContent=fmt(c.followers)+' مشترك'}
-  if(key==='facebook'){const media=panel.querySelector('.zf-fb-media small');if(media)media.textContent=fmt(c.views)+' مشاهدة'}
+ function toast(t){const el=q('.zf-toast');if(!el)return;el.textContent=t;el.hidden=false;clearTimeout(timer);timer=setTimeout(()=>el.hidden=true,1700)}
+ function updateCounts(key){const c=configs[key].counts,panel=q(`[data-zf-panel="${key}"]`);if(!panel)return;
+  Object.entries(c).forEach(([type,value])=>panel.querySelectorAll(`[data-zf-stat="${type}"]`).forEach(el=>{el.textContent=fmt(value);el.classList.remove('zf-count-pop');void el.offsetWidth;el.classList.add('zf-count-pop')}));
+  if(key==='youtube'){const main=panel.querySelector('.zf-youtube-count');if(main)main.textContent=fmt(c.views)+' مشاهدة';const sub=panel.querySelector('[data-zf-subscribers]');if(sub)sub.textContent=fmt(c.followers)+' مشترك'}
+  if(key==='facebook'){const media=panel.querySelector('.zf-fb-media small');if(media)media.innerHTML='<b data-zf-stat="views">'+fmt(c.views)+'</b> مشاهدة'}
  }
- function platform(key){if(!configs[key])return;const old=q(`[data-zf-panel="${active}"]`);if(old&&active!==key){old.classList.add('is-leaving');setTimeout(()=>old.classList.remove('is-leaving'),220)}active=key;root.dataset.platform=key;
+ function platform(key){if(!configs[key])return;active=key;root.dataset.platform=key;
   all('[data-zf-platform]').forEach(b=>{const on=b.dataset.zfPlatform===key;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on))});
-  all('[data-zf-panel]').forEach(p=>{const on=p.dataset.zfPanel===key;p.hidden=!on;p.classList.toggle('is-visible',on)});
-  const list=configs[key].actions,dock=q('.zf-action-dock');dock.dataset.count=String(list.length);
-  dock.innerHTML=list.map(a=>`<button type="button" class="zf-action" data-zf-action="${a[0]}" data-zf-amount="${a[3]}"><span data-zf-action-label>${a[1]}</span><b aria-hidden="true">${a[2]}</b></button>`).join('');
+  all('[data-zf-panel]').forEach(p=>{const on=p.dataset.zfPanel===key;p.hidden=!on;p.classList.toggle('is-visible',on);if(on){p.classList.remove('is-leaving');p.classList.remove('zf-count-pop');void p.offsetWidth;p.classList.add('zf-screen-enter')}});
+  const dock=q('.zf-action-dock'),list=configs[key].actions;dock.dataset.count=String(list.length);dock.innerHTML=list.map(a=>`<button type="button" class="zf-action" data-zf-action="${a[0]}" data-zf-amount="${a[3]}"><span data-zf-action-label>${a[1]}</span><b aria-hidden="true">${a[2]}</b></button>`).join('');
   updateCounts(key);
+ }
+ function animateIncrease(button,key,type,amount){const panel=q(`[data-zf-panel="${key}"]`),cfg=configs[key];if(!panel||!cfg)return;
+  const old=Number(cfg.counts[type]||0),target=old+amount;cfg.counts[type]=target;
+  const targets=Array.from(panel.querySelectorAll(`[data-zf-stat="${type}"]`));
+  if(key==='youtube'&&type==='followers'){const el=panel.querySelector('[data-zf-subscribers]');if(el)el.textContent=fmt(target)+' مشترك'}
+  const duration=1150,start=performance.now();
+  function frame(now){const t=Math.min(1,(now-start)/duration),ease=1-Math.pow(1-t,3),v=Math.round(old+(target-old)*ease);targets.forEach(el=>{el.textContent=fmt(v)});if(t<1){requestAnimationFrame(frame);return;}targets.forEach(el=>{el.classList.remove('zf-count-pop');void el.offsetWidth;el.classList.add('zf-count-pop')});if(key==='youtube'&&type==='views'){const main=panel.querySelector('.zf-youtube-count');if(main)main.textContent=fmt(target)+' مشاهدة';const sec=panel.querySelector('[data-zf-stat="views-secondary"]');if(sec)sec.textContent=fmt(target);}if(key==='facebook'&&type==='views'){const media=panel.querySelector('.zf-fb-media small');if(media)media.innerHTML='<b data-zf-stat="views">'+fmt(target)+'</b> مشاهدة';}}
+  requestAnimationFrame(frame);
+  const float=document.createElement('span');float.className='zf-increase-float';float.textContent='+'+fmt(amount);button.appendChild(float);setTimeout(()=>float.remove(),1250);
  }
  root.addEventListener('click',e=>{
   const p=e.target.closest('[data-zf-platform]');if(p){if(p.dataset.zfPlatform!==active)platform(p.dataset.zfPlatform);return}
-  const a=e.target.closest('[data-zf-action]');if(a){if(busy||a.disabled)return;busy=true;const type=a.dataset.zfAction,amount=Number(a.dataset.zfAmount);a.disabled=true;a.classList.add('is-working');toast('جاري تحديث المعاينة...');setTimeout(()=>{const c=configs[active].counts;c[type]=(c[type]||0)+amount;updateCounts(active);a.disabled=false;a.classList.remove('is-working');busy=false;toast('تم تحديث الأرقام في المعاينة ✓')},650);return}
+  const a=e.target.closest('[data-zf-action]');if(a){if(a.dataset.busy==='1')return;const key=active,type=a.dataset.zfAction,amount=Number(a.dataset.zfAmount);if(!configs[key]||!Number.isFinite(amount)||amount<=0)return;a.dataset.busy='1';a.disabled=true;a.classList.add('is-working');toast('جاري زيادة '+a.querySelector('[data-zf-action-label]').textContent+'...');
+   setTimeout(()=>{animateIncrease(a,key,type,amount);a.disabled=false;a.dataset.busy='0';a.classList.remove('is-working');if(active===key)toast('+'+fmt(amount)+' تمت إضافتها إلى المعاينة ✓')},480);return}
   const f=e.target.closest('[data-zf-follow]');if(f){const on=f.dataset.following==='1';f.dataset.following=on?'0':'1';f.textContent=on?'متابعة':'تتابع';f.classList.toggle('is-following',!on);toast(on?'تم إلغاء المتابعة':'تمت المتابعة');return}
   const sub=e.target.closest('[data-zf-subscribe]');if(sub){const on=sub.dataset.subscribed==='1';sub.dataset.subscribed=on?'0':'1';sub.textContent=on?'اشتراك':'تم الاشتراك';toast(on?'تم إلغاء الاشتراك':'تم الاشتراك');return}
   if(e.target.closest('[data-zf-message]')){toast('هذه معاينة للواجهة فقط');return}
   if(e.target.closest('[data-zf-create],.zf-menu')){toast('يمكنك إنشاء حساب من قائمة المتجر');return}
-  if(e.target.closest('.zf-play')){const b=e.target.closest('.zf-play');b.classList.toggle('is-playing');b.textContent=b.classList.contains('is-playing')?'Ⅱ':'▶';toast('معاينة الفيديو فقط');}
+  if(e.target.closest('.zf-play')){const b=e.target.closest('.zf-play');b.classList.toggle('is-playing');b.textContent=b.classList.contains('is-playing')?'Ⅱ':'▶';toast('معاينة الفيديو فقط')}
  });
  platform('instagram');
 })();</script>
+
+<style id="zenith-social-demo-fixes-v4">
+/* Keep game icons optically centered inside every game tile. */
+#homePanel #zenithGamesSection .gameBannerCard{align-items:center!important;justify-content:center!important;text-align:center!important;direction:ltr!important}
+#homePanel #zenithGamesSection .gameBannerCard .gameTileImage{position:relative!important;left:auto!important;right:auto!important;display:block!important;margin:0 auto!important;transform:none!important;object-position:center center!important;object-fit:contain!important;align-self:center!important}
+#homePanel #zenithGamesSection .gameBannerCard .gameTileName{margin:0 auto!important;text-align:center!important;direction:ltr!important}
+/* High-contrast names, descriptions and comments in the social phone preview. */
+#homePanel #zenithSocialDemo .zf-view b,#homePanel #zenithSocialDemo .zf-view strong,#homePanel #zenithSocialDemo .zf-view p,#homePanel #zenithSocialDemo .zf-view small,#homePanel #zenithSocialDemo .zf-view .zf-comment,#homePanel #zenithSocialDemo .zf-view .zf-comment-name,#homePanel #zenithSocialDemo .zf-view .zf-comment-text{color:#fff!important;opacity:1!important}
+#homePanel #zenithSocialDemo .zf-view .zf-ig-name,#homePanel #zenithSocialDemo .zf-view .zf-tiktok-caption,#homePanel #zenithSocialDemo .zf-view .zf-tiktok-caption small,#homePanel #zenithSocialDemo .zf-view .zf-fb-post-head small,#homePanel #zenithSocialDemo .zf-view .zf-tg-post p{color:#fff!important}
+#homePanel #zenithSocialDemo .zf-tiktok-followers{position:absolute;right:14px;top:84px;display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff;text-shadow:0 1px 5px #000}
+#homePanel #zenithSocialDemo .zf-tiktok-followers b{font-size:12px;color:#fff!important}
+#homePanel #zenithSocialDemo .zf-tiktok-followers small{font-size:9px;color:#fff!important}
+#homePanel #zenithSocialDemo .zf-fb-engagement{display:flex;justify-content:space-around;gap:8px;padding:12px 4px;color:#fff;font-size:12px;border-top:1px solid #333}
+#homePanel #zenithSocialDemo .zf-fb-engagement *{color:#fff!important}
+/* Restore the bottom service strip and keep it pinned inside the phone shell. */
+#homePanel #zenithSocialDemo .zf-device{position:relative!important;overflow:hidden!important;padding-bottom:174px!important}
+#homePanel #zenithSocialDemo .zf-action-dock{position:absolute!important;left:12px!important;right:12px!important;bottom:12px!important;z-index:20!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;min-height:116px!important;visibility:visible!important;opacity:1!important;transform:none!important}
+#homePanel #zenithSocialDemo .zf-action-dock[data-count="3"] .zf-action:last-child{grid-column:1/-1!important;width:78%!important;justify-self:center!important}
+#homePanel #zenithSocialDemo .zf-action-dock[data-count="4"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#homePanel #zenithSocialDemo .zf-action{position:relative!important;overflow:visible!important;cursor:pointer!important;pointer-events:auto!important;z-index:21!important}
+#homePanel #zenithSocialDemo .zf-increase-float{position:absolute;left:50%;top:-5px;z-index:50;pointer-events:none;white-space:nowrap;color:#fff;font-size:19px;font-weight:1000;text-shadow:0 2px 8px #000;animation:zfRiseCount 1.15s cubic-bezier(.18,.72,.25,1) forwards}
+@keyframes zfRiseCount{0%{opacity:0;transform:translate(-50%,8px) scale(.7)}18%{opacity:1;transform:translate(-50%,-10px) scale(1.15)}75%{opacity:1;transform:translate(-50%,-46px) scale(1)}100%{opacity:0;transform:translate(-50%,-65px) scale(.92)}}
+#homePanel #zenithSocialDemo .zf-screen-enter{animation:zfScreenIn .42s cubic-bezier(.18,.75,.25,1) both}
+#homePanel #zenithSocialDemo .zf-action-dock .zf-action b{color:inherit!important}
+@media(max-width:390px){#homePanel #zenithSocialDemo .zf-device{padding-bottom:158px!important}#homePanel #zenithSocialDemo .zf-action-dock{min-height:112px!important;left:9px!important;right:9px!important;bottom:9px!important;padding:8px!important;gap:7px!important}#homePanel #zenithSocialDemo .zf-action{min-height:45px!important;font-size:10px!important}}
+</style>
+
 </body>
 <style id="zenith-wheel-robot-single-push-fix">
 /* The robot reaches the wheel, raises its arm once, then holds the pose. */
