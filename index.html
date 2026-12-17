@@ -130,9 +130,9 @@ html.zenith-restore-pending main, html.zenith-restore-pending .bottomNav { visib
   --blue-light: #12263e;
   --ink: #edf4ff;
   --muted: #9aa9bf;
-  --border: #1e2b40;
-  --surface: #0c1321;
-  --page: #070b13;
+  --border: #303030;
+  --surface: #101010;
+  --page: #080808;
   --shadow: 0 8px 24px rgba(0, 90, 220, .13);
 }
 
@@ -144,7 +144,7 @@ html {
 
 body {
   margin: 0;
-  background: radial-gradient(ellipse at 50% -20%, #132039 0%, var(--page) 58%);
+  background: radial-gradient(ellipse at 50% -20%, #111111 0%, var(--page) 58%);
   color: var(--ink);
   font-family: Arial, sans-serif;
   line-height: 1.65;
@@ -607,7 +607,7 @@ body { padding-bottom: 76px; }
 
 /* ZenithStore product-card redesign */
 #products.grid{gap:9px;margin-top:14px}
-#products .product{position:relative;min-width:0;padding:9px 7px 11px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;text-align:center;cursor:pointer;background:linear-gradient(155deg,#151a25 0%,#0b111d 100%);border:1px solid #273347;border-radius:16px;box-shadow:0 4px 13px rgba(0,0,0,.18);transition:transform .2s,border-color .2s,background .2s,box-shadow .2s;isolation:isolate}
+#products .product{position:relative;min-width:0;padding:9px 7px 11px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;text-align:center;cursor:pointer;background:linear-gradient(155deg,#151515 0%,#0b0b0b 100%);border:1px solid #303030;border-radius:16px;box-shadow:0 4px 13px rgba(0,0,0,.18);transition:transform .2s,border-color .2s,background .2s,box-shadow .2s;isolation:isolate}
 #products .product:hover{transform:translateY(-1px);border-color:#526782}
 #products .product.selected{border:1.5px solid #f04470;background:linear-gradient(145deg,#2b1a24,#121720);animation:zenithGlowPulse 1.8s ease-in-out infinite}
 #products .product.selected::before{content:"";position:absolute;inset:-4px;border-radius:20px;z-index:-1;background:conic-gradient(from 0deg,transparent 0deg,#ff4777 70deg,transparent 130deg,#69baff 210deg,transparent 270deg,#ff4777 340deg);filter:blur(7px);opacity:.68;animation:zenithSpinGlow 3.2s linear infinite}
@@ -634,7 +634,7 @@ body { padding-bottom: 76px; }
 .panel:not(.homePanel){position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(145deg,#0d1524,#090f1b);border-color:#1c2a3e;border-radius:16px;box-shadow:0 14px 35px #0005}
 .panel:not(.homePanel)::before{content:"";position:absolute;inset:-40%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 30% 45%,#236dbb22 0%,transparent 42%),radial-gradient(ellipse at 75% 60%,#ff4fa310 0%,transparent 38%);animation:zenithSoftLight 22s ease-in-out infinite alternate}
 @keyframes zenithSoftLight{0%{transform:translate(-2%,-1%) scale(.98);opacity:.55}100%{transform:translate(2%,1%) scale(1.04);opacity:1}}
-header{background:rgba(7,11,19,.97);border-bottom-color:#1e2b40}
+header{background:rgba(7,11,19,.97);border-bottom-color:#303030}
 .brand{color:#69baff}
 input,select{background:#0a111d;border-color:#2b3b53}
 .secondary,.filePickBtn{background:#101a2b;color:#c9d8ee;border-color:#30415a}
@@ -653,7 +653,7 @@ input,select{background:#0a111d;border-color:#2b3b53}
 #backHome,.backBtn{width:auto;min-width:92px;padding:7px 11px;margin:0 0 14px;border:1px solid #30415a;border-radius:9px;background:#101a2b;color:#c9d8ee;font-size:12px;box-shadow:0 3px 12px #0006}
 #backHome:hover,.backBtn:hover{background:#17263b;color:#fff;border-color:#42658a}
 #continueOrderBtn{border-color:#2a527a;background:linear-gradient(100deg,#193653,#21496d);color:#d7ecff;box-shadow:0 0 14px #69baff18}
-.bottomNav{background:rgba(7,11,19,.97);border-top-color:#1e2b40}
+.bottomNav{background:rgba(7,11,19,.97);border-top-color:#303030}
 .bottomNav button.active{color:#69baff}
 @media(prefers-reduced-motion:reduce){#products .product::before,#products .product.selected,#products .product.selected::before,#products .product.selected::after,.panel:not(.homePanel)::before{animation:none!important}}
 
@@ -751,7 +751,7 @@ header {
   --shadow:0 12px 30px rgba(0,0,0,.22);
   --pink:#f36aab;--pink-soft:#ff9bc9;
 }
-body{background:radial-gradient(ellipse at 50% -18%,#172b46 0%,#090f1b 48%,#070b13 100%);color:var(--ink)}
+body{background:radial-gradient(ellipse at 50% -18%,#172b46 0%,#090f1b 48%,#080808 100%);color:var(--ink)}
 header{border-bottom:1px solid #263b55;box-shadow:0 8px 24px #0005}
 .brand{letter-spacing:.15px;text-shadow:0 0 22px #69baff22}
 .sub,label{color:#b6c6dc}
@@ -1977,7 +1977,7 @@ html[data-theme="light"] .checkoutOrderDetails .checkoutSummaryTotal strong span
 </style>
 <style id="zenith-independent-surfaces-and-reviews-final">
 /* Opaque sticky header: no transparency or glass effect. */
-header{background:#070b13!important;background-color:#070b13!important;opacity:1!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;}
+header{background:#080808!important;background-color:#080808!important;opacity:1!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;}
 html[data-theme="light"] header{background:#fff!important;background-color:#fff!important;opacity:1!important;}
 /* Remove the oversized shared translucent glow behind unrelated sections. */
 .panel:not(.homePanel){position:relative!important;isolation:auto!important;overflow:visible!important;background:#0b1220!important;border:1px solid #26364d!important;border-radius:16px!important;box-shadow:0 5px 16px #0003!important;}
@@ -3381,6 +3381,7 @@ html body #supportPanel .zai-topbar{padding-left:70px!important}
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ZENITH STORE">
+
 </head>
 <body>
 <header>
@@ -3389,7 +3390,7 @@ html body #supportPanel .zai-topbar{padding-left:70px!important}
 <div class="brandImagePlaceholder"><img alt="شعار ZenithStore" class="brandLogoDark" decoding="async" src="https://zenithstor.github.io/Zenith-Store/images/logo.png"/><img alt="شعار ZenithStore" class="brandLogoLight" decoding="async" src="https://zenithstor.github.io/Zenith-Store/images/logo-black.png"/></div>
 <div class="brand brandStack"><span class="brandZenith">ZENITH</span><span class="brandStore">store</span></div>
 </div>
-<div class="headerActions"><button aria-expanded="false" aria-label="الحساب" class="headerAccountButton" id="headerAccountButton" type="button"><img alt="" hidden="" id="headerAccountAvatar"/><span aria-hidden="true" id="headerAccountFallback">♙</span></button><div class="zenithAccountDropdown" hidden="" id="zenithAccountDropdown"><div class="zenithDropdownHead"><img alt="" hidden="" id="zenithDropdownAvatar" src=""/><div><strong id="zenithDropdownName">حساب زينيث</strong><small>ملفك الشخصي</small></div></div><div class="zenithDropdownGrid"><button data-account-menu="account" type="button">حسابي</button><button data-account-menu="points" type="button">نقاط زينيث</button><button data-account-menu="saved" type="button">حساباتي المحفوظة</button><button data-account-menu="cart" type="button">سلة التسوق</button><button data-account-menu="wheel" type="button">قسيمة الحظ</button><button data-account-menu="assistant" type="button">مساعد زينيث الذكي</button></div><button class="zenithDropdownLogout" data-account-menu="logout" type="button">تسجيل الخروج</button></div><div class="zenithBalanceWrap"><button aria-expanded="false" aria-label="رصيد المحفظة" class="zenithBalancePill" id="headerWalletBalance" type="button">0 IQD</button><div class="zenithBalancePopover" hidden="" id="headerWalletPopover"><strong id="headerWalletFullBalance">0 IQD</strong><div aria-label="اختيار العملة" class="currencyChoiceGroup headerCurrencyChoices" role="group"><button data-wallet-currency="IQD" type="button">IQD</button><button data-wallet-currency="SAR" type="button">SAR</button><button data-wallet-currency="USD" type="button">USD</button><button data-wallet-currency="QAR" type="button">QAR</button><button data-wallet-currency="AED" type="button">AED</button><button data-wallet-currency="EGP" type="button">EGP</button><button data-wallet-currency="JOD" type="button">JOD</button><button data-wallet-currency="TRY" type="button">TRY</button><button data-wallet-currency="YER" type="button">YER</button><button data-wallet-currency="SYP" type="button">SYP</button><button data-wallet-currency="MAD" type="button">MAD</button><button data-wallet-currency="KWD" type="button">KWD</button><button data-wallet-currency="OMR" type="button">OMR</button><button data-wallet-currency="BHD" type="button">BHD</button></div></div></div><button aria-expanded="false" aria-label="فتح القائمة" class="menuBtn" hidden="" id="menuToggle" type="button"></button></div>
+<div class="headerActions"><button aria-label="الإشعارات" class="headerNotificationsButton" id="headerNotificationsButton" type="button" title="الإشعارات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span class="notificationUnreadBadge" id="notificationUnreadBadge" hidden>0</span></button><button aria-expanded="false" aria-label="الحساب" class="headerAccountButton" id="headerAccountButton" type="button"><img alt="" hidden="" id="headerAccountAvatar"/><span aria-hidden="true" id="headerAccountFallback">♙</span></button><div class="zenithAccountDropdown" hidden="" id="zenithAccountDropdown"><div class="zenithDropdownHead"><img alt="" hidden="" id="zenithDropdownAvatar" src=""/><div><strong id="zenithDropdownName">حساب زينيث</strong><small>ملفك الشخصي</small></div></div><div class="zenithDropdownGrid"><button data-account-menu="account" type="button">حسابي</button><button data-account-menu="points" type="button">نقاط زينيث</button><button data-account-menu="saved" type="button">حساباتي المحفوظة</button><button data-account-menu="cart" type="button">سلة التسوق</button><button data-account-menu="wheel" type="button">قسيمة الحظ</button><button data-account-menu="assistant" type="button">مساعد زينيث الذكي</button></div><button class="zenithDropdownLogout" data-account-menu="logout" type="button">تسجيل الخروج</button></div><div class="zenithBalanceWrap"><button aria-expanded="false" aria-label="رصيد المحفظة" class="zenithBalancePill" id="headerWalletBalance" type="button">0 IQD</button><div class="zenithBalancePopover" hidden="" id="headerWalletPopover"><strong id="headerWalletFullBalance">0 IQD</strong><div aria-label="اختيار العملة" class="currencyChoiceGroup headerCurrencyChoices" role="group"><button data-wallet-currency="IQD" type="button">IQD</button><button data-wallet-currency="SAR" type="button">SAR</button><button data-wallet-currency="USD" type="button">USD</button><button data-wallet-currency="QAR" type="button">QAR</button><button data-wallet-currency="AED" type="button">AED</button><button data-wallet-currency="EGP" type="button">EGP</button><button data-wallet-currency="JOD" type="button">JOD</button><button data-wallet-currency="TRY" type="button">TRY</button><button data-wallet-currency="YER" type="button">YER</button><button data-wallet-currency="SYP" type="button">SYP</button><button data-wallet-currency="MAD" type="button">MAD</button><button data-wallet-currency="KWD" type="button">KWD</button><button data-wallet-currency="OMR" type="button">OMR</button><button data-wallet-currency="BHD" type="button">BHD</button></div></div></div><button aria-expanded="false" aria-label="فتح القائمة" class="menuBtn" hidden="" id="menuToggle" type="button"></button></div>
 </div>
 <nav class="menuBox" hidden="" id="mainMenu">
 <div class="menuAccountArea">
@@ -3592,7 +3593,7 @@ html body #supportPanel .zai-topbar{padding-left:70px!important}
 <button class="homeCategory gameMainCategory gameBannerCard" id="honkaiStarRailToggle" type="button"><img alt="Honkai: Star Rail" class="gameTileImage" decoding="async" loading="lazy" src="https://zenithstor.github.io/Zenith-Store/images/honkai-star-rail.png"/><span class="gameTileName">Honkai: Star Rail</span><span aria-hidden="true" class="gameBannerShade"></span></button>
 <button class="homeCategory gameMainCategory gameBannerCard" id="zenlessZoneZeroToggle" type="button"><img alt="Zenless Zone Zero" class="gameTileImage" decoding="async" loading="lazy" src="https://zenithstor.github.io/Zenith-Store/images/zenless-zone-zero.png"/><span class="gameTileName">Zenless Zone Zero</span><span aria-hidden="true" class="gameBannerShade"></span></button>
 
-<button class="homeCategory gameMainCategory gameBannerCard" id="identityVToggle" type="button"><img alt="Identity V" class="gameTileImage" decoding="async" loading="lazy" src="https://zenithstor.github.io/Zenith-Store/images/identity-v.png"/><span class="gameTileName">Identity V</span><span aria-hidden="true" class="gameBannerShade"></span></button><button aria-disabled="true" class="homeCategory gameMainCategory gameBannerCard zenithRobloxTile comingSoonGame" disabled="" id="robloxGameTile" type="button"><img alt="Roblox" class="gameTileImage" decoding="async" loading="lazy" src="https://zenithstor.github.io/Zenith-Store/images/roblox.png"/><span class="gameTileName">Roblox</span><span class="zenithRobloxSoon">قريباً</span><span aria-hidden="true" class="gameBannerShade"></span></button><button class="homeCategory gameMainCategory gameBannerCard" id="yallaLudoToggle" type="button"><img alt="Yalla Ludo" class="gameTileImage" decoding="async" loading="lazy" src="https://zenithstor.github.io/Zenith-Store/images/yalla-ludo.png"/><span class="gameTileName">Yalla Ludo</span><span aria-hidden="true" class="gameBannerShade"></span></button>
+<button class="homeCategory gameMainCategory gameBannerCard" id="identityVToggle" type="button"><img alt="Identity V" class="gameTileImage" decoding="async" loading="lazy" src="https://zenithstor.github.io/Zenith-Store/images/identity-v.png"/><span class="gameTileName">Identity V</span><span aria-hidden="true" class="gameBannerShade"></span></button><button class="homeCategory gameMainCategory gameBannerCard zenithRobloxTile" id="robloxGameTile" type="button"><img alt="Roblox" class="gameTileImage" decoding="async" loading="lazy" src="https://zenithstor.github.io/Zenith-Store/images/roblox.png"/><span class="gameTileName">Roblox</span><span class="zenithRobloxSoon">عرض الباقات</span><span aria-hidden="true" class="gameBannerShade"></span></button><button class="homeCategory gameMainCategory gameBannerCard" id="yallaLudoToggle" type="button"><img alt="Yalla Ludo" class="gameTileImage" decoding="async" loading="lazy" src="https://zenithstor.github.io/Zenith-Store/images/yalla-ludo.png"/><span class="gameTileName">Yalla Ludo</span><span aria-hidden="true" class="gameBannerShade"></span></button>
 
 
 <section class="gameGroupCard zenithGameBannerGroup" id="freeFireGroup">
@@ -3916,7 +3917,7 @@ html body #supportPanel .zai-topbar{padding-left:70px!important}
 <div aria-hidden="true" class="wheelStage zenithLegacyWheelHook" id="wheelGestureArea">
 <div class="wheelDisc" id="luckyWheelDisc"><button class="wheelCenter" id="wheelCenterSpin" tabindex="-1" type="button"><span>🎁</span></button></div>
 </div>
-<button class="wheelPaidSpinButton" id="wheelPaidSpinButton" type="button">احصل على قسيمتك</button><div class="wheelPaidCost">إصدار قسيمة مقابل 20 نقطة زينيث</div><p class="wheelCooldownText" hidden="" id="wheelCooldownText">يرجى انتظار 24 ساعة لاستخدام العجلة مرة أخرى <strong id="wheelCountdown">24:00:00</strong></p>
+<button class="wheelPaidSpinButton" id="wheelPaidSpinButton" type="button">احصل على قسيمتك</button><div class="wheelPaidCost">إصدار قسيمة مقابل 15 نقطة زينيث</div><p class="wheelCooldownText" hidden="" id="wheelCooldownText">يرجى انتظار 24 ساعة لاستخدام العجلة مرة أخرى <strong id="wheelCountdown">24:00:00</strong></p>
 <div class="wheelWinOverlay zenithScratchOverlay" hidden="" id="wheelWinOverlay">
 <div class="wheelWinCard zenithScratchCardModal">
 <button aria-label="إغلاق" class="wheelWinClose" id="wheelWinClose" type="button">×</button>
@@ -3932,7 +3933,7 @@ html body #supportPanel .zai-topbar{padding-left:70px!important}
 <p class="zenithScratchHint" id="zenithScratchHint">مرّر إصبعك على الطبقة الفضية حتى تظهر جائزتك</p>
 </div>
 </div>
-<section class="wheelHistory" id="wheelHistory"><div class="wheelSectionTitle"><span>جوائزك الأخيرة</span><small>سجل مكافآتك</small></div><div class="wheelHistoryList" id="wheelHistoryList"><div class="wheelHistoryEmpty">ستظهر جوائزك هنا بعد أول فوز.</div></div><button class="wheelHistoryMore" hidden="" id="wheelHistoryMore" type="button">عرض المزيد</button></section>
+<section class="wheelHistory" id="wheelHistory"><div class="wheelSectionTitle"><span>سجل المكافآت والمحاولات</span><small>جميع نتائج العجلة</small></div><div class="wheelHistoryList" id="wheelHistoryList"><div class="wheelHistoryEmpty">ستظهر جميع محاولاتك ونتائجك هنا.</div></div><button class="wheelHistoryMore" hidden="" id="wheelHistoryMore" type="button">عرض المزيد</button></section>
 <div aria-hidden="true" class="wheelStatusGrid" hidden=""><div class="wheelStatusCard"><span>حالة اللفة</span><strong id="wheelFreeStatus">جارٍ التحقق…</strong></div></div>
 <div aria-live="polite" class="wheelResult" hidden="" id="wheelResult"></div>
 </section>
@@ -4190,6 +4191,26 @@ html body #supportPanel .zai-topbar{padding-left:70px!important}
 <section class="panel infoPage" hidden="" id="aboutPanel"><button class="secondary infoBack" type="button">الرئيسية</button><h2>من نحن؟</h2><div class="infoIntro">زينيث وجهتك الرقمية الأولى لعالم الألعاب والخدمات الإلكترونية.</div><h3>عن زينيث</h3><p>زينيث متجر رقمي يجمع خدمات الألعاب والمنتجات الرقمية في مكان واحد. نوفر شحن الألعاب والباقات والاشتراكات، وبيع الحسابات، وخدمات التطبيقات وبطاقات الشحن، مع العمل على تطوير تجربة الاستخدام وتسهيل الوصول إلى الخدمات.</p><h3>المحافظ والعملات</h3><p>يوفر المتجر محافظ مستقلة لعدة عملات، ويمكن للعميل اختيار العملة المناسبة ومراجعة الرصيد وطريقة التعبئة الخاصة بها من صفحة المحفظة. تختلف وسائل التعبئة بحسب العملة، وتظهر تفاصيلها داخل بطاقة المحفظة.</p><h3>الطلبات والمكافآت</h3><p>يمكنك تصفح المنتجات وإتمام الطلب ومتابعة حالته من صفحة طلباتي. كما يضم زينيث نظام نقاط ومكافآت ورموز دعوة وقسيمة الحظ وفق الشروط المعروضة داخل المتجر.</p><h3>خدمة العملاء</h3><p>نرحب باستفساراتك ومقترحاتك، ونسعى إلى تقديم دعم واضح ومساعدة مناسبة. يمكنك التواصل معنا عبر حساباتنا الرسمية أو نموذج الاتصال أسفل الموقع.</p></section>
 <section class="panel infoPage zenithContactPage" hidden="" id="contactPanel"><button class="secondary infoBack" type="button">الرئيسية</button><h2>اتصل بنا</h2><form class="zenithContactPageForm" id="zenithContactForm"><label>الاسم<input name="name" placeholder="ادخل اسمك هنا .." required="" type="text"/></label><label>عنوان البريد الإلكتروني<input name="email" placeholder="user@example.com" required="" type="email"/></label><label>عنوان الرسالة<input name="subject" placeholder="ادخل عنوان الرسالة هنا" required="" type="text"/></label><label>محتوى الرسالة<textarea name="message" placeholder="اكتب رسالتك هنا" required="" rows="5"></textarea></label><button class="footerSendButton" type="submit">إرسال</button></form></section>
 <section class="panel" hidden="" id="savedAccountsPanel"><h2>حساباتي المحفوظة</h2><button class="secondary backBtn" id="savedAccountsBack" type="button">← رجوع</button><p class="muted">لا توجد حسابات محفوظة حالياً.</p></section>
+<section class="panel zenithNotificationsPanel" hidden id="notificationsPanel" aria-labelledby="notificationsTitle" dir="rtl">
+  <div class="zenithNotificationsHeader">
+    <div class="zenithNotificationsHeading"><div class="zenithNotificationsTitleLine"><h2 id="notificationsTitle">الإشعارات</h2><span class="zenithNotificationsUnreadCount" id="notificationsUnreadCount">0 غير مقروءة</span></div></div>
+    <button class="zenithNotificationsHeaderArrow" id="notificationsBack" type="button" aria-label="العودة للرئيسية">←</button>
+  </div>
+  <div class="zenithNotificationsTools">
+    <button id="notificationsMarkAllRead" type="button">تحديد الكل كمقروء <span aria-hidden="true">✓✓</span></button>
+  </div>
+  <p id="notificationsStatus" class="zenithNotificationsStatus" aria-live="polite">جارٍ تحميل الإشعارات...</p>
+  <div class="zenithNotificationsFilters" role="tablist" aria-label="تصفية الإشعارات">
+    <button class="is-active" type="button" role="tab" aria-selected="true" data-notification-filter="all">الكل</button>
+    <button type="button" role="tab" aria-selected="false" data-notification-filter="unread">غير مقروء</button>
+    <button type="button" role="tab" aria-selected="false" data-notification-filter="orders">الطلبات</button>
+    <button type="button" role="tab" aria-selected="false" data-notification-filter="system">النظام</button>
+    <button type="button" role="tab" aria-selected="false" data-notification-filter="offers">العروض</button>
+    <button type="button" role="tab" aria-selected="false" data-notification-filter="wallet">المحفظة</button>
+    <button type="button" role="tab" aria-selected="false" data-notification-filter="secondary">إشعارات ثانوية</button>
+  </div>
+  <div class="zenithNotificationsList" id="notificationsList"><div class="zenithNotificationsEmpty">لا توجد إشعارات حالياً.</div></div>
+</section>
 </main>
 <nav aria-label="التنقل الرئيسي" class="bottomNav">
 <button class="active" id="navHome" type="button"><span class="navIcon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"></path></svg></span><span class="navLabel">الرئيسية</span></button>
@@ -4335,14 +4356,14 @@ function applyRoleUI(isAdmin) {
 }
 
 const money = n => Number(n).toLocaleString("en-US") + " د.ع";
-const ZENITH_USD_EXCHANGE_RATES = {USD:1,SAR:4,QAR:4,AED:4,EGP:58,JOD:0.75,TRY:53,YER:575,SYP:155,MAD:10.90,KWD:1/3,OMR:0.4,BHD:0.4};
+const ZENITH_USD_EXCHANGE_RATES = {USD:1,SAR:4,QAR:4,AED:4,EGP:56,JOD:0.75,TRY:53,YER:575,SYP:155,MAD:10.90,KWD:1/3,OMR:0.4,BHD:0.4};
 function formatStorePrice(iqdValue) {
   const iqd = Number(iqdValue);
   if (!Number.isFinite(iqd)) return money(iqdValue);
   if (zenithWalletCurrency === "IQD") return money(iqd);
-  // Existing product price convention: 1 USD = 1,600 IQD. This is display-only;
-  // checkout and Supabase continue using the original provider-specific IQD price.
-  const usdBase = iqd / 1600;
+  // Every game's IQD package price uses one common USD base:
+  // USD = IQD / 1700. Other currencies are calculated from that USD value.
+  const usdBase = iqd / 1700;
   const converted = usdBase * (ZENITH_USD_EXCHANGE_RATES[zenithWalletCurrency] || 1);
   const decimals = ["KWD","JOD","OMR","BHD"].includes(zenithWalletCurrency) ? 3 : (["YER","SYP"].includes(zenithWalletCurrency) ? 0 : 2);
   const shown = converted.toLocaleString("en-US", {minimumFractionDigits:0, maximumFractionDigits:decimals});
@@ -4440,22 +4461,15 @@ function normalizeProductPrice(value) {
   const amount = Number(normalized);
   return Number.isFinite(amount) && amount > 0 ? amount : null;
 }
+function applyZenithPricingRule(value) {
+  // Keep the actual IQD selling price unchanged. Conversion to every other
+  // currency happens only in formatStorePrice() using IQD / 1700 as USD.
+  return normalizeProductPrice(value);
+}
 function getPrice(p, provider) {
   if (!p) return null;
-  if (p.__game === "freefire") {
-    return normalizeProductPrice(provider === "mastercard" ? p.price_mastercard_iqd : p.price_asiacell_iqd);
-  }
-  if (p.__gemRegion && p.__regionalPrice === true) {
-    return normalizeProductPrice(provider === "mastercard" ? p.price_mastercard_iqd : p.price_asiacell_iqd);
-  }
-  const masterPrice = normalizeProductPrice(p.price_mastercard_iqd);
-  const asiaPrice = normalizeProductPrice(p.price_asiacell_iqd);
-  // إذا كان سعر ماستركارد 4,750 وآسيا سيل 5,000، نرفع آسيا سيل فقط إلى 5,250.
-  if (masterPrice === 4750 && asiaPrice === 5000 && provider === "asiacell") return 5250;
-  if (isWeeklySubscriptionProduct(p)) {
-    return provider === "mastercard" ? 3000 : 3250;
-  }
-  return provider === "mastercard" ? masterPrice : asiaPrice;
+  const value = provider === "mastercard" ? p.price_mastercard_iqd : p.price_asiacell_iqd;
+  return applyZenithPricingRule(value);
 }
 function getWeeklyOldPrice(provider) {
   return provider === "mastercard" ? 3000 : 3250;
@@ -4978,6 +4992,8 @@ function renderProducts() {
   if (box) box.classList.toggle("gem-products", activeProductCategory === "gems");
   const provider = el("provider").value;
   const continueBtn = el("continueOrderBtn");
+  window.__zenithSelectedPackage = false;
+  if (typeof window.__zenithUpdateFloatingCheckout === "function") window.__zenithUpdateFloatingCheckout();
   box.replaceChildren();
   selectedProduct = null;
   selectedProvider = provider;
@@ -5136,7 +5152,9 @@ function renderProducts() {
       card.setAttribute("aria-pressed", "true");
       selectedProduct = p;
       selectedProvider = provider;
+      window.__zenithSelectedPackage = true;
       if (continueBtn) { continueBtn.hidden = false; continueBtn.disabled = false; }
+      if (typeof window.__zenithUpdateFloatingCheckout === "function") window.__zenithUpdateFloatingCheckout();
       const addBtn = el("addToCartBtn"); if (addBtn) { addBtn.hidden = false; addBtn.disabled = false; }
       setMessage("productsMsg", "تم اختيار " + productTitle(p) + " — " + formatStorePrice(price), "success");
     };
@@ -5232,6 +5250,8 @@ function openPurchase(product, provider, fromHistory = false) {
   hideCustomerPanels();
   selectedProduct = product;
   selectedProvider = provider;
+  window.__zenithSelectedPackage = false;
+  if (typeof window.__zenithUpdateFloatingCheckout === "function") window.__zenithUpdateFloatingCheckout();
   saveActivePage("purchase", !fromHistory);
   try {
     sessionStorage.setItem(selectedProductStorageKey, String(product.id));
@@ -6892,14 +6912,17 @@ const selectedProviderStorageKey = "zenithstore:selectedProvider:" + location.pa
 let activeAppPage = "home";
 let appNavigationStack = [];
 function saveActivePage(page, trackNavigation = true) {
+  document.body.classList.toggle('zenith-notifications-open', page === 'notifications');
   if (trackNavigation && page !== activeAppPage) appNavigationStack.push(activeAppPage);
   activeAppPage = page;
   try { sessionStorage.setItem(activePageStorageKey, page); } catch (_) {}
   try { localStorage.setItem(activePageStorageKey, page); } catch (_) {}
 }
 function hideCustomerPanels() {
+  window.__zenithSelectedPackage = false;
+  if (typeof window.__zenithUpdateFloatingCheckout === "function") window.__zenithUpdateFloatingCheckout();
   if (el("accountPanel")) el("accountPanel").hidden = true;
-  ["homePanel", "serviceAppPage", "mlbbCategoryPanel", "freeFireCategoryPanel", "productsPanel", "cartPanel", "customerWalletPanel", "myOrdersPanel", "purchasePanel", "accountsMarketPanel", "allCustomerReviewsPanel", "termsPanel", "policyPanel", "aboutPanel", "contactPanel", "sectionsEmptyPanel", "savedAccountsPanel", "supportPanel", "luckyWheelPanel"].forEach(id => {
+  ["homePanel", "serviceAppPage", "mlbbCategoryPanel", "freeFireCategoryPanel", "productsPanel", "cartPanel", "customerWalletPanel", "myOrdersPanel", "purchasePanel", "accountsMarketPanel", "allCustomerReviewsPanel", "termsPanel", "policyPanel", "aboutPanel", "contactPanel", "sectionsEmptyPanel", "savedAccountsPanel", "supportPanel", "luckyWheelPanel", "notificationsPanel"].forEach(id => {
     const node = el(id); if (node) node.hidden = true;
   });
 }
@@ -8540,7 +8563,7 @@ html[data-theme="light"] body.asiacell-deposit-open #depositEntryFields {
   background:#fff !important; color:#142238 !important; border-color:#d4dfeb !important;
 }
 html[data-theme="dark"] body.asiacell-deposit-open #depositEntryFields {
-  background:#0c1321 !important; color:#edf4ff !important; border-color:#26364d !important;
+  background:#101010 !important; color:#edf4ff !important; border-color:#26364d !important;
 }
 body.asiacell-deposit-open #depositEntryFields #cancelDepositModal {
   background:var(--page) !important; color:var(--ink) !important; border-color:var(--border) !important;
@@ -8624,7 +8647,7 @@ body.asiacell-deposit-open #depositEntryFields.isClosing{animation:zenithAsiacel
 .zenithModalOverlay.isClosing .zenithConfirmCard{animation:zenithConfirmExitFinal .22s ease-in both}
 @keyframes zenithConfirmExitFinal{to{opacity:0;transform:translateY(18px) scale(.97)}}
 html[data-theme="light"] body.asiacell-deposit-open #depositEntryFields{background:#fff!important;color:#142238!important;border-color:#d4dfeb!important}
-html[data-theme="dark"] body.asiacell-deposit-open #depositEntryFields{background:#0c1321!important;color:#edf4ff!important;border-color:#26364d!important}
+html[data-theme="dark"] body.asiacell-deposit-open #depositEntryFields{background:#101010!important;color:#edf4ff!important;border-color:#26364d!important}
 @media(prefers-reduced-motion:reduce){body.asiacell-deposit-open #depositEntryFields,.zenithConfirmCard{animation:none!important}}
 </style>
 <style id="zenith-user-request-batch-polish">
@@ -10164,8 +10187,8 @@ button,strong,b,h1,h2,h3{font-weight:800!important}
 .zenithAvatarPreviewOverlay img{max-width:min(92vw,620px);max-height:82vh;object-fit:contain;border-radius:14px;box-shadow:0 15px 55px #0009}
 .zenithAvatarPreviewOverlay button{position:absolute;top:calc(18px + env(safe-area-inset-top));right:18px;width:42px!important;height:42px!important;padding:0!important;border-radius:50%!important;background:#202b3a!important;color:#fff!important;font-size:28px!important}
 /* Checkout: remove opaque white panels; keep the whole checkout surface translucent. */
-#purchasePanel{background:rgba(6,14,26,.22)!important;color:var(--ink)!important;backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important}
-#purchasePanel .checkoutOrderSummary{background:rgba(7,16,29,.40)!important;border:1px solid rgba(110,165,211,.24)!important;color:var(--ink)!important;box-shadow:none!important;backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important}
+#purchasePanel{background:rgba(0,0,0,.22)!important;color:var(--ink)!important;backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important}
+#purchasePanel .checkoutOrderSummary{background:rgba(0,0,0,.40)!important;border:1px solid rgba(255,255,255,.12)!important;color:var(--ink)!important;box-shadow:none!important;backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important}
 #purchasePanel .checkoutOrderSummary h3,#purchasePanel .checkoutSummaryRow,#purchasePanel .checkoutSummaryTotal,#purchasePanel .checkoutSummaryTotal>span{color:var(--ink)!important}
 #purchasePanel .checkoutSummaryRow span{color:var(--muted)!important}
 #purchasePanel .checkoutSummaryRow strong{color:var(--ink)!important}
@@ -10376,15 +10399,15 @@ html[data-theme="light"] .zenithWheelPanel{background:linear-gradient(155deg,#f7
 <script id="zenith-lucky-wheel-script">
 (()=>{
   const prizes = [
-    {code:"lose_a",label:"حظ أوفر",chance:38.33180006133088,color:"#244f87",win:false},
-    {code:"discount7",label:"خصم 7% لمدة يوم",chance:1.53327200245324,color:"#a87931",win:true},
-    {code:"points25",label:"25 نقطة زينيث",chance:6.13308800981294,color:"#5d3d83",win:true},
-    {code:"diamonds5",label:"5 جواهر ML",chance:9.19963201471941,color:"#245e68",win:true},
-    {code:"lose_b",label:"حظ أوفر",chance:38.33180006133088,color:"#183a66",win:false},
-    {code:"points75",label:"75 نقطة زينيث",chance:0.30665440049065,color:"#23647c",win:true},
-    {code:"points50",label:"50 نقطة زينيث",chance:3.06654400490647,color:"#8d6630",win:true},
+    {code:"lose_a",label:"حظ أوفر",chance:40.431616068690585,color:"#244f87",win:false},
+    {code:"discount6",label:"خصم 6% لمدة يوم",chance:0.76663600122662,color:"#a87931",win:true},
+    {code:"discount2",label:"خصم 2% لمدة يوم",chance:5.13308800981294,color:"#5d3d83",win:true},
+    {code:"diamonds5",label:"5 جواهر ML",chance:6,color:"#245e68",win:true},
+    {code:"lose_b",label:"حظ أوفر",chance:40.431616068690585,color:"#183a66",win:false},
+    {code:"points50",label:"50 نقطة زينيث",chance:1.07329040171727,color:"#23647c",win:true},
+    {code:"points25",label:"25 نقطة زينيث",chance:3.06654400490647,color:"#8d6630",win:true},
     {code:"weekly",label:"اشتراك أسبوعي ML",chance:0.03066544004906,color:"#326b9c",win:true},
-    {code:"discount5",label:"خصم 5% لمدة يوم",chance:3.06654400490647,color:"#3e6b9a",win:true}
+    {code:"discount4",label:"خصم 4% لمدة يوم",chance:3.06654400490647,color:"#3e6b9a",win:true}
   ];
   const total=prizes.reduce((a,p)=>a+p.chance,0);
   if(Math.abs(total-100)>0.000001) console.error("Wheel probabilities must total 100%",total);
@@ -10396,8 +10419,8 @@ html[data-theme="light"] .zenithWheelPanel{background:linear-gradient(155deg,#f7
   // The visual wheel uses equal, readable sectors. Actual odds remain server-side
   // and are intentionally never displayed to customers.
   const visualSegment=360/prizes.length;
-  const wheelIcons={lose_a:"🍀",lose_b:"🍀",discount7:"🎟️",discount5:"🎫",points25:"✦",points50:"✦✦",points75:"✦✦✦",diamonds5:"💎",weekly:"👑"};
-  const wheelNames={lose_a:["حظ أوفر",""],lose_b:["حظ أوفر",""],discount7:["خصم 7%","ليوم كامل"],discount5:["خصم 5%","ليوم كامل"],points25:["25 نقطة","زينيث"],points50:["50 نقطة","زينيث"],points75:["75 نقطة","زينيث"],diamonds5:["5 جواهر","MLBB"],weekly:["اشتراك","أسبوعي ML"]};
+  const wheelIcons={lose_a:"🍀",lose_b:"🍀",discount2:"🎟️",discount4:"🎫",discount6:"🎟️",points25:"✦",points50:"✦✦",diamonds5:"💎",weekly:"👑"};
+  const wheelNames={lose_a:["حظ أوفر",""],lose_b:["حظ أوفر",""],discount2:["خصم 2%","ليوم كامل"],discount4:["خصم 4%","ليوم كامل"],discount6:["خصم 6%","ليوم كامل"],points25:["25 نقطة","زينيث"],points50:["50 نقطة","زينيث"],diamonds5:["5 جواهر","MLBB"],weekly:["اشتراك","أسبوعي ML"]};
   const visualColors=prizes.map(p=>p.color);
   wheel.style.background=`conic-gradient(from 0deg,${prizes.map((p,i)=>`${visualColors[i]} ${i*visualSegment}deg ${(i+1)*visualSegment}deg`).join(",")})`;
   prizes.forEach((p,i)=>{
@@ -10405,7 +10428,7 @@ html[data-theme="light"] .zenithWheelPanel{background:linear-gradient(155deg,#f7
     const radius=34; // percentage of the wheel radius
     const label=document.createElement("div");label.className="wheelPrizeLabel";
     label.style.left=`${50+Math.cos(angle)*radius}%`;label.style.top=`${50+Math.sin(angle)*radius}%`;
-    label.dataset.baseRotation="0";
+    label.dataset.baseRotation="0";label.dataset.prizeCode=p.code;
     const parts=wheelNames[p.code]||[p.label,""];
     const icon = p.code==="weekly" ? '<img src="https://zenithstor.github.io/Zenith-Store/images/weekly-subscription.png" alt="الاشتراك الأسبوعي" loading="lazy">' : p.code==="diamonds5" ? "💎" : (p.code.startsWith("points") ? `<span class="wheelSparkles">${wheelIcons[p.code]}</span>` : (wheelIcons[p.code]||"🎁"));
     label.innerHTML=`<span class="wheelPrizeIcon">${icon}</span><span class="wheelPrizeName">${parts[0]}</span>${parts[1]?`<small class="wheelPrizeSub">${parts[1]}</small>`:""}`;
@@ -10422,8 +10445,8 @@ html[data-theme="light"] .zenithWheelPanel{background:linear-gradient(155deg,#f7
       const rows=Array.isArray(data)?data:[]; wheelHistoryExpanded=!!expand;
       const shown=wheelHistoryExpanded?rows:rows.slice(0,3);
       list.innerHTML="";
-      if(!shown.length){list.innerHTML='<div class="wheelHistoryEmpty">لم تحصل على جوائز بعد. نتمنى لك حظاً سعيداً!</div>';more.hidden=true;return;}
-      shown.forEach(row=>{const item=document.createElement("article");item.className="wheelHistoryItem";const icon=document.createElement("span");icon.className="wheelHistoryIcon";icon.textContent=({discount7:"🎟️",discount5:"🎫",diamonds5:"💎",weekly:"👑"})[row.reward_code]||"🎁";if(row.reward_code.startsWith("points")){icon.classList.add("wheelSparkles");icon.textContent=({points25:"✦",points50:"✦✦",points75:"✦✦✦"})[row.reward_code];}const body=document.createElement("div");body.className="wheelHistoryBody";const title=document.createElement("strong");title.textContent=row.reward_label||"جائزة عجلة زينيث";const date=document.createElement("small");date.textContent=new Date(row.created_at).toLocaleDateString("ar-IQ",{year:"numeric",month:"short",day:"numeric"});body.append(title,date);item.append(icon,body);if(row.reward_code==="discount7"||row.reward_code==="discount5"){const action=document.createElement("button");action.type="button";action.className="wheelHistoryAction";action.textContent="عرض الكود";action.addEventListener("click",()=>showZenithCoupon(row.reward_payload?.coupon_code));item.append(action);}else if((row.reward_code==="weekly"||row.reward_code==="diamonds5")&&row.status==="pending"&&!row.reward_payload?.details_submitted_at){const action=document.createElement("button");action.type="button";action.className="wheelHistoryAction";action.textContent="أضف معلوماتك";action.addEventListener("click",()=>openZenithGameDetails(row));item.append(action);}else{const status=document.createElement("span");status.className="wheelHistoryStatus";status.textContent=row.reward_payload?.details_submitted_at?"تم حفظ المعلومات":(row.status==="pending"?"قيد التجهيز":"تم الاستلام");item.append(status);}list.appendChild(item);});
+      if(!shown.length){list.innerHTML='<div class="wheelHistoryEmpty">لا توجد محاولات مسجلة بعد. نتمنى لك حظاً سعيداً!</div>';more.hidden=true;return;}
+      shown.forEach(row=>{const item=document.createElement("article");item.className="wheelHistoryItem";const icon=document.createElement("span");icon.className="wheelHistoryIcon";icon.textContent=({discount2:"🎟️",discount4:"🎫",discount6:"🎟️",discount7:"🎟️",discount5:"🎫",diamonds5:"💎",weekly:"👑"})[row.reward_code]||"🎁";if(row.reward_code.startsWith("points")){icon.classList.add("wheelSparkles");icon.textContent=({points25:"✦",points50:"✦✦",points75:"✦✦✦"})[row.reward_code];}const body=document.createElement("div");body.className="wheelHistoryBody";const title=document.createElement("strong");title.textContent=row.reward_label||"جائزة عجلة زينيث";const date=document.createElement("small");date.textContent=new Date(row.created_at).toLocaleDateString("ar-IQ",{year:"numeric",month:"short",day:"numeric"});body.append(title,date);item.append(icon,body);if(["discount2","discount4","discount6","discount7","discount5"].includes(row.reward_code)){const action=document.createElement("button");action.type="button";action.className="wheelHistoryAction";action.textContent="عرض الكود";action.addEventListener("click",()=>showZenithCoupon(row.reward_payload?.coupon_code));item.append(action);}else if((row.reward_code==="weekly"||row.reward_code==="diamonds5")&&row.status==="pending"&&!row.reward_payload?.details_submitted_at){const action=document.createElement("button");action.type="button";action.className="wheelHistoryAction";action.textContent="أضف معلوماتك";action.addEventListener("click",()=>openZenithGameDetails(row));item.append(action);}else{const status=document.createElement("span");status.className="wheelHistoryStatus";status.textContent=(row.reward_code==="lose_a"||row.reward_code==="lose_b")?"لم تربح هذه المرة":(row.reward_payload?.details_submitted_at?"تم حفظ المعلومات":(row.status==="pending"?"قيد التجهيز":"تم الاستلام"));item.append(status);}list.appendChild(item);});
       more.hidden=rows.length<=3;more.textContent=wheelHistoryExpanded?"عرض أقل":"عرض المزيد";
     }catch(err){const list=byId("wheelHistoryList");if(list)list.innerHTML='<div class="wheelHistoryEmpty">تعذر تحميل سجل الجوائز حالياً.</div>';}
   }
@@ -10438,25 +10461,25 @@ html[data-theme="light"] .zenithWheelPanel{background:linear-gradient(155deg,#f7
       const dailyFreeAvailable=!!data?.free_spin_available;
       const freeAvailable=unlimitedFree||dailyFreeAvailable;
       const pointsNow=Number(data?.points||0);
-      const paidAvailable=!!data?.paid_spin_enabled||pointsNow>=20;
+      const paidAvailable=!!data?.paid_spin_enabled||pointsNow>=15;
       window.__zenithUnlimitedFreeSpins=unlimitedFree;
       window.__zenithFreeSpinAvailable=dailyFreeAvailable;
       window.__zenithWheelPaidEnabled=paidAvailable;
       byId("wheelFreeStatus").textContent=unlimitedFree?"لفات اختبار غير محدودة":(dailyFreeAvailable?"المحاولة المجانية متاحة":"استخدمت المحاولة المجانية اليوم");
       byId("wheelFreeSpinBtn") && (byId("wheelFreeSpinBtn").disabled=!freeAvailable);
       byId("wheelPointsSpinBtn") && (byId("wheelPointsSpinBtn").disabled=!paidAvailable&&!unlimitedFree);
-      const mode=byId("wheelCenterMode"); if(mode) mode.textContent=unlimitedFree?"Unlimited Test":(dailyFreeAvailable?"Free Spin":"Spin For 20 points");
+      const mode=byId("wheelCenterMode"); if(mode) mode.textContent=unlimitedFree?"Unlimited Test":(dailyFreeAvailable?"Free Spin":"Spin For 15 points");
       const paidButton=byId("wheelPaidSpinButton");
       if(paidButton){
         const canUse=unlimitedFree||dailyFreeAvailable||paidAvailable;
         paidButton.disabled=!canUse;
         paidButton.classList.toggle("isReady",canUse);
-        paidButton.textContent=unlimitedFree?"إصدار قسيمة تجريبية مجاناً":dailyFreeAvailable?"احصل على قسيمتك المجانية":paidAvailable?"احصل على قسيمتك مقابل 20 نقطة":"تحتاج إلى 20 نقطة زينيث";
-        paidButton.title=!canUse?"اجمع 20 نقطة زينيث أو انتظر تجدد المحاولة المجانية":"";
+        paidButton.textContent=unlimitedFree?"إصدار قسيمة تجريبية مجاناً":dailyFreeAvailable?"احصل على قسيمتك المجانية":paidAvailable?"احصل على قسيمتك مقابل 15 نقطة":"تحتاج إلى 15 نقطة زينيث";
+        paidButton.title=!canUse?"اجمع 15 نقطة زينيث أو انتظر تجدد المحاولة المجانية":"";
         const cost=byId("wheelPaidSpinButton")?.parentElement?.querySelector(".wheelPaidCost");
-        if(cost)cost.textContent=unlimitedFree?"وضع اختبار غير محدود":dailyFreeAvailable?"محاولة مجانية واحدة يومياً":paidAvailable?"إصدار قسيمة مقابل 20 نقطة زينيث":"اجمع 20 نقطة زينيث لإصدار قسيمة";
+        if(cost)cost.textContent=unlimitedFree?"وضع اختبار غير محدود":dailyFreeAvailable?"محاولة مجانية واحدة يومياً":paidAvailable?"إصدار قسيمة مقابل 15 نقطة زينيث":"اجمع 15 نقطة زينيث لإصدار قسيمة";
       }
-      const center=byId("wheelCenterSpin"); if(center) center.disabled=!(freeAvailable||data?.paid_spin_enabled);
+      const center=byId("wheelCenterSpin"); if(center) center.disabled=!(freeAvailable||paidAvailable);
       const value=byId("wheelPointsValue"); if(value) value.textContent="";
       await loadWheelHistory(false);
     }catch(e){byId("wheelFreeStatus").textContent="سجّل الدخول";const c=byId("wheelCenterSpin");if(c)c.disabled=true;setResult(e.message||"تعذر تحميل حالة العجلة. تأكد من تطبيق ملف SQL.");}
@@ -10520,7 +10543,7 @@ html[data-theme="light"] .zenithWheelPanel{background:linear-gradient(155deg,#f7
     if(wheelBusy)return;
     const freeAvailable=byId("wheelFreeStatus").textContent.includes("متاحة اليوم")||byId("wheelFreeStatus").textContent.includes("غير محدودة");
     const paidAvailable=!!(window.__zenithWheelPaidEnabled);
-    if(freeAvailable)spin(false,direction);else if(paidAvailable)spin(true,direction);else setResult("انتهت لفتك المجانية. تحتاج 20 نقطة للفة التالية.");
+    if(freeAvailable)spin(false,direction);else if(paidAvailable)spin(true,direction);else setResult("انتهت لفتك المجانية. تحتاج 15 نقطة للفة التالية.");
   };
   centerButton.disabled=true;centerButton.setAttribute("aria-hidden","true");centerButton.tabIndex=-1;
   const paidBtn=byId("wheelPaidSpinButton"), cooldownText=byId("wheelCooldownText"), countdown=byId("wheelCountdown"), cooldownKey="zenith-wheel-next-spin-v1";
@@ -10539,8 +10562,10 @@ html[data-theme="light"] .zenithWheelPanel{background:linear-gradient(155deg,#f7
     if(paidBtn.disabled||wheelBusy)return;
     const free=!!window.__zenithFreeSpinAvailable;
     const unlimited=!!window.__zenithUnlimitedFreeSpins;
-    // Use the daily free attempt first. Only charge 20 points after it has been used.
-    spin(!(unlimited||free),1);
+    const willCharge=!(unlimited||free);
+    // Use the daily free attempt first. Ask for animated confirmation only when points will be charged.
+    if(willCharge){ openWheelSpinConfirm(()=>spin(true,1)); return; }
+    spin(false,1);
   });
   // Paid coupon availability is governed by the server's points balance, not a stale browser 24h timer.
   if(cooldownText)cooldownText.hidden=true;
@@ -10604,7 +10629,7 @@ function showWheelPrize(prize,message){
   const overlay=document.getElementById("wheelWinOverlay"),msg=document.getElementById("wheelWinMessage"),title=overlay?.querySelector(".wheelWinTitle"),icon=document.getElementById("zenithScratchPrizeIcon");
   if(!overlay||!msg)return;
   if(title)title.textContent=prize.win?"مبروك!":"حظ أوفر";
-  if(icon)icon.textContent=({discount7:"🎟️",discount5:"🎫",diamonds5:"💎",weekly:"👑",points25:"✦",points50:"✦✦",points75:"✦✦✦",lose_a:"🍀",lose_b:"🍀"})[prize.code]||"🎁";
+  if(icon)icon.textContent=({discount2:"🎟️",discount4:"🎫",discount6:"🎟️",diamonds5:"💎",weekly:"👑",points25:"✦",points50:"✦✦",lose_a:"🍀",lose_b:"🍀"})[prize.code]||"🎁";
   msg.textContent=message||prize.label;overlay.hidden=false;overlay.classList.remove("show");
   requestAnimationFrame(()=>{overlay.classList.add("show");initZenithScratchCard();});
 }
@@ -10732,7 +10757,7 @@ document.getElementById("zenithGameDetailsForm")?.addEventListener("submit",asyn
 html body header, body > header, header#mainHeader, header.siteHeader {
   position: sticky !important; top: 0 !important; inset-block-start: 0 !important;
   z-index: 100200 !important; transform: none !important;
-  background: var(--header-bg, #070b13) !important;
+  background: var(--header-bg, #080808) !important;
 }
 /* Account editing: clean pencil, no circle/badge around it. */
 #accountPanel .accountEditIcon, #accountPanel #editAccountNameBtn,
@@ -11405,7 +11430,7 @@ footer.storeFooter.zenithFooterV2 .footerContactForm h2,
 footer.storeFooter.zenithFooterV2 .footerContactForm>p,
 footer.storeFooter.zenithFooterV2 .footerContactForm label{color:#f4f7fb!important}
 footer.storeFooter.zenithFooterV2 .footerGroup h3 i{background:#f4f7fb!important}
-footer.storeFooter.zenithFooterV2 .footerContactForm{background:#111820!important;border-color:#263449!important}
+footer.storeFooter.zenithFooterV2 .footerContactForm{background:#111111!important;border-color:#263449!important}
 footer.storeFooter.zenithFooterV2 .footerContactForm input,
 footer.storeFooter.zenithFooterV2 .footerContactForm textarea{background:#0b1220!important;color:#f4f7fb!important;border-color:#334155!important}
 footer.storeFooter.zenithFooterV2 .footerContactForm input::placeholder,
@@ -13448,8 +13473,8 @@ html[data-theme="light"] body > header {
     transform: none !important;
     z-index: 2147483646 !important;
     box-sizing: border-box !important;
-    background: #070b13 !important;
-    background-color: #070b13 !important;
+    background: #080808 !important;
+    background-color: #080808 !important;
     opacity: 1 !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
@@ -13496,7 +13521,7 @@ html[data-theme="light"] body > header {
 /* Full internal account-page rebuild based on the two supplied screenshots. */
 #accountPanel.zenithAccountPanel{max-width:760px!important;margin-inline:auto!important;padding:18px 14px 30px!important;}
 #accountPanel>.accountProfileEditor{display:none!important}
-#accountPanel .zenithAccountProfileCard{display:block!important;position:relative!important;box-sizing:border-box!important;width:100%!important;margin:16px 0 14px!important;padding:22px 20px 18px!important;border-radius:26px!important;background:#111820!important;border:1px solid rgba(148,163,184,.09)!important;box-shadow:0 12px 30px rgba(0,0,0,.22)!important;direction:rtl!important;}
+#accountPanel .zenithAccountProfileCard{display:block!important;position:relative!important;box-sizing:border-box!important;width:100%!important;margin:16px 0 14px!important;padding:22px 20px 18px!important;border-radius:26px!important;background:#111111!important;border:1px solid rgba(148,163,184,.09)!important;box-shadow:0 12px 30px rgba(0,0,0,.22)!important;direction:rtl!important;}
 #accountPanel .zenithAccountProfileTop{display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:16px!important;min-height:150px!important;}
 #accountPanel .zenithAccountProfileIdentity{display:flex!important;flex:1 1 auto!important;min-width:0!important;flex-direction:column!important;align-items:flex-start!important;gap:9px!important;padding-top:2px!important;text-align:right!important;}
 #accountPanel .zenithAccountBadges{display:flex!important;gap:8px!important;flex-wrap:wrap!important;}
@@ -13507,17 +13532,17 @@ html[data-theme="light"] body > header {
 #accountPanel .zenithAccountAvatarColumn{flex:0 0 132px!important;display:flex!important;justify-content:center!important;}
 #accountPanel .accountAvatarWrap{position:relative!important;width:124px!important;height:124px!important;min-width:124px!important;border:4px solid #236db2!important;border-radius:50%!important;background:#202b38!important;overflow:visible!important;box-shadow:0 0 0 5px rgba(35,109,178,.10)!important;}
 #accountPanel .accountAvatarWrap img,#accountPanel .accountAvatarWrap #accountAvatarFallback{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important;}
-#accountPanel .accountAvatarWrap i{position:absolute!important;bottom:0!important;left:-5px!important;width:34px!important;height:34px!important;display:grid!important;place-items:center!important;border-radius:50%!important;background:#1765a9!important;color:#fff!important;border:3px solid #111820!important;font-style:normal!important;font-size:15px!important;}
+#accountPanel .accountAvatarWrap i{position:absolute!important;bottom:0!important;left:-5px!important;width:34px!important;height:34px!important;display:grid!important;place-items:center!important;border-radius:50%!important;background:#1765a9!important;color:#fff!important;border:3px solid #111111!important;font-style:normal!important;font-size:15px!important;}
 #accountPanel .zenithAccountAvatarActions{display:flex!important;gap:10px!important;justify-content:flex-start!important;margin-top:15px!important;}
-#accountPanel .zenithAccountAvatarActions button{min-width:112px!important;min-height:43px!important;padding:8px 17px!important;border-radius:999px!important;border:1px solid rgba(148,163,184,.22)!important;background:#151d27!important;color:var(--text,#f4f7fb)!important;font-weight:800!important;font-size:13px!important;}
+#accountPanel .zenithAccountAvatarActions button{min-width:112px!important;min-height:43px!important;padding:8px 17px!important;border-radius:999px!important;border:1px solid rgba(148,163,184,.22)!important;background:#151515!important;color:var(--text,#f4f7fb)!important;font-weight:800!important;font-size:13px!important;}
 #accountPanel #zenithRemoveAvatarBtn{color:#b7c1cf!important;}
-#accountPanel .zenithAccountWalletCard{display:flex!important;align-items:center!important;gap:17px!important;box-sizing:border-box!important;width:100%!important;min-height:112px!important;margin:14px 0 14px!important;padding:20px 22px!important;border-radius:24px!important;background:#111820!important;border:1px solid rgba(148,163,184,.08)!important;direction:rtl!important;}
+#accountPanel .zenithAccountWalletCard{display:flex!important;align-items:center!important;gap:17px!important;box-sizing:border-box!important;width:100%!important;min-height:112px!important;margin:14px 0 14px!important;padding:20px 22px!important;border-radius:24px!important;background:#111111!important;border:1px solid rgba(148,163,184,.08)!important;direction:rtl!important;}
 #accountPanel .zenithAccountWalletIcon{display:grid!important;place-items:center!important;flex:0 0 62px!important;width:62px!important;height:62px!important;border-radius:18px!important;background:rgba(27,104,173,.20)!important;color:#66b3f5!important;font-size:28px!important;}
 #accountPanel .zenithAccountWalletCard>div{display:flex!important;flex-direction:column!important;gap:6px!important;}
 #accountPanel .zenithAccountWalletCard>div span{font-size:15px!important;color:#aeb9c8!important;}
 #accountPanel .zenithAccountWalletCard strong{font-size:22px!important;font-weight:950!important;color:var(--text,#f4f7fb)!important;direction:ltr!important;text-align:right!important;}
 #accountPanel .accountStatsGrid{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important;width:100%!important;margin:14px 0 24px!important;padding:0!important;}
-#accountPanel .accountStatsGrid .accountStat{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:7px!important;box-sizing:border-box!important;width:100%!important;min-height:100px!important;padding:18px 22px!important;border:1px solid rgba(148,163,184,.08)!important;border-radius:24px!important;background:#111820!important;color:var(--text,#f4f7fb)!important;box-shadow:none!important;text-align:right!important;}
+#accountPanel .accountStatsGrid .accountStat{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:7px!important;box-sizing:border-box!important;width:100%!important;min-height:100px!important;padding:18px 22px!important;border:1px solid rgba(148,163,184,.08)!important;border-radius:24px!important;background:#111111!important;color:var(--text,#f4f7fb)!important;box-shadow:none!important;text-align:right!important;}
 #accountPanel .accountStatsGrid .accountStat span{display:block!important;width:100%!important;color:#aeb9c8!important;font-size:15px!important;line-height:1.45!important;font-weight:750!important;text-align:right!important;}
 #accountPanel .accountStatsGrid .accountStat strong{display:block!important;width:100%!important;color:var(--text,#f4f7fb)!important;font-size:23px!important;line-height:1.4!important;font-weight:950!important;text-align:right!important;}
 #accountPanel .accountInformationCard{margin-top:8px!important;border-radius:24px!important;}
@@ -14880,8 +14905,242 @@ html body #luckyWheelPanel .zenithScratchPrizeIcon{color:#eee!important;filter:g
 })();
 </script>
 
-</body>
-</html>
+<style id="zenith-notifications-and-wheel-confirm-motion">
+.headerNotificationsButton{position:relative;width:40px;height:40px;min-width:40px;display:grid;place-items:center;padding:0;border-radius:50%;border:1px solid #3b3b3b;background:#090909;color:#f4f4f4;box-shadow:0 0 0 1px rgba(255,255,255,.025) inset;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.headerNotificationsButton:hover{transform:translateY(-2px);border-color:#a83232;background:#151010}
+.headerNotificationsButton svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.notificationUnreadBadge{position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:#c52d35;color:#fff;font-size:10px;font-weight:900;line-height:17px;text-align:center;border:1.5px solid #050505}
+.zenithNotificationsPanel{min-height:55vh;padding:18px 14px 90px!important;background:rgba(5,5,5,.96)!important;border:1px solid #242424!important;border-radius:18px!important;color:#f5f5f5}
+.zenithNotificationsHeader{display:flex;align-items:center;gap:10px;justify-content:space-between;padding-bottom:15px;border-bottom:1px solid #262626}
+.zenithNotificationsHeader>div{flex:1;min-width:0;text-align:center}
+.zenithNotificationsHeader h2{font-size:22px;margin:0;color:#fff}
+.zenithNotificationsHeader p{font-size:11px;color:#999;margin:5px 0 0}
+.zenithNotificationsHeader button{font-size:11px;padding:8px 9px;white-space:nowrap;border-radius:10px}
+.zenithNotificationsStatus{font-size:12px;color:#999;padding:13px 3px 3px}
+.zenithNotificationsList{display:grid;gap:10px;margin-top:10px}
+.zenithNotificationCard{position:relative;display:grid;grid-template-columns:38px minmax(0,1fr) 8px;align-items:start;gap:10px;padding:13px;border-radius:14px;background:linear-gradient(145deg,#111,#090909);border:1px solid #292929;box-shadow:0 8px 22px rgba(0,0,0,.2)}
+.zenithNotificationCard.isUnread{border-color:rgba(190,48,55,.55);background:linear-gradient(145deg,rgba(90,20,24,.24),#0b0b0b 65%)}
+.zenithNotificationIcon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#1a1112;color:#f06b70;font-size:18px}
+.zenithNotificationContent{min-width:0}
+.zenithNotificationContent strong{display:block;font-size:14px;color:#fff;margin:1px 0 5px}
+.zenithNotificationContent p{font-size:12px;line-height:1.7;color:#bcbcbc;margin:0;overflow-wrap:anywhere}
+.zenithNotificationContent time{display:block;font-size:10px;color:#777;margin-top:7px;direction:ltr;text-align:right}
+.zenithNotificationUnreadDot{width:7px;height:7px;border-radius:50%;background:#e0444b;margin-top:6px}
+.zenithNotificationsEmpty{padding:34px 15px;text-align:center;border:1px dashed #333;border-radius:15px;color:#888;font-size:13px}
+.wheelSpinConfirmOverlay{position:fixed;inset:0;z-index:30050;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.7);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);opacity:0;visibility:hidden;transition:opacity .24s ease,backdrop-filter .28s ease,visibility .24s ease}
+.wheelSpinConfirmOverlay.isOpen{opacity:1;visibility:visible;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.wheelSpinConfirmCard{width:min(100%,390px);position:relative;overflow:hidden;padding:25px 20px 19px;border-radius:23px;border:1px solid rgba(220,65,70,.48);background:radial-gradient(ellipse at 50% -20%,rgba(153,35,42,.22),transparent 60%),linear-gradient(155deg,#171313,#080808 72%);box-shadow:0 24px 90px rgba(0,0,0,.75),0 0 35px rgba(173,34,42,.12);text-align:center;opacity:0;transform:translateY(25px) scale(.88) rotateX(7deg);transition:transform .42s cubic-bezier(.2,1.35,.35,1),opacity .25s ease;transform-origin:center center}
+.wheelSpinConfirmOverlay.isOpen .wheelSpinConfirmCard{opacity:1;transform:translateY(0) scale(1) rotateX(0)}
+.wheelSpinConfirmGlow{width:66px;height:66px;margin:0 auto 13px;display:grid;place-items:center;border-radius:21px;border:1px solid rgba(220,66,72,.45);background:rgba(145,25,32,.16);font-size:30px;box-shadow:0 0 30px rgba(183,35,44,.13)}
+.wheelSpinConfirmCard h3{font-size:21px;color:#fff;margin:0 0 9px}
+.wheelSpinConfirmCard p{font-size:13px;line-height:1.9;color:#bdbdbd;margin:0 0 13px}
+.wheelSpinConfirmHighlight{display:block;margin:12px 0 17px;padding:11px;border-radius:12px;background:rgba(177,39,46,.12);border:1px solid rgba(196,51,58,.25);color:#ffb2b5;font-size:12px;font-weight:800}
+.wheelSpinConfirmActions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.wheelSpinConfirmActions button{min-height:45px;border-radius:12px;font-weight:800}
+#wheelSpinConfirmCancel{background:#171717!important;border:1px solid #3a3a3a!important;color:#ddd!important}
+#wheelSpinConfirmAccept{background:linear-gradient(135deg,#b92730,#7f1119)!important;border:1px solid #e34a52!important;color:#fff!important;box-shadow:0 7px 20px rgba(168,30,39,.22)}
+body.wheel-confirm-open{overflow:hidden!important}
+@media(prefers-reduced-motion:reduce){.wheelSpinConfirmOverlay,.wheelSpinConfirmCard,.headerNotificationsButton{transition:none!important}.wheelSpinConfirmCard{transform:none!important}}
+@media(max-width:430px){.zenithNotificationsHeader{gap:6px}.zenithNotificationsHeader button{font-size:10px;padding:7px 7px}.zenithNotificationsHeader h2{font-size:19px}.wheelSpinConfirmCard{padding:23px 17px 17px}}
+</style>
+<div class="wheelSpinConfirmOverlay" id="wheelSpinConfirmOverlay" hidden aria-hidden="true">
+  <section class="wheelSpinConfirmCard" role="dialog" aria-modal="true" aria-labelledby="wheelSpinConfirmTitle">
+    <div class="wheelSpinConfirmGlow" aria-hidden="true">🎁</div>
+    <h3 id="wheelSpinConfirmTitle">تأكيد سحب قسيمة الحظ</h3>
+    <p>هل تريد استخدام سحب النقاط الآن؟ سيتم خصم <strong>15 نقطة زينيث</strong> من رصيدك عند التأكيد.</p>
+    <span class="wheelSpinConfirmHighlight">فرصة الفوز أعلى في هذا السحب ✦</span>
+    <div class="wheelSpinConfirmActions"><button id="wheelSpinConfirmCancel" type="button">رجوع</button><button id="wheelSpinConfirmAccept" type="button">تأكيد السحب</button></div>
+  </section>
+</div>
+<script id="zenith-notifications-and-confirm-controller">
+(function(){
+  const byId=id=>document.getElementById(id);
+  const overlay=byId('wheelSpinConfirmOverlay');
+  let confirmAction=null, confirmClosing=false;
+  function openWheelSpinConfirm(action){
+    if(!overlay||confirmClosing)return;
+    confirmAction=typeof action==='function'?action:null;
+    overlay.hidden=false;overlay.setAttribute('aria-hidden','false');document.body.classList.add('wheel-confirm-open');
+    requestAnimationFrame(()=>overlay.classList.add('isOpen'));
+    setTimeout(()=>byId('wheelSpinConfirmAccept')?.focus(),80);
+  }
+  function closeWheelSpinConfirm(){
+    return new Promise(resolve=>{
+      if(!overlay||overlay.hidden){resolve();return;}
+      confirmClosing=true;overlay.classList.remove('isOpen');overlay.setAttribute('aria-hidden','true');document.body.classList.remove('wheel-confirm-open');
+      setTimeout(()=>{overlay.hidden=true;confirmClosing=false;resolve();},270);
+    });
+  }
+  window.openWheelSpinConfirm=openWheelSpinConfirm;
+  byId('wheelSpinConfirmCancel')?.addEventListener('click',()=>{confirmAction=null;closeWheelSpinConfirm();});
+  byId('wheelSpinConfirmAccept')?.addEventListener('click',async()=>{
+    const action=confirmAction;confirmAction=null;
+    const button=byId('wheelSpinConfirmAccept');if(button)button.disabled=true;
+    await closeWheelSpinConfirm();if(button)button.disabled=false;
+    if(action)action();
+  });
+  overlay?.addEventListener('click',event=>{if(event.target===overlay){confirmAction=null;closeWheelSpinConfirm();}});
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&overlay&&!overlay.hidden){confirmAction=null;closeWheelSpinConfirm();}});
+
+  const iconFor=type=>({order:'📦',order_completed:'🚀',deposit:'💳',wallet:'💰',coupon:'🎟️',wheel:'🎁',refund:'↩️'}[type]||'✦');
+  const dateText=value=>{try{return new Date(value).toLocaleString('ar-IQ',{dateStyle:'medium',timeStyle:'short'});}catch(_){return '';}};
+  let notificationRows=[];
+  function updateUnreadBadge(){
+    const badge=byId('notificationUnreadBadge');if(!badge)return;
+    const count=notificationRows.filter(row=>!row.read_at).length;
+    badge.textContent=count>99?'99+':String(count);badge.hidden=count===0;
+  }
+  let notificationFilter='all';
+  const notificationType=value=>String(value||'').toLowerCase().trim();
+  function notificationGroup(type){
+    const t=notificationType(type);
+    if(['order','order_completed','order_status','order_update','order_cancelled','order_rejected','order_approved','order_pending','purchase'].includes(t)||t.startsWith('order_'))return 'orders';
+    if(['deposit','deposit_approved','deposit_rejected','wallet','wallet_update','wallet_transaction','refund','balance','withdrawal','withdraw','wallet_credit','wallet_debit','topup'].includes(t)||t.startsWith('wallet_')||t.startsWith('deposit_'))return 'wallet';
+    if(['wheel','coupon','offer','promotion','discount','reward','special_offer','gift'].includes(t)||t.startsWith('offer_')||t.startsWith('coupon_'))return 'offers';
+    if(['system','security','login','new_login','account','account_update','terms','policy','maintenance','service_update','support'].includes(t)||t.startsWith('system_')||t.startsWith('security_'))return 'system';
+    return 'secondary';
+  }
+  async function markNotificationRead(row,card){
+    if(row.read_at)return true;
+    const stamp=new Date().toISOString();
+    const {error}=await db.from('zenith_notifications').update({read_at:stamp}).eq('id',row.id);
+    if(error){const status=byId('notificationsStatus');if(status)status.textContent='تعذر تحديث حالة الإشعار.';return false;}
+    row.read_at=stamp;updateUnreadBadge();
+    if(card)card.classList.remove('isUnread');
+    const count=notificationRows.filter(item=>!item.read_at).length;
+    const countNode=byId('notificationsUnreadCount');if(countNode)countNode.textContent=`${count} غير مقروءة`;
+    return true;
+  }
+  function openNotificationDestination(row,group){
+    const data=row.data&&typeof row.data==='object'?row.data:{};
+    if(group==='orders'){
+      byId('navOrders')?.click();
+      const orderId=data.order_id??data.orderId??data.id;
+      setTimeout(async()=>{
+        if(typeof loadMyOrders==='function')await loadMyOrders();
+        if(orderId!=null){const target=[...document.querySelectorAll('#myOrdersList .orderTrackCard')].find(node=>node.querySelector('.orderTrackTitle')?.textContent.includes('#'+String(orderId)));target?.scrollIntoView({behavior:'smooth',block:'center'});}
+      },180);
+      return;
+    }
+    if(group==='wallet'){
+      byId('navWallet')?.click();
+      setTimeout(()=>{const target=byId('customerWalletPanel')?.querySelector('.walletCardsGrid')||byId('customerWalletPanel');target?.scrollIntoView({behavior:'smooth',block:'start'});},180);
+      return;
+    }
+    if(group==='offers'){
+      if(['wheel','coupon'].includes(notificationType(row.notification_type))&&typeof window.openLuckyWheel==='function'){window.openLuckyWheel();return;}
+      byId('navHome')?.click();
+      setTimeout(()=>byId('popularProducts')?.scrollIntoView({behavior:'smooth',block:'center'}),180);
+    }
+  }
+  function renderNotifications(){
+    const list=byId('notificationsList');if(!list)return;list.replaceChildren();
+    const unread=notificationRows.filter(row=>!row.read_at).length;
+    const unreadCount=byId('notificationsUnreadCount');if(unreadCount)unreadCount.textContent=`${unread} غير مقروءة`;
+    const status=byId('notificationsStatus');if(status)status.textContent=`لديك ${notificationRows.length} إشعار في سجل حسابك.`;
+    const shown=notificationRows.filter(row=>notificationFilter==='all'||(notificationFilter==='unread'?!row.read_at:notificationGroup(row.notification_type)===notificationFilter));
+    if(!shown.length){const empty=document.createElement('div');empty.className='zenithNotificationsEmpty';empty.textContent=notificationRows.length?'لا توجد إشعارات ضمن هذا التصنيف.':'لا توجد إشعارات حالياً.';list.append(empty);return;}
+    shown.forEach(row=>{
+      const group=notificationGroup(row.notification_type);
+      const card=document.createElement('article');card.className='zenithNotificationCard'+(row.read_at?'':' isUnread');card.dir='rtl';
+      const icon=document.createElement('div');icon.className='zenithNotificationIcon';icon.textContent=iconFor(row.notification_type);
+      const content=document.createElement('div');content.className='zenithNotificationContent';
+      const title=document.createElement('strong');title.textContent=row.title||'إشعار من زينيث';
+      const body=document.createElement('p');body.textContent=row.body||'';
+      const time=document.createElement('time');time.textContent=dateText(row.created_at);time.dateTime=row.created_at||'';
+      content.append(title,body,time);
+      // Only actionable notifications expose a destination button; routine notices stay compact.
+      if(['orders','wallet','offers'].includes(group)){
+        const action=document.createElement('button');action.type='button';action.className='zenithNotificationDetails';
+        action.textContent=group==='orders'?'تتبع الطلب':group==='wallet'?'عرض رصيد المحفظة':(notificationType(row.notification_type)==='wheel'||notificationType(row.notification_type)==='coupon'?'عرض المكافأة':'استعراض العروض');
+        action.addEventListener('click',async event=>{event.stopPropagation();if(await markNotificationRead(row,card))openNotificationDestination(row,group);});
+        content.append(action);
+      }
+      card.append(icon,content);
+      if(!row.read_at){card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label','تحديد الإشعار كمقروء: '+(row.title||'إشعار من زينيث'));card.addEventListener('click',async event=>{if(event.target.closest('button'))return;if(await markNotificationRead(row,card))card.removeAttribute('role');});card.addEventListener('keydown',async event=>{if((event.key==='Enter'||event.key===' ')&&event.target===card){event.preventDefault();if(await markNotificationRead(row,card))card.removeAttribute('role');}});}
+      list.append(card);
+    });
+  }
+  async function loadNotifications(){
+    const status=byId('notificationsStatus');
+    try{
+      const {data:authData,error:authError}=await db.auth.getUser();if(authError)throw authError;
+      const user=authData?.user;if(!user){notificationRows=[];updateUnreadBadge();renderNotifications();if(status)status.textContent='سجّل الدخول حتى تشوف إشعارات حسابك.';return;}
+      const {data,error}=await db.from('zenith_notifications').select('id,notification_type,title,body,data,read_at,created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(100);
+      if(error)throw error;notificationRows=data||[];updateUnreadBadge();renderNotifications();
+      if(status)status.textContent=notificationRows.length?`لديك ${notificationRows.length} إشعار في سجل حسابك.`:'لا توجد إشعارات جديدة حالياً.';
+    }catch(error){
+      if(status)status.textContent='تعذر تحميل الإشعارات. تأكد من تنفيذ SQL الخاص بالإشعارات في Supabase.';
+      if(byId('notificationsList'))byId('notificationsList').innerHTML='<div class="zenithNotificationsEmpty">لم نتمكن من تحميل الإشعارات حالياً.</div>';
+      console.warn('Zenith notifications:',error);
+    }
+  }
+  function openNotifications(){
+    if(typeof hideCustomerPanels==='function')hideCustomerPanels();
+    const panel=byId('notificationsPanel');if(!panel)return;panel.hidden=false;
+    if(typeof saveActivePage==='function')saveActivePage('notifications');
+    if(typeof setActiveNav==='function')setActiveNav('');
+    window.scrollTo({top:0,behavior:'smooth'});loadNotifications();
+  }
+  byId('headerNotificationsButton')?.addEventListener('click',openNotifications);
+  byId('notificationsBack')?.addEventListener('click',()=>byId('navHome')?.click());
+  document.querySelectorAll('[data-notification-filter]').forEach(button=>button.addEventListener('click',()=>{notificationFilter=button.dataset.notificationFilter;document.querySelectorAll('[data-notification-filter]').forEach(item=>{const active=item===button;item.classList.toggle('is-active',active);item.setAttribute('aria-selected',String(active));});renderNotifications();}));
+  byId('notificationsSettingsButton')?.addEventListener('click',()=>{const panel=byId('notificationsSettingsPanel');if(!panel)return;panel.hidden=!panel.hidden;byId('notificationsSettingsButton').setAttribute('aria-expanded',String(!panel.hidden));});
+  byId('notificationsHideRead')?.addEventListener('change',renderNotifications);
+  byId('notificationsMarkAllRead')?.addEventListener('click',async()=>{
+    try{const {data:authData}=await db.auth.getUser();const user=authData?.user;if(!user)return;
+      const {error}=await db.from('zenith_notifications').update({read_at:new Date().toISOString()}).eq('user_id',user.id).is('read_at',null);
+      if(error)throw error;await loadNotifications();
+    }catch(error){if(byId('notificationsStatus'))byId('notificationsStatus').textContent='تعذر تحديث حالة الإشعارات.';}
+  });
+  // Keep the header badge reasonably fresh while the storefront remains open.
+  setInterval(()=>{if(!document.hidden&&byId('notificationsPanel')&&!byId('notificationsPanel').hidden)loadNotifications();else if(!document.hidden)loadNotificationsBadgeOnly();},45000);
+  async function loadNotificationsBadgeOnly(){
+    try{const {data:authData}=await db.auth.getUser();const user=authData?.user;if(!user)return;
+      const {count,error}=await db.from('zenith_notifications').select('id',{count:'exact',head:true}).eq('user_id',user.id).is('read_at',null);
+      if(error)throw error;const badge=byId('notificationUnreadBadge');if(badge){badge.textContent=count>99?'99+':String(count||0);badge.hidden=!count;}
+    }catch(_){/* Badge stays quiet if SQL has not been applied yet. */}
+  }
+  // Initial badge count after the page and authentication client have loaded.
+  setTimeout(loadNotificationsBadgeOnly,1200);
+})();
+</script>
+
+<div class="zenithRobloxPricesOverlay" id="zenithRobloxPricesOverlay" hidden aria-hidden="true">
+  <section class="zenithRobloxPricesCard" role="dialog" aria-modal="true" aria-labelledby="zenithRobloxPricesTitle">
+    <button class="zenithRobloxPricesClose" id="zenithRobloxPricesClose" type="button" aria-label="رجوع">‹</button>
+    <h2 id="zenithRobloxPricesTitle">باقات روبلوكس</h2>
+    <p class="zenithRobloxPricesNote">الأسعار بالدينار العراقي — ماستركارد</p>
+    <div class="zenithRobloxPricesGrid" id="zenithRobloxPricesGrid"></div>
+    <p class="zenithRobloxPricesFoot">عرض الأسعار متاح حالياً؛ إتمام شحن روبلوكس يحتاج تفعيل منتجاته وربطها بنظام الطلبات في Supabase.</p>
+  </section>
+</div>
+<script id="zenith-roblox-price-list">
+(function(){
+ const packages=[[10,350],[30,1000],[50,1250],[100,2250],[200,4500],[300,6750],[500,11250],[750,16250],[1000,19500],[2000,39000],[3000,58500],[5000,95500]];
+ const overlay=document.getElementById("zenithRobloxPricesOverlay"),grid=document.getElementById("zenithRobloxPricesGrid");
+ if(!overlay||!grid)return;
+ const renderPrices=()=>{
+  const currency=(typeof zenithWalletCurrency!=="undefined"?zenithWalletCurrency:"IQD");
+  const rate=(typeof ZENITH_USD_EXCHANGE_RATES!=="undefined"?(ZENITH_USD_EXCHANGE_RATES[currency]||1):1);
+  const note=document.querySelector(".zenithRobloxPricesNote");if(note)note.textContent="الأسعار حسب العملة المحددة — ماستركارد";
+  grid.replaceChildren();packages.forEach(([amount,price])=>{
+   const item=document.createElement("div");item.className="product zenithRobloxPriceItem";
+   const quantity=document.createElement("strong");quantity.textContent=amount.toLocaleString("en-US")+" Robux";
+   const cost=document.createElement("span");
+   if(currency==="IQD"){cost.textContent=price.toLocaleString("en-US")+" د.ع";}
+   else{const usd=price/1700;const converted=usd*rate;const digits=["KWD","JOD","OMR","BHD"].includes(currency)?3:(["YER","SYP"].includes(currency)?0:2);cost.textContent=converted.toLocaleString("en-US",{maximumFractionDigits:digits})+" "+currency;}
+   item.append(quantity,cost);grid.append(item);
+  });
+ };
+ renderPrices();
+ const open=()=>{renderPrices();overlay.hidden=false;overlay.setAttribute("aria-hidden","false");requestAnimationFrame(()=>overlay.classList.add("isOpen"));};
+ const close=()=>{overlay.classList.remove("isOpen");overlay.setAttribute("aria-hidden","true");setTimeout(()=>{overlay.hidden=true;},220);};
+ document.getElementById("robloxGameTile")?.addEventListener("click",open);document.getElementById("zenithRobloxPricesClose")?.addEventListener("click",close);overlay.addEventListener("click",e=>{if(e.target===overlay)close();});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!overlay.hidden)close();});
+})();
+</script>
+
+
 <style id="zenith-coupon-outer-shell-black-final">
 /* Rewards coupon page: replace the large blue outer panel with a deep black surface.
    Keep the site's body wallpaper and the coupon's inner layout untouched. */
@@ -15380,3 +15639,476 @@ html body #homePanel #zenithAppsIntro .zenithShowAllApps{
   filter:none!important;
 }
 </style>
+<style id="zenith-final-requested-changes-20261216">
+/* Core palette: neutral black/graphite surfaces; preserve intentional blue on the jewel only. */
+:root{--zenith-black:#050505;--zenith-panel:#0b0b0b;--zenith-border:#292929;}
+html body:not(.zenithGuestLanding) header,html body:not(.zenithGuestLanding) .headerTop{background:rgba(5,5,5,.97)!important;border-color:#292929!important;}
+html body:not(.zenithGuestLanding) .zenithAccountDropdown,
+html body:not(.zenithGuestLanding) .zenithDropdownGrid button,
+html body:not(.zenithGuestLanding) .sectionsSheet,
+html body:not(.zenithGuestLanding) .sectionsGrid button,
+html body:not(.zenithGuestLanding) .faqItem,
+html body:not(.zenithGuestLanding) .publicReviewCard,
+html body:not(.zenithGuestLanding) .reviewStatsCard,
+html body:not(.zenithGuestLanding) #purchasePanel .checkoutOrderSummary,
+html body:not(.zenithGuestLanding) #orderConfirmOverlay .zenithConfirmCard,
+html body:not(.zenithGuestLanding) #reviewModalOverlay .zenithConfirmCard{
+ background:#090909!important;background-image:none!important;border-color:#292929!important;color:#f5f5f5!important;
+}
+html body:not(.zenithGuestLanding) .zenithDropdownGrid button{color:#eee!important;}
+html body:not(.zenithGuestLanding) .sectionsGrid button{background:#0b0b0b!important;color:#eee!important;}
+html body:not(.zenithGuestLanding) .sectionsGrid button .sectionTileIcon{background:#171717!important;color:#eee!important;}
+html body:not(.zenithGuestLanding) #supportPanel.zenithAssistantV2,
+html body:not(.zenithGuestLanding) #supportPanel.zenithAiApp:not([hidden]){background:#070707!important;border-color:#292929!important;}
+html body:not(.zenithGuestLanding) #supportPanel.zenithAssistantV2::before{background:radial-gradient(ellipse at 92% 0%,#ffffff0a,transparent 38%)!important;}
+html body:not(.zenithGuestLanding) .zenithBalancePill{background:#090909!important;color:#f3f3f3!important;border-color:#303030!important;}
+html body:not(.zenithGuestLanding) .zenithBalancePopover{background:#090909!important;border-color:#303030!important;color:#fff!important;}
+html body:not(.zenithGuestLanding) .zenithBalancePopover .currencyChoiceGroup button[aria-pressed="true"]{background:#222!important;border-color:#555!important;color:#fff!important;box-shadow:none!important;}
+/* The real store header stays above page content and keeps its controls clickable. */
+html body:not(.zenithGuestLanding)>header,html body:not(.zenithGuestLanding) header#mainHeader,html body:not(.zenithGuestLanding) header.siteHeader{position:sticky!important;top:0!important;z-index:100200!important;isolation:isolate!important;}
+html body:not(.zenithGuestLanding) .headerActions{position:relative!important;z-index:100201!important;}
+html body:not(.zenithGuestLanding) #headerNotificationsButton,html body:not(.zenithGuestLanding) #headerAccountButton{position:relative!important;z-index:100202!important;pointer-events:auto!important;}
+/* Notifications: simple readable board, no decorative gradients. */
+.zenithNotificationsPanel{background:#050505!important;border:1px solid #292929!important;box-shadow:none!important;}
+.zenithNotificationCard,.zenithNotificationCard.isUnread{background:#0b0b0b!important;background-image:none!important;border:1px solid #292929!important;box-shadow:none!important;}
+.zenithNotificationIcon{background:#171717!important;color:#eee!important;}
+.zenithNotificationUnreadDot,.notificationUnreadBadge{background:#d83b42!important;}
+/* Review author on the right, stars immediately to the left in RTL. */
+html body .publicReviewHeader{direction:ltr!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important;width:100%!important;}
+html body .publicReviewHeader>.publicReviewStars{order:0!important;flex:0 0 auto!important;margin:0!important;direction:ltr!important;white-space:nowrap!important;}
+html body .publicReviewHeader>.publicReviewNameMeta{order:1!important;flex:0 1 auto!important;min-width:0!important;margin:0!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;}
+html body .publicReviewHeader>.publicReviewNameMeta>strong{margin:0!important;text-align:right!important;direction:rtl!important;}
+/* Jewel icon: centered and clearly blue without changing the other wheel prizes. */
+#luckyWheelPanel .wheelPrizeLabel[data-prize-code="diamonds5"] .wheelPrizeIcon{display:grid!important;place-items:center!important;width:100%!important;min-height:31px!important;margin:0 auto 3px!important;line-height:1!important;transform:translateY(1px)!important;}
+#luckyWheelPanel .wheelPrizeLabel[data-prize-code="diamonds5"] .wheelPrizeIcon{color:#38a9ff!important;filter:drop-shadow(0 0 5px #168bff88)!important;}
+#luckyWheelPanel .wheelPrizeLabel[data-prize-code="diamonds5"] .wheelPrizeIcon{font-size:clamp(23px,5.8vw,32px)!important;}
+/* Confirmation dialog uses black/white; reserve red for the confirm action only. */
+.wheelSpinConfirmOverlay{background:rgba(0,0,0,.76)!important;}
+.wheelSpinConfirmCard{border-color:#444!important;background:#090909!important;box-shadow:0 24px 90px #000d!important;}
+.wheelSpinConfirmGlow{border-color:#383838!important;background:#151515!important;box-shadow:none!important;}
+.wheelSpinConfirmHighlight{background:#151515!important;border-color:#333!important;color:#f1f1f1!important;}
+#wheelSpinConfirmCancel{background:#171717!important;border-color:#444!important;color:#eee!important;}
+#wheelSpinConfirmAccept{background:#f0f0f0!important;border-color:#fff!important;color:#080808!important;box-shadow:none!important;}
+/* Roblox package-price sheet. */
+.zenithRobloxPricesOverlay{position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center;padding:16px;background:#000b;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s ease;}
+.zenithRobloxPricesOverlay[hidden]{display:none!important;}
+.zenithRobloxPricesOverlay.isOpen{opacity:1;visibility:visible;}
+.zenithRobloxPricesCard{position:relative;width:min(100%,430px);max-height:min(82vh,720px);overflow:auto;padding:22px 16px 16px;border:1px solid #333;border-radius:20px;background:#080808;color:#f5f5f5;box-shadow:0 24px 80px #000d;transform:translateY(16px) scale(.97);transition:transform .25s ease;}
+.zenithRobloxPricesOverlay.isOpen .zenithRobloxPricesCard{transform:translateY(0) scale(1);}
+.zenithRobloxPricesCard h2{margin:0;text-align:center;font-size:21px;font-weight:950;}
+.zenithRobloxPricesNote,.zenithRobloxPricesFoot{margin:7px 0 14px;text-align:center;color:#aaa;font-size:11px;line-height:1.8;}
+.zenithRobloxPricesFoot{margin:14px 0 0;padding-top:11px;border-top:1px solid #252525;color:#888;}
+.zenithRobloxPricesClose{position:absolute;top:10px;left:10px;width:34px;height:34px;border:1px solid #333;border-radius:50%;background:#151515;color:#fff;font-size:22px;line-height:1;}
+.zenithRobloxPricesGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.zenithRobloxPriceItem{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;padding:11px 9px;border:1px solid #292929;border-radius:11px;background:#101010;}
+.zenithRobloxPriceItem strong{font-size:12px;color:#eee;direction:ltr;white-space:nowrap;}
+.zenithRobloxPriceItem span{font-size:12px;font-weight:900;color:#fff;white-space:nowrap;}
+@media(max-width:360px){.zenithRobloxPriceItem{padding:9px 7px}.zenithRobloxPriceItem strong,.zenithRobloxPriceItem span{font-size:10px;}}
+
+/* Remove legacy navy/blue panels from the scratch reward and wheel support surfaces. */
+#luckyWheelPanel .zenithScratchOverlay{background:rgba(0,0,0,.84)!important;}
+#luckyWheelPanel .zenithScratchCardModal{background:#080808!important;background-image:none!important;border-color:#383838!important;box-shadow:0 24px 80px #000d!important;}
+#luckyWheelPanel .zenithScratchTicket{background:#101010!important;border-color:#393939!important;box-shadow:none!important;}
+#luckyWheelPanel .zenithScratchPrizeReveal{background:#0d0d0d!important;background-image:none!important;color:#fff!important;}
+#luckyWheelPanel .zenithScratchPrizeIcon{color:#f2f2f2!important;text-shadow:none!important;}
+#luckyWheelPanel .zenithScratchModalTitle,#luckyWheelPanel .zenithScratchTicket .wheelWinTitle,#luckyWheelPanel .zenithScratchTicket .wheelWinMessage{color:#f5f5f5!important;}
+#luckyWheelPanel .zenithScratchTicket:before,#luckyWheelPanel .zenithScratchTicket:after{background:#080808!important;}
+#luckyWheelPanel .zenithScratchHint{color:#999!important;}
+#luckyWheelPanel .wheelHistory,#luckyWheelPanel .wheelRules{background:#090909!important;background-image:none!important;border-color:#292929!important;color:#eee!important;}
+#luckyWheelPanel .wheelHistoryItem{background:#101010!important;border-color:#303030!important;}
+#luckyWheelPanel .wheelResult{background:#0b0b0b!important;border-color:#333!important;color:#f4f4f4!important;}
+#luckyWheelPanel .wheelHint,#luckyWheelPanel .wheelFinePrint{color:#aaa!important;}
+#luckyWheelPanel .wheelActionRow .wheelSecondaryBtn{background:#151515!important;border:1px solid #444!important;color:#f5f5f5!important;}
+#luckyWheelPanel .wheelIqdChoice button{background:#151515!important;border:1px solid #444!important;color:#f5f5f5!important;}
+</style>
+
+
+<style id="zenith-dec17-corrections-v2">
+/* One pricing rule for every game and every package. IQD is the source price;
+   foreign currencies are calculated from IQD / 1700 USD. */
+#headerWalletBalance,
+#headerWalletFullBalance,
+#zenithAccountWalletValue {
+  color:#fff!important;
+}
+.zenithBalancePill {
+  background:#f5f5f5!important;
+  background-color:#f5f5f5!important;
+  color:#080808!important;
+  border:1px solid #f5f5f5!important;
+  font-weight:900!important;
+}
+.zenithBalancePopover {
+  background:#090909!important;
+  color:#fff!important;
+  border:1px solid #3a3a3a!important;
+}
+.zenithBalancePopover>strong { color:#fff!important; }
+.headerCurrencyChoices button,
+.currencyChoiceGroup button {
+  background:#171717!important;
+  color:#f5f5f5!important;
+  border:1px solid #3a3a3a!important;
+}
+
+/* Review layout: stars physically at the left, author and date at the right. */
+html body .publicReviewHeader {
+  display:flex!important;
+  flex-direction:row!important;
+  direction:ltr!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  width:100%!important;
+  gap:10px!important;
+}
+html body .publicReviewHeader>.publicReviewStars {
+  order:0!important;
+  flex:0 0 auto!important;
+  direction:ltr!important;
+  text-align:left!important;
+  margin:0 auto 0 0!important;
+}
+html body .publicReviewHeader>.publicReviewNameMeta {
+  order:1!important;
+  flex:0 1 auto!important;
+  min-width:0!important;
+  margin-left:auto!important;
+  direction:rtl!important;
+  text-align:right!important;
+  align-items:flex-end!important;
+}
+html body .publicReviewNameMeta>strong,
+html body .publicReviewNameMeta>.publicReviewRelativeDate {
+  text-align:right!important;
+  direction:rtl!important;
+}
+
+/* Roblox packages follow the same compact product-card language as game packages. */
+.zenithRobloxPricesGrid {
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:9px!important;
+}
+.zenithRobloxPriceItem {
+  box-sizing:border-box!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:7px!important;
+  min-width:0!important;
+  min-height:82px!important;
+  padding:11px 6px!important;
+  border:1px solid #303030!important;
+  border-radius:14px!important;
+  background:#111!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  text-align:center!important;
+  cursor:default!important;
+}
+.zenithRobloxPriceItem strong {
+  display:block!important;
+  width:100%!important;
+  color:#eee!important;
+  font-size:12px!important;
+  font-weight:800!important;
+  text-align:center!important;
+  white-space:normal!important;
+}
+.zenithRobloxPriceItem span {
+  display:block!important;
+  width:100%!important;
+  color:#fff!important;
+  font-size:13px!important;
+  font-weight:950!important;
+  text-align:center!important;
+  white-space:normal!important;
+}
+.zenithRobloxPriceItem:hover {
+  transform:none!important;
+  border-color:#454545!important;
+  box-shadow:none!important;
+}
+@media(max-width:360px) {
+  .zenithRobloxPricesGrid {grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+}
+
+/* Notifications page: navy/blue visual system based on the supplied phone reference. */
+#notificationsPanel.zenithNotificationsPanel{box-sizing:border-box!important;width:min(100%,760px)!important;min-height:65vh!important;margin:12px auto 90px!important;padding:18px 14px 28px!important;border:1px solid #26344a!important;border-radius:22px!important;background:linear-gradient(160deg,#101a2a 0%,#0a111d 68%,#080e18 100%)!important;color:#f3f6fc!important;box-shadow:0 14px 36px #0007!important;}
+#notificationsPanel .zenithNotificationsHeader{display:grid!important;grid-template-columns:24px minmax(0,1fr) 38px!important;align-items:center!important;gap:12px!important;padding:3px 2px 17px!important;border-bottom:1px solid #273449!important;}
+#notificationsPanel .zenithNotificationsHeaderArrow{grid-column:1!important;grid-row:1!important;}#notificationsPanel .zenithNotificationsBell{grid-column:3!important;grid-row:1!important;width:34px;height:38px;display:grid;place-items:center;color:#e5edf8!important;}#notificationsPanel .zenithNotificationsBell svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#notificationsPanel .zenithNotificationsTitleLine{grid-column:2!important;grid-row:1!important;display:flex;align-items:center;justify-content:flex-start;gap:10px;min-width:0;flex-wrap:wrap}
+#notificationsPanel .zenithNotificationsHeader h2{margin:0!important;color:#f7f9ff!important;font-size:22px!important;font-weight:900!important;white-space:nowrap}
+#notificationsPanel .zenithNotificationsUnreadCount{display:inline-flex;align-items:center;padding:4px 9px;border-radius:8px;background:#20252c!important;color:#9fc4ff!important;font-size:11px!important;font-weight:800;white-space:nowrap}
+#notificationsPanel .zenithNotificationsHeaderArrow{font-size:25px;color:#b6c5da;text-align:center}
+#notificationsPanel .zenithNotificationsTools{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:9px!important;margin:13px 0 8px!important}
+#notificationsPanel .zenithNotificationsTools button{width:auto!important;min-height:40px!important;margin:0!important;padding:8px 13px!important;border:1px solid #34445c!important;border-radius:12px!important;background:#121d2d!important;color:#dce8f9!important;font-size:12px!important;box-shadow:none!important}
+#notificationsPanel .zenithNotificationsTools #notificationsMarkAllRead{margin-inline-start:auto!important}#notificationsPanel .zenithNotificationsTools #notificationsMarkAllRead span{color:#75aaff;margin-inline-start:5px}
+#notificationsPanel .zenithNotificationsSettings{width:42px!important;min-width:42px!important;padding:0!important;font-size:19px!important}
+#notificationsPanel .zenithNotificationsStatus{margin:4px 2px 8px!important;padding:0!important;color:#8495ad!important;font-size:11px!important;line-height:1.5!important}
+#notificationsPanel .zenithNotificationsSettingsPanel{margin:6px 0 12px;padding:12px 14px;border:1px solid #2b3d55;border-radius:12px;background:#121e2e;color:#d7e4f5;font-size:12px}
+#notificationsPanel .zenithNotificationsSettingsPanel[hidden]{display:none!important}#notificationsPanel .zenithNotificationsSettingsPanel label{display:flex;align-items:center;gap:9px;margin:0;color:#d7e4f5;font-size:12px}#notificationsPanel .zenithNotificationsSettingsPanel input{width:17px;height:17px;margin:0;accent-color:#347df0}
+#notificationsPanel .zenithNotificationsFilters{display:flex!important;gap:7px!important;overflow-x:auto!important;padding:7px 0 13px!important;scrollbar-width:none!important}#notificationsPanel .zenithNotificationsFilters::-webkit-scrollbar{display:none}
+#notificationsPanel .zenithNotificationsFilters button{flex:0 0 auto!important;width:auto!important;min-height:39px!important;margin:0!important;padding:7px 15px!important;border:1px solid #383838!important;border-radius:999px!important;background:#111!important;color:#c5c5c5!important;font-size:12px!important;font-weight:700!important;box-shadow:none!important;white-space:nowrap}
+#notificationsPanel .zenithNotificationsFilters button.is-active{border-color:#347cf0!important;background:#2868e8!important;color:#fff!important;box-shadow:0 5px 15px #2369e744!important}
+#notificationsPanel .zenithNotificationsList{display:grid!important;gap:10px!important;margin-top:3px!important}
+#notificationsPanel .zenithNotificationCard,#notificationsPanel .zenithNotificationCard.isUnread{position:relative!important;display:grid!important;grid-template-columns:48px minmax(0,1fr)!important;align-items:start!important;gap:12px!important;padding:15px 13px!important;border:1px solid #293b55!important;border-radius:19px!important;background:linear-gradient(145deg,#1a2940,#131e2e)!important;box-shadow:inset 0 1px #ffffff08,0 7px 17px #0002!important;cursor:pointer}
+#notificationsPanel .zenithNotificationCard:not(.isUnread){background:linear-gradient(145deg,#171f2b,#121923)!important;border-color:#283342!important}
+#notificationsPanel .zenithNotificationCard.isUnread:before{content:"";position:absolute;left:14px;top:22px;width:9px;height:9px;border-radius:50%;background:#4388ff;box-shadow:0 0 12px #4388ff55}
+#notificationsPanel .zenithNotificationIcon{grid-column:1;grid-row:1;width:46px!important;height:46px!important;display:grid!important;place-items:center!important;border:1px solid #527ac0!important;border-radius:13px!important;background:#172944!important;color:#83b5ff!important;font-size:22px!important;box-shadow:0 0 15px #3979d522!important}
+#notificationsPanel .zenithNotificationContent{grid-column:2;grid-row:1;min-width:0!important;text-align:right!important}
+#notificationsPanel .zenithNotificationContent strong{display:block!important;margin:1px 0 4px!important;color:#f5f7fc!important;font-size:15px!important;font-weight:900!important;line-height:1.5!important}
+#notificationsPanel .zenithNotificationContent p{margin:0!important;color:#b7c4d6!important;font-size:12px!important;line-height:1.75!important;overflow-wrap:anywhere}
+#notificationsPanel .zenithNotificationContent time{display:block!important;margin-top:6px!important;color:#8292a8!important;font-size:11px!important}
+#notificationsPanel .zenithNotificationDetails{width:auto!important;min-height:32px!important;margin:9px 0 0!important;padding:5px 11px!important;border:1px solid #34475f!important;border-radius:9px!important;background:#111d2c!important;color:#cfe0f6!important;font-size:11px!important;box-shadow:none!important}
+#notificationsPanel .zenithNotificationExpanded{margin-top:10px;padding-top:10px;border-top:1px solid #33445a}#notificationsPanel .zenithNotificationExpanded[hidden]{display:none!important}#notificationsPanel .zenithNotificationExpanded .zenithNotificationMeta{margin-top:5px!important;color:#8fa4bf!important;font-size:11px!important}
+#notificationsPanel .zenithNotificationActions{display:flex;gap:8px;margin-top:9px}#notificationsPanel .zenithNotificationActions button{width:auto!important;min-height:34px!important;margin:0!important;padding:6px 12px!important;border:1px solid #405a78!important;border-radius:9px!important;background:#1b222b!important;color:#d7e7ff!important;font-size:11px!important;box-shadow:none!important}
+#notificationsPanel .zenithNotificationsEmpty{padding:34px 15px!important;border:1px dashed #34465e!important;border-radius:16px!important;background:#111b29!important;color:#9eafc4!important;text-align:center!important}
+/* Wallet balance digits must stay white; retain existing size, placement and frame. */
+html body #headerWalletBalance,html body #headerWalletBalance *{color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:none!important;}
+@media(max-width:420px){#notificationsPanel.zenithNotificationsPanel{padding:15px 11px 24px!important;border-radius:19px!important}#notificationsPanel .zenithNotificationsHeader h2{font-size:20px!important}#notificationsPanel .zenithNotificationCard{padding:13px 11px!important;grid-template-columns:43px minmax(0,1fr)!important;gap:9px!important}#notificationsPanel .zenithNotificationIcon{width:42px!important;height:42px!important}#notificationsPanel .zenithNotificationsFilters button{padding:7px 13px!important}}
+
+/* Fixed header is pinned to the viewport, not the page's scroll position. */
+html body>header,
+html body>header#siteHeader,
+html body>header:first-of-type {
+  position:fixed!important;
+  top:0!important;
+  inset-block-start:0!important;
+  left:0!important;
+  right:0!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  transform:none!important;
+  translate:none!important;
+  animation:none!important;
+  visibility:visible!important;
+  z-index:2147483647!important;
+  box-sizing:border-box!important;
+}
+html body>header * {scroll-margin-top:0!important;}
+html {scroll-padding-top:var(--zenith-header-live-height,80px)!important;}
+@media(prefers-reduced-motion:reduce) {
+  html body>header {transition:none!important;}
+}
+</style>
+
+
+<style id="zenith-dec17-neutral-panels-final">
+:root{--page:#080808!important;--surface:#111!important;--border:#303030!important;}
+#purchasePanel,#purchasePanel .checkoutOrderSummary,#accountPanel .zenithAccountProfileCard,#accountPanel .zenithAccountWalletCard,#accountPanel .accountStatsGrid .accountStat{background:#111!important;background-image:none!important;border-color:#303030!important;box-shadow:none!important;}
+#products .product{background:#111!important;background-image:none!important;border-color:#303030!important;}
+#products .product:hover{border-color:#555!important;}
+#products .product.product-preview-only:hover{border-color:#303030!important;}
+</style>
+
+
+<style id="zenith-dec17-user-fixes-v3">
+/* Slightly narrower, balanced type across iOS and Android without changing layout scale. */
+html,body,button,input,select,textarea {
+  font-family:"SF Pro Text","SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Arabic",Arial,sans-serif!important;
+  letter-spacing:-.38px!important;
+  font-kerning:normal!important;
+  font-stretch:condensed!important;
+}
+body { -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+/* Header wallet amount: white digits for clear contrast. */
+html body #headerWalletBalance,
+html body .zenithBalancePill,
+html body .zenithBalancePill *,
+html body #headerWalletBalance * { color:#fff!important; }
+html body #headerWalletBalance { background:#090909!important;border-color:#444!important; }
+/* Catalog chooser: account for the fixed site header so the title/back control never clips above the screen. */
+#zenithCatalogChooserV2,
+#zenithCatalogChooserV2.open {
+  box-sizing:border-box!important;
+  padding:calc(var(--zenith-fixed-header-height,68px) + env(safe-area-inset-top) + 12px) 16px calc(18px + env(safe-area-inset-bottom))!important;
+  overflow:hidden!important;
+}
+#zenithCatalogChooserV2 .zc2-head {
+  position:relative!important;top:auto!important;left:auto!important;right:auto!important;
+  display:flex!important;flex:0 0 auto!important;align-items:center!important;
+  min-height:58px!important;padding:0 0 13px!important;margin:0!important;
+  transform:none!important;opacity:1!important;visibility:visible!important;
+}
+#zenithCatalogChooserV2 .zc2-back {
+  position:relative!important;inset:auto!important;display:grid!important;flex:0 0 42px!important;
+  width:42px!important;height:42px!important;margin:0!important;padding:0!important;
+  place-items:center!important;transform:none!important;line-height:1!important;
+}
+#zenithCatalogChooserV2 .zc2-head>div {min-width:0!important;display:block!important;position:static!important;transform:none!important;}
+#zenithCatalogChooserV2 .zc2-title {display:block!important;margin:0!important;line-height:1.35!important;font-size:19px!important;}
+#zenithCatalogChooserV2 .zc2-head small {display:block!important;margin-top:3px!important;line-height:1.5!important;}
+#zenithCatalogChooserV2 .zc2-grid {min-height:0!important;flex:1 1 auto!important;margin:0!important;padding:16px 0!important;}
+/* Roblox is presented as a proper full-screen game page, not a floating dialog. */
+.zenithRobloxPricesOverlay,
+.zenithRobloxPricesOverlay.isOpen {
+  position:fixed!important;inset:0!important;z-index:2147483600!important;
+  display:block!important;padding:calc(var(--zenith-fixed-header-height,68px) + env(safe-area-inset-top) + 12px) 14px calc(22px + env(safe-area-inset-bottom))!important;
+  overflow:hidden!important;background:#080808!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  opacity:1!important;visibility:visible!important;transition:opacity .2s ease!important;
+}
+.zenithRobloxPricesOverlay[hidden] {display:none!important;}
+.zenithRobloxPricesCard {
+  position:relative!important;width:min(100%,760px)!important;height:100%!important;max-height:none!important;
+  margin:0 auto!important;padding:8px 2px 20px!important;overflow-y:auto!important;overflow-x:hidden!important;
+  border:0!important;border-radius:0!important;background:transparent!important;background-image:none!important;
+  color:#f5f5f5!important;box-shadow:none!important;transform:none!important;transition:none!important;
+}
+.zenithRobloxPricesCard h2 {margin:2px 0 5px!important;padding:0 48px!important;text-align:center!important;font-size:21px!important;}
+.zenithRobloxPricesClose {
+  position:absolute!important;top:0!important;left:0!important;right:auto!important;
+  display:grid!important;place-items:center!important;width:42px!important;height:42px!important;
+  border:1px solid #3b3b3b!important;border-radius:13px!important;background:#171717!important;
+  color:#fff!important;font-size:29px!important;line-height:1!important;
+}
+.zenithRobloxPricesNote {margin:8px 0 18px!important;text-align:center!important;color:#999!important;}
+.zenithRobloxPricesGrid {grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;}
+.zenithRobloxPriceItem {
+  min-height:100px!important;padding:13px 7px!important;border:1px solid #303030!important;
+  border-radius:15px!important;background:#111!important;box-shadow:inset 0 1px #ffffff08!important;
+}
+.zenithRobloxPriceItem strong {font-size:12px!important;}
+.zenithRobloxPriceItem span {font-size:14px!important;}
+.zenithRobloxPricesFoot {margin-top:18px!important;color:#888!important;}
+@media(max-width:420px){
+ .zenithRobloxPricesGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;}
+ .zenithRobloxPriceItem{min-height:88px!important;}
+}
+/* Floating checkout action: round while the real checkout button is off-screen,
+   then disappear smoothly as the normal rectangular button enters view. */
+#zenithFloatingCompleteOrder {
+  position:fixed!important;right:18px!important;bottom:calc(88px + env(safe-area-inset-bottom))!important;
+  z-index:2147482500!important;width:66px!important;height:66px!important;min-width:66px!important;min-height:66px!important;
+  padding:0!important;border:1px solid #fff!important;border-radius:50%!important;
+  display:grid!important;place-items:center!important;background:#f5f5f5!important;color:#080808!important;
+  font-size:13px!important;font-weight:950!important;letter-spacing:-.35px!important;
+  box-shadow:0 8px 28px #000b,0 0 0 5px #ffffff12!important;
+  opacity:0;visibility:hidden;pointer-events:none;transform:translate3d(0,110px,0) scale(.45) rotate(-18deg);display:grid!important;
+  transition:opacity .22s ease,transform .72s cubic-bezier(.16,1.45,.3,1),visibility .22s ease!important;
+  animation:none!important;will-change:transform,opacity;
+}
+#zenithFloatingCompleteOrder.is-visible {opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:translate3d(0,0,0) scale(1)!important;animation:zenithOrbitFloat 3.8s ease-in-out infinite!important;}
+#zenithFloatingCompleteOrder.is-merging{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:translate3d(var(--zenith-target-x,0px),var(--zenith-target-y,0px),0) scale(.18)!important;animation:none!important;transition:transform .24s cubic-bezier(.2,.8,.2,1),opacity .2s ease,visibility .2s ease!important;}
+@keyframes zenithOrbitFloat{0%,100%{translate:0 0}20%{translate:-5px -8px}45%{translate:4px -13px}70%{translate:7px -4px}}
+#zenithFloatingCompleteOrder:active {transform:scale(.92)!important;}
+#zenithFloatingCompleteOrder:disabled {opacity:.45!important;filter:grayscale(1)!important;}
+#submitOrderBtn {transition:transform .28s ease,box-shadow .28s ease!important;}
+@media(max-width:420px){#zenithFloatingCompleteOrder{right:14px!important;bottom:calc(84px + env(safe-area-inset-bottom))!important;width:62px!important;height:62px!important;min-width:62px!important;min-height:62px!important;}}
+@media(prefers-reduced-motion:reduce){#zenithFloatingCompleteOrder{transition:none!important;}}
+</style>
+<script id="zenith-dec17-user-fixes-v5-js">
+(function(){
+ const $=id=>document.getElementById(id);
+ function setHeaderHeight(){const h=document.querySelector('body>header');const height=h&&!h.hidden?Math.ceil(h.getBoundingClientRect().height):68;document.documentElement.style.setProperty('--zenith-fixed-header-height',Math.max(56,height)+'px');}
+ setHeaderHeight();window.addEventListener('resize',setHeaderHeight,{passive:true});
+ const chooser=$('zenithCatalogChooserV2');if(chooser){new MutationObserver(()=>{if(chooser.classList.contains('open'))setHeaderHeight();}).observe(chooser,{attributes:true,attributeFilter:['class']});}
+ function installFloatingCheckout(){
+   const floating=$('zenithFloatingCompleteOrder')||document.createElement('button');
+   if(!floating.id){floating.type='button';floating.id='zenithFloatingCompleteOrder';floating.textContent='إتمام';floating.setAttribute('aria-label','متابعة لإتمام الباقة المختارة');floating.setAttribute('data-zenith-floating-checkout','true');document.body.appendChild(floating);}
+   if(floating.dataset.bound!=='1'){floating.dataset.bound='1';floating.addEventListener('click',()=>{const go=$('continueOrderBtn');if(window.__zenithSelectedPackage&&go&&!go.disabled&&!go.hidden)go.click();});}
+   function update(){
+     const products=$('productsPanel'),purchase=$('purchasePanel'),go=$('continueOrderBtn');
+     const catalogActive=!!(products&&!products.hidden&&getComputedStyle(products).display!=='none'&&getComputedStyle(products).visibility!=='hidden');
+     const purchaseActive=!!(purchase&&!purchase.hidden&&getComputedStyle(purchase).display!=='none');
+     const selected=window.__zenithSelectedPackage===true&&!!(go&&!go.disabled&&!go.hidden);
+     const r=go?go.getBoundingClientRect():{width:0,height:0,top:0,bottom:0,left:0,right:0};
+     const st=go?getComputedStyle(go):null;
+     const header=document.querySelector('body>header');const topLimit=header?Math.max(0,header.getBoundingClientRect().bottom):0;
+     const nav=document.querySelector('.bottomNav');const bottomLimit=window.innerHeight-(nav?nav.getBoundingClientRect().height:0);
+     const originalVisible=!!(go&&r.width>0&&r.height>0&&st.display!=='none'&&st.visibility!=='hidden'&&st.opacity!=='0'&&r.bottom>topLimit+4&&r.top<bottomLimit-4);
+     const show=catalogActive&&!purchaseActive&&selected&&!originalVisible;
+     if(show&&go&&r.width>0&&r.height>0){const tx=(r.left+r.width/2-window.innerWidth/2)+'px',ty=(r.top+r.height/2-window.innerHeight/2)+'px';if(floating.style.getPropertyValue('--zenith-target-x')!==tx)floating.style.setProperty('--zenith-target-x',tx);if(floating.style.getPropertyValue('--zenith-target-y')!==ty)floating.style.setProperty('--zenith-target-y',ty);}
+     floating.classList.toggle('is-visible',show);
+     floating.classList.toggle('is-merging',catalogActive&&selected&&originalVisible);
+     floating.disabled=!selected;floating.setAttribute('aria-hidden',String(!show));
+   }
+   window.__zenithUpdateFloatingCheckout=update;
+   ['scroll','resize','orientationchange'].forEach(ev=>window.addEventListener(ev,update,{passive:true}));
+   const observer=new MutationObserver(update);const watch=()=>{['productsPanel','purchasePanel','continueOrderBtn','notificationsPanel','customerWalletPanel','cartPanel','myOrdersPanel'].forEach(id=>{const n=$(id);if(n&&!n.__zenithFloatObserved){n.__zenithFloatObserved=true;observer.observe(n,{attributes:true,attributeFilter:['hidden','class','style','disabled']});}});};
+   watch();new MutationObserver(()=>{watch();update();}).observe(document.body,{childList:true,subtree:true});
+   update();requestAnimationFrame(update);setTimeout(update,150);setTimeout(update,500);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',installFloatingCheckout,{once:true});else installFloatingCheckout();
+})();
+</script>
+
+
+<style id="zenith-notifications-reference-layout-fix">
+/* Reference-matched notifications page: black/red Zenith palette, RTL structure. */
+#notificationsPanel.zenithNotificationsPanel{box-sizing:border-box!important;width:100%!important;max-width:760px!important;min-height:0!important;margin:0 auto 90px!important;padding:48px 20px 28px!important;border:0!important;border-radius:0!important;background:#050505!important;color:#f4f4f4!important;box-shadow:none!important}
+#notificationsPanel .zenithNotificationsTitleRow{display:grid;grid-template-columns:1fr auto 62px;align-items:center;gap:12px;padding:0 0 30px;border-bottom:1px solid #292929}
+#notificationsPanel .zenithNotificationsTitleGroup{min-width:0}
+#notificationsPanel .zenithNotificationsTitleGroup h2{margin:0;color:#fff;font-size:29px;line-height:1.25;font-weight:900;text-align:right}
+#notificationsPanel .zenithNotificationsTitleArrows{margin-top:5px;color:#fff;font-size:24px;line-height:1;text-align:right;letter-spacing:7px}
+#notificationsPanel .zenithNotificationsTitleArrows span{display:block;width:68px;height:3px;margin:8px 0 0 auto;background:#fff}
+#notificationsPanel .zenithNotificationsUnreadCount{padding:11px 13px;border:1px solid #603038;border-radius:13px;background:#211315;color:#e995a0;font-size:14px;font-weight:900;white-space:nowrap}
+#notificationsPanel .zenithNotificationsBell{width:60px;height:60px;display:grid;place-items:center;border:1px solid #393939;border-radius:16px;background:#171717;color:#fff;font-size:33px}#notificationsPanel .zenithNotificationsBell svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#notificationsPanel .zenithNotificationsTools{display:grid;grid-template-columns:62px minmax(0,1fr) auto;align-items:center;gap:14px;margin:31px 0 27px;direction:ltr}
+#notificationsPanel .zenithNotificationsToolsIcon{width:62px;height:62px;display:grid;place-items:center;border:1px solid #373737;border-radius:17px;background:#171717;color:#fff;font-size:38px;line-height:1}
+#notificationsPanel .zenithNotificationsTools p{margin:0;color:#a8a8a8;font-size:14px;font-weight:700;line-height:1.7;text-align:center;direction:rtl}
+#notificationsPanel #notificationsMarkAllRead{direction:rtl;min-height:70px;padding:10px 18px;border:1px solid #393939;border-radius:18px;background:#121212;color:#f4f4f4;font-size:16px;font-weight:900;white-space:nowrap}
+#notificationsPanel .zenithNotificationsFilters{display:flex;gap:9px;overflow-x:auto;padding:0 0 20px;margin-bottom:18px;scrollbar-width:none}
+#notificationsPanel .zenithNotificationsFilters::-webkit-scrollbar{display:none}
+#notificationsPanel .zenithNotificationsFilters button{flex:0 0 auto;min-width:100%;height:64px;border:1px solid #b63845;border-radius:40px;background:#bd2534;color:#fff;font-size:17px;font-weight:900}
+#notificationsPanel .zenithNotificationsFilters button:not(.is-active){display:block;background:#171717;border-color:#393939;color:#ccc;min-width:130px}
+#notificationsPanel .zenithNotificationsFilters button.is-active{box-shadow:0 7px 25px #a91e302e}
+#notificationsPanel .zenithNotificationsList{display:grid;gap:17px;margin:0}
+#notificationsPanel .zenithNotificationCard,#notificationsPanel .zenithNotificationCard.isUnread{box-sizing:border-box;display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:start;min-height:285px;padding:23px 24px;border:1px solid #383838;border-radius:30px;background:#141414;color:#fff;box-shadow:none;text-align:right;direction:rtl}
+#notificationsPanel .zenithNotificationIcon{grid-column:1;grid-row:1;width:82px;height:82px;display:grid;place-items:center;border:1px solid #79414b;border-radius:23px;background:#211719;color:#fff;font-size:38px}
+#notificationsPanel .zenithNotificationContent{grid-column:2;grid-row:1;min-width:0}
+#notificationsPanel .zenithNotificationContent strong{display:block;margin:3px 0 8px;color:#f5f5f5;font-size:23px;font-weight:900;line-height:1.45}
+#notificationsPanel .zenithNotificationContent p{margin:0;color:#c8c8c8;font-size:19px;font-weight:700;line-height:1.65;overflow-wrap:anywhere}
+#notificationsPanel .zenithNotificationContent time{margin-top:13px;color:#888;font-size:14px;font-weight:700;text-align:right;direction:rtl}
+#notificationsPanel .zenithNotificationDetails{display:block;width:100%;min-height:64px;margin-top:34px;padding:10px;border:1px solid #71404a;border-radius:17px;background:#211516;color:#f0a6b0;font-size:17px;font-weight:900}
+#notificationsPanel .zenithNotificationCard.isUnread{border-color:#383838;background:#141414}
+#notificationsPanel .zenithNotificationsEmpty{padding:34px 15px;border:1px dashed #3a3a3a;border-radius:18px;background:#101010;color:#aaa;text-align:center}
+#headerWalletBalance{color:#fff!important;-webkit-text-fill-color:#fff!important}
+#zenithFloatingCompleteOrder:not(.is-visible){display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+#zenithFloatingCompleteOrder.is-visible{display:grid!important}
+@media(max-width:430px){#notificationsPanel.zenithNotificationsPanel{padding:48px 20px 28px!important}#notificationsPanel .zenithNotificationsTitleRow{grid-template-columns:minmax(0,1fr) auto 60px;gap:9px;padding-bottom:30px}#notificationsPanel .zenithNotificationsTitleGroup h2{font-size:28px}#notificationsPanel .zenithNotificationsUnreadCount{padding:10px 9px;font-size:13px}#notificationsPanel .zenithNotificationsTools{grid-template-columns:62px minmax(0,1fr) auto;gap:10px;margin:31px 0 27px;direction:ltr}#notificationsPanel .zenithNotificationsTools p{font-size:13px}#notificationsPanel #notificationsMarkAllRead{direction:rtl;min-height:70px;padding:8px 13px;font-size:15px}#notificationsPanel .zenithNotificationCard,#notificationsPanel .zenithNotificationCard.isUnread{grid-template-columns:82px minmax(0,1fr);gap:12px;min-height:285px;padding:23px 22px;border-radius:30px}#notificationsPanel .zenithNotificationIcon{width:82px;height:82px;font-size:37px}#notificationsPanel .zenithNotificationContent strong{font-size:22px}#notificationsPanel .zenithNotificationContent p{font-size:18px}#notificationsPanel .zenithNotificationDetails{min-height:64px;margin-top:32px;font-size:17px}}
+</style>
+
+
+<style id="zenith-notifications-inbox-final-v2">
+/* Full-screen notification inbox: hide global chrome only while this page is active. */
+body.zenith-notifications-open>header,
+body.zenith-notifications-open .bottomNav{display:none!important;}
+/* Keep the storefront original page background visible behind the notification inbox. */
+body.zenith-notifications-open{background:inherit!important;background-color:transparent!important;background-image:none!important;}
+body.zenith-notifications-open main{padding-top:0!important;padding-bottom:0!important;}
+#notificationsPanel.zenithNotificationsPanel{width:100%!important;max-width:760px!important;min-height:100svh!important;margin:0 auto!important;padding:22px 15px calc(28px + env(safe-area-inset-bottom))!important;border:0!important;border-radius:0!important;background:transparent!important;background-image:none!important;color:#f3f3f3!important;box-shadow:none!important;}
+#notificationsPanel .zenithNotificationsHeader{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;padding:8px 2px 20px!important;border-bottom:1px solid #273449!important;}
+#notificationsPanel .zenithNotificationsHeading{flex:1!important;min-width:0!important;text-align:right!important;}
+#notificationsPanel .zenithNotificationsTitleLine{display:flex!important;align-items:center!important;gap:10px!important;flex-wrap:wrap!important;}
+#notificationsPanel .zenithNotificationsHeader h2{margin:0!important;color:#f7f9ff!important;font-size:22px!important;font-weight:900!important;}
+#notificationsPanel .zenithNotificationsUnreadCount{display:inline-flex!important;align-items:center!important;padding:4px 9px!important;border:0!important;border-radius:8px!important;background:#20252c!important;color:#9fc4ff!important;font-size:11px!important;font-weight:800!important;white-space:nowrap!important;}
+#notificationsPanel .zenithNotificationsHeaderArrow{display:grid!important;place-items:center!important;flex:0 0 38px!important;width:38px!important;height:38px!important;margin:0!important;padding:0!important;border:1px solid #383838!important;border-radius:11px!important;background:#111!important;color:#e5e5e5!important;font-size:23px!important;line-height:1!important;}
+#notificationsPanel .zenithNotificationsTools{display:flex!important;justify-content:flex-start!important;margin:12px 0 8px!important;}
+#notificationsPanel #notificationsMarkAllRead{min-height:32px!important;padding:5px 10px!important;border:1px solid #383838!important;border-radius:9px!important;background:#111!important;color:#e5e5e5!important;font-size:10px!important;font-weight:700!important;}
+#notificationsPanel #notificationsMarkAllRead span{margin-inline-start:4px!important;color:#75aaff!important;}
+#notificationsPanel .zenithNotificationsStatus{margin:3px 2px 8px!important;padding:0!important;color:#8495ad!important;font-size:10px!important;line-height:1.5!important;}
+#notificationsPanel .zenithNotificationsFilters{display:flex!important;gap:7px!important;overflow-x:auto!important;padding:8px 0 14px!important;margin:0!important;scrollbar-width:none!important;}
+#notificationsPanel .zenithNotificationsFilters::-webkit-scrollbar{display:none!important;}
+#notificationsPanel .zenithNotificationsFilters button{flex:0 0 auto!important;width:auto!important;min-width:0!important;height:38px!important;min-height:38px!important;margin:0!important;padding:6px 14px!important;border:1px solid #383838!important;border-radius:999px!important;background:#111!important;color:#c5c5c5!important;font-size:11px!important;font-weight:750!important;white-space:nowrap!important;}
+#notificationsPanel .zenithNotificationsFilters button.is-active{border-color:#477fca!important;background:#26384e!important;color:#fff!important;box-shadow:0 3px 10px #477fca22!important;}
+#notificationsPanel .zenithNotificationsList{display:grid!important;gap:9px!important;margin-top:2px!important;}
+#notificationsPanel .zenithNotificationCard,#notificationsPanel .zenithNotificationCard.isUnread{position:relative!important;display:grid!important;grid-template-columns:44px minmax(0,1fr)!important;align-items:start!important;gap:11px!important;min-height:0!important;padding:13px!important;border:1px solid #30343a!important;border-radius:17px!important;background:#151515!important;box-shadow:none!important;cursor:default!important;}
+#notificationsPanel .zenithNotificationCard:not(.isUnread){border-color:#303030!important;background:#101010!important;}
+#notificationsPanel .zenithNotificationCard.isUnread:before{content:""!important;position:absolute!important;left:13px!important;top:19px!important;width:8px!important;height:8px!important;border-radius:50%!important;background:#4388ff!important;box-shadow:0 0 12px #4388ff55!important;}
+#notificationsPanel .zenithNotificationIcon{grid-column:1!important;grid-row:1!important;width:43px!important;height:43px!important;display:grid!important;place-items:center!important;border:1px solid #3d526d!important;border-radius:12px!important;background:#191d22!important;color:#8ebaff!important;font-size:20px!important;box-shadow:none!important;}
+#notificationsPanel .zenithNotificationContent{grid-column:2!important;grid-row:1!important;min-width:0!important;text-align:right!important;}
+#notificationsPanel .zenithNotificationContent strong{display:block!important;margin:1px 0 4px!important;color:#f5f7fc!important;font-size:14px!important;font-weight:900!important;line-height:1.5!important;}
+#notificationsPanel .zenithNotificationContent p{margin:0!important;color:#b7c4d6!important;font-size:11px!important;line-height:1.75!important;overflow-wrap:anywhere!important;}
+#notificationsPanel .zenithNotificationContent time{display:block!important;margin-top:6px!important;color:#8292a8!important;font-size:10px!important;}
+#notificationsPanel .zenithNotificationDetails{display:inline-flex!important;width:auto!important;min-height:31px!important;margin:8px 0 0!important;padding:5px 11px!important;border:1px solid #405a78!important;border-radius:9px!important;background:#1b222b!important;color:#d7e7ff!important;font-size:10px!important;font-weight:750!important;box-shadow:none!important;}
+#notificationsPanel .zenithNotificationsEmpty{padding:30px 15px!important;border:1px dashed #383838!important;border-radius:15px!important;background:#111!important;color:#aaa!important;text-align:center!important;}
+/* Wallet balance digits must stay white; retain existing size, placement and frame. */
+html body #headerWalletBalance,html body #headerWalletBalance *{color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:none!important;}
+@media(max-width:420px){#notificationsPanel.zenithNotificationsPanel{padding:20px 12px calc(24px + env(safe-area-inset-bottom))!important;}#notificationsPanel .zenithNotificationsFilters button{padding-inline:12px!important;}#notificationsPanel .zenithNotificationCard,#notificationsPanel .zenithNotificationCard.isUnread{grid-template-columns:42px minmax(0,1fr)!important;gap:9px!important;padding:12px!important;}#notificationsPanel .zenithNotificationIcon{width:41px!important;height:41px!important;}}
+</style>
+
+</body>
+</html>
