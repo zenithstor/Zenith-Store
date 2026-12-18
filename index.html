@@ -7290,11 +7290,27 @@ async function saveAccountPhone() {
   if (phone && !/^[+0-9()\-\s]{7,24}$/.test(phone)) { setMessage("accountPanelMsg", "رقم الهاتف غير صحيح. أدخله بالأرقام مع إمكانية استخدام +.", "error"); return; }
   button.disabled = true; button.textContent = "جارٍ الحفظ...";
   try {
+    const previousPhone = (el("accountPhoneDisplay")?.textContent || "").trim();
     const {data,error} = await db.auth.updateUser({data:{phone_number:phone || null}});
     if (error) throw error;
     el("accountPhoneDisplay").textContent = phone || "غير مضاف";
     el("accountPhoneEditor").hidden = true;
-    setMessage("accountPanelMsg", "تم حفظ رقم الهاتف بنجاح.", "success");
+    if (phone !== previousPhone && typeof window.zenithCreateNotification === "function") {
+      try {
+        await window.zenithCreateNotification({
+          notification_type:"account_update",
+          title:"تم تحديث رقم الهاتف",
+          body:"تم تحديث رقم الهاتف المرتبط بحسابك في متجر زينيث.",
+          data:{event:"phone_updated"}
+        });
+        setMessage("accountPanelMsg", "تم حفظ رقم الهاتف وإضافة إشعار إلى سجل حسابك.", "success");
+      } catch (notificationError) {
+        console.warn("Zenith phone notification:", notificationError);
+        setMessage("accountPanelMsg", "تم حفظ رقم الهاتف، لكن تعذر إنشاء الإشعار. تحقق من سياسة INSERT لجدول الإشعارات في Supabase.", "error");
+      }
+    } else {
+      setMessage("accountPanelMsg", "تم حفظ رقم الهاتف بنجاح.", "success");
+    }
   } catch (error) { setMessage("accountPanelMsg", error.message || "تعذر حفظ رقم الهاتف.", "error"); }
   finally { button.disabled = false; button.textContent = "حفظ"; }
 }
@@ -10580,11 +10596,16 @@ html[data-theme="light"] .zenithWheelPanel{background:linear-gradient(155deg,#f7
 function initZenithScratchCard(){
   const canvas=document.getElementById("zenithScratchCanvas"),ticket=document.getElementById("zenithScratchTicket"),hint=document.getElementById("zenithScratchHint");
   if(!canvas||!ticket)return;
-  const rect=ticket.getBoundingClientRect(),ratio=Math.max(1,Math.min(3,window.devicePixelRatio||1));
-  const w=Math.max(1,Math.round(rect.width*ratio)),h=Math.max(1,Math.round(rect.height*ratio));
-  // Reset the persistent scratch layer for every new coupon.
+  // Use the ticket's untransformed layout size. getBoundingClientRect() is
+  // smaller while the prize modal is animating in, which previously left
+  // the silver layer narrower than the ticket after the animation completed.
+  const ratio=Math.max(1,Math.min(3,window.devicePixelRatio||1));
+  const ticketWidth=Math.max(1,ticket.clientWidth),ticketHeight=Math.max(1,ticket.clientHeight);
+  const w=Math.max(1,Math.round(ticketWidth*ratio)),h=Math.max(1,Math.round(ticketHeight*ratio));
+  // Reset the persistent scratch layer for every new coupon and let CSS keep
+  // its visible bounds locked to all four edges of the ticket.
   canvas.classList.remove("isScratched");canvas.style.opacity="1";canvas.style.pointerEvents="auto";
-  canvas.width=w;canvas.height=h;canvas.style.width=rect.width+"px";canvas.style.height=rect.height+"px";
+  canvas.width=w;canvas.height=h;canvas.style.width="100%";canvas.style.height="100%";
   const ctx=canvas.getContext("2d",{willReadFrequently:true});if(!ctx)return;
   const g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,"#d8dde5");g.addColorStop(.28,"#8994a4");g.addColorStop(.52,"#eef1f5");g.addColorStop(.76,"#929eae");g.addColorStop(1,"#d7dce4");
   ctx.globalCompositeOperation="source-over";ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
@@ -14677,7 +14698,7 @@ html body #accountPanel #zenithAccountWalletValue{font-size:12.5px!important;whi
 #luckyWheelPanel .zenithScratchPrizeIcon{font-size:38px;line-height:1.15;color:#78c4ff;text-shadow:0 0 20px rgba(72,170,242,.5)}
 #luckyWheelPanel .zenithScratchTicket .wheelWinTitle{font-size:20px;font-weight:950;color:#fff}
 #luckyWheelPanel .zenithScratchTicket .wheelWinMessage{font-size:14px;line-height:1.7;color:#e8f3ff;font-weight:850;max-width:100%}
-#luckyWheelPanel #zenithScratchCanvas{position:absolute;inset:0;z-index:2;display:block;border-radius:15px;cursor:crosshair;touch-action:none;transition:opacity .32s ease}
+#luckyWheelPanel #zenithScratchCanvas{position:absolute;inset:0;width:100%!important;height:100%!important;box-sizing:border-box!important;z-index:2;display:block;border-radius:15px;cursor:crosshair;touch-action:none;transition:opacity .32s ease}
 #luckyWheelPanel #zenithScratchCanvas.isScratched{opacity:0;pointer-events:none}
 #luckyWheelPanel .zenithScratchHint{text-align:center;color:#a9c4df;font-size:11px;margin:12px 0 0;line-height:1.7}
 #luckyWheelPanel .wheelWinClose{z-index:5}
@@ -14865,7 +14886,9 @@ html body #luckyWheelPanel .zenithScratchPrizeIcon{color:#eee!important;filter:g
     },true);
   }
   function forceWalletInk(){
-    const targets=[$('zenithAccountWalletCard'),$('zenithAccountWalletValue'),$('headerWalletBalance'),$('headerWalletFullBalance')];
+    // The account summary uses dark ink on its light card, but the compact
+    // header balance sits on a dark pill and must remain white.
+    const targets=[$('zenithAccountWalletCard'),$('zenithAccountWalletValue')];
     targets.forEach(el=>{
       if(!el)return;
       el.style.setProperty('color','#111','important');
@@ -14875,6 +14898,13 @@ html body #luckyWheelPanel .zenithScratchPrizeIcon{color:#eee!important;filter:g
     if(card)card.querySelectorAll('*').forEach(el=>{
       el.style.setProperty('color','#111','important');
       el.style.setProperty('-webkit-text-fill-color','#111','important');
+    });
+    [$('headerWalletBalance'),$('headerWalletFullBalance')].forEach(el=>{
+      if(!el)return;
+      el.style.setProperty('color','#fff','important');
+      el.style.setProperty('-webkit-text-fill-color','#fff','important');
+      el.style.setProperty('opacity','1','important');
+      el.style.setProperty('filter','none','important');
     });
   }
   function forceAvatarShape(){
@@ -15092,6 +15122,35 @@ body.wheel-confirm-open{overflow:hidden!important}
       const {error}=await db.from('zenith_notifications').update({read_at:new Date().toISOString()}).eq('user_id',user.id).is('read_at',null);
       if(error)throw error;await loadNotifications();
     }catch(error){if(byId('notificationsStatus'))byId('notificationsStatus').textContent='تعذر تحديث حالة الإشعارات.';}
+  });
+  // Create real account notifications in Supabase for sign-in and profile-phone changes.
+  window.zenithCreateNotification = async function(notification){
+    const {data:authData,error:authError}=await db.auth.getUser();
+    if(authError)throw authError;
+    const user=authData?.user;if(!user)throw new Error('لا يوجد مستخدم مسجل الدخول');
+    const payload={
+      user_id:user.id,
+      notification_type:notification.notification_type||'system',
+      title:notification.title||'إشعار من زينيث',
+      body:notification.body||'',
+      data:notification.data&&typeof notification.data==='object'?notification.data:{}
+    };
+    const {error}=await db.from('zenith_notifications').insert(payload);
+    if(error)throw error;
+    await loadNotificationsBadgeOnly();
+    if(byId('notificationsPanel')&&!byId('notificationsPanel').hidden)await loadNotifications();
+    return true;
+  };
+  db.auth.onAuthStateChange((event,session)=>{
+    if(event==='SIGNED_IN'&&session?.user){
+      // Defer Supabase work until the auth callback releases its internal lock.
+      setTimeout(()=>window.zenithCreateNotification?.({
+        notification_type:'login',
+        title:'تم تسجيل الدخول بنجاح',
+        body:'تم تسجيل الدخول إلى حسابك في متجر زينيث.',
+        data:{event:'signed_in'}
+      }).catch(error=>console.warn('Zenith login notification:',error)),0);
+    }
   });
   // Keep the header badge reasonably fresh while the storefront remains open.
   setInterval(()=>{if(!document.hidden&&byId('notificationsPanel')&&!byId('notificationsPanel').hidden)loadNotifications();else if(!document.hidden)loadNotificationsBadgeOnly();},45000);
@@ -15421,7 +15480,7 @@ body>header{position:fixed!important;top:0!important;left:0!important;right:0!im
 #zenithCatalogChooserV2 .zc2-tile{box-shadow:none!important;filter:none!important;animation:none!important;transition:background .15s ease,border-color .15s ease!important}
 #zenithCatalogChooserV2 .zc2-tile:active{box-shadow:none!important;filter:none!important}
 /* The balance in the top navigation and its expanded amount are both dark text. */
-html body #headerWalletBalance,html body #headerWalletFullBalance{color:#111!important;-webkit-text-fill-color:#111!important;text-shadow:none!important}
+html body #headerWalletBalance,html body #headerWalletFullBalance{color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:none!important}
 /* Keep the existing avatar frame size; only let the photo fill its circular frame. */
 #accountPanel #accountAvatarButton.accountAvatarWrap{padding:0!important;overflow:hidden!important;border-radius:50%!important;aspect-ratio:1/1!important}
 #accountPanel #accountAvatarButton #accountAvatarPreview{display:block!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:cover!important;object-position:center!important;border-radius:50%!important}
@@ -15734,7 +15793,8 @@ html body .publicReviewHeader>.publicReviewNameMeta>strong{margin:0!important;te
 .zenithBalancePill {
   background:#f5f5f5!important;
   background-color:#f5f5f5!important;
-  color:#080808!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
   border:1px solid #f5f5f5!important;
   font-weight:900!important;
 }
@@ -16076,10 +16136,15 @@ html body #headerWalletBalance { background:#090909!important;border-color:#444!
 /* Full-screen notification inbox: hide global chrome only while this page is active. */
 body.zenith-notifications-open>header,
 body.zenith-notifications-open .bottomNav{display:none!important;}
+body.zenith-notifications-open{padding-top:0!important;}
+body.zenith-notifications-open>header{display:none!important;height:0!important;min-height:0!important;}
+body.zenith-notifications-open .bottomNav{display:none!important;}
+/* Full-viewport notification view: no inherited main width, top gap, or side gutters. */
+html body.zenith-notifications-open{min-height:100dvh!important;height:100dvh!important;margin:0!important;padding:0!important;padding-top:0!important;overflow:hidden!important;}
+html body.zenith-notifications-open main{display:block!important;box-sizing:border-box!important;width:100vw!important;max-width:none!important;height:100dvh!important;min-height:100dvh!important;margin:0!important;padding:0!important;padding-top:0!important;}
 /* Keep the storefront original page background visible behind the notification inbox. */
-body.zenith-notifications-open{background:inherit!important;background-color:transparent!important;background-image:none!important;}
-body.zenith-notifications-open main{padding-top:0!important;padding-bottom:0!important;}
-#notificationsPanel.zenithNotificationsPanel{width:100%!important;max-width:760px!important;min-height:100svh!important;margin:0 auto!important;padding:22px 15px calc(28px + env(safe-area-inset-bottom))!important;border:0!important;border-radius:0!important;background:transparent!important;background-image:none!important;color:#f3f3f3!important;box-shadow:none!important;}
+html body.zenith-notifications-open{background:transparent!important;background-color:transparent!important;background-image:none!important;}
+html body.zenith-notifications-open #notificationsPanel.zenithNotificationsPanel{position:fixed!important;inset:0!important;z-index:2147483600!important;box-sizing:border-box!important;display:block!important;width:100vw!important;max-width:none!important;height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;margin:0!important;padding:0 14px calc(22px + env(safe-area-inset-bottom))!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;border:0!important;border-radius:0!important;background:transparent!important;background-image:none!important;color:#f3f3f3!important;box-shadow:none!important;animation:none!important;}
 #notificationsPanel .zenithNotificationsHeader{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;padding:8px 2px 20px!important;border-bottom:1px solid #273449!important;}
 #notificationsPanel .zenithNotificationsHeading{flex:1!important;min-width:0!important;text-align:right!important;}
 #notificationsPanel .zenithNotificationsTitleLine{display:flex!important;align-items:center!important;gap:10px!important;flex-wrap:wrap!important;}
@@ -16108,7 +16173,48 @@ body.zenith-notifications-open main{padding-top:0!important;padding-bottom:0!imp
 /* Wallet balance digits must stay white; retain existing size, placement and frame. */
 html body #headerWalletBalance,html body #headerWalletBalance *{color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:none!important;}
 @media(max-width:420px){#notificationsPanel.zenithNotificationsPanel{padding:20px 12px calc(24px + env(safe-area-inset-bottom))!important;}#notificationsPanel .zenithNotificationsFilters button{padding-inline:12px!important;}#notificationsPanel .zenithNotificationCard,#notificationsPanel .zenithNotificationCard.isUnread{grid-template-columns:42px minmax(0,1fr)!important;gap:9px!important;padding:12px!important;}#notificationsPanel .zenithNotificationIcon{width:41px!important;height:41px!important;}}
+
+/* Zenith AI is a full-screen workspace: remove its decorative top brand strip and global store chrome. */
+html body:has(#supportPanel.zenithAssistantFullChat:not([hidden]))>header,
+html body:has(#supportPanel.zenithAssistantFullChat:not([hidden])) .bottomNav{display:none!important;}
+html body:has(#supportPanel.zenithAssistantFullChat:not([hidden])){padding-top:0!important;}
+#supportPanel.zenithAssistantFullChat:not([hidden]) .zai-topbar{display:none!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;}
+#supportPanel.zenithAssistantFullChat:not([hidden]) .zai-statusbar{display:none!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;}
+#supportPanel.zenithAssistantFullChat:not([hidden]){padding-top:max(8px,env(safe-area-inset-top))!important;}
+/* Final balance text override: keep the existing pill geometry and frame. */
+html body #headerWalletBalance,html body #headerWalletBalance *{color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:none!important;}
 </style>
+
+
+<!-- Zenith AI: prevent iOS focus zoom and pinch zoom only while the assistant is open. -->
+<style id="zenith-ai-no-zoom">
+#supportPanel.zenithAssistantFullChat:not([hidden]),
+#supportPanel.zenithAssistantFullChat:not([hidden]) *{touch-action:pan-y!important;}
+#supportPanel.zenithAssistantFullChat:not([hidden]) input,
+#supportPanel.zenithAssistantFullChat:not([hidden]) textarea,
+#supportPanel.zenithAssistantFullChat:not([hidden]) select,
+#supportPanel.zenithAssistantFullChat:not([hidden]) [contenteditable="true"]{
+  font-size:16px!important;
+  -webkit-text-size-adjust:100%!important;
+  text-size-adjust:100%!important;
+}
+</style>
+<script id="zenith-ai-disable-pinch-zoom">
+(()=>{
+  const panel=document.getElementById('supportPanel');
+  if(!panel)return;
+  const isAssistantGesture=e=>!panel.hidden && (panel===e.target || panel.contains(e.target));
+  ['gesturestart','gesturechange','gestureend'].forEach(type=>{
+    document.addEventListener(type,e=>{if(isAssistantGesture(e))e.preventDefault();},{capture:true,passive:false});
+  });
+  document.addEventListener('touchmove',e=>{
+    if(!panel.hidden && panel.contains(e.target) && e.touches && e.touches.length>1)e.preventDefault();
+  },{capture:true,passive:false});
+  document.addEventListener('wheel',e=>{
+    if(!panel.hidden && panel.contains(e.target) && e.ctrlKey)e.preventDefault();
+  },{capture:true,passive:false});
+})();
+</script>
 
 </body>
 </html>
